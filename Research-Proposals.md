@@ -1,7 +1,7 @@
 [← Home](Home) · [Tools & References](Tools-and-References) · [Roadmap](Roadmap-and-Verification)
 
 # ✧ Research Proposals
-**October 14, 2026 · awaiting owner agreement on priorities.** These extend the agreed product requirements with proposed implementation approaches. No code adoption, runtime speedup or completed fix is claimed.
+**October 14, 2026 · owner-approved priorities: shared content index and trustworthy slider inspector.** These extend the agreed product requirements with proposed implementation approaches. No code adoption, runtime speedup or completed fix is claimed.
 
 ## 1. A slider inspector that explains the real data
 **Suggestion:** show a friendly slider control with an expandable raw modifier view, source package, form ownership and saved/current values.
@@ -45,4 +45,24 @@
 3. Feed the same verified data into thumbnails, Tray dependencies and conflict explanations.
 4. Polish CAS-room presentation while preserving the measured performance and safety gates.
 
-The reusable-index architecture and this order are proposals for discussion, not a replacement for existing implementation decisions or permission to restart paused testing.
+The owner approved the shared content index and trustworthy slider inspector on October 14, 2026, explicitly requiring no repeated scans. These are implementation priorities; completion still requires code and test evidence. Other proposals remain recommendations. This approval does not restart paused testing.
+
+
+## Approved requirement: no redundant scans
+
+- One reusable indexing backend owns discovery, package parsing and invalidation. F11, Tray browsing, thumbnails, slider identities and conflict diagnostics consume the same versioned snapshots. Keep the interface reusable by Foundry and other tools.
+- Persist the index across launches. Opening or switching panels must not enumerate, hash, decompress or reparse the whole Mods/CC collection. Cache decoded thumbnails separately from authoritative resource identity.
+- Coalesce concurrent requests for the same work. Coordinate writers across clients so Apex and Foundry cannot start duplicate indexing jobs.
+- Process additions, edits, removals and renames incrementally. Invalidate affected dependencies and derived results rather than unrelated cached data.
+- Filesystem events are hints, not infallible truth. Recover missed events, overflow, interrupted writes and offline edits through bounded reconciliation. Timestamp/size alone is not proof of identical content.
+- Cold build, incompatible schema/game update, damaged index or explicit repair can require broader validation. Explain the reason, reuse valid records and support cancellation/resume. No silent rebuild on each UI visit.
+- Publish snapshots atomically. Keep the last consistent snapshot with clear freshness status while updating. Never label stale values current or unreadable packages conflict-free.
+- Keep disk work and parsing off render/simulation paths. Live Sim mutations retain correct game-thread transaction and undo safety.
+
+### Required evidence
+- Count enumerations, package opens, bytes read, parses/decompressions, cache hits, invalidations and coalesced jobs. Measure UI latency, frame times, startup time, memory and disk-cache growth.
+- Warm unchanged launch and repeated panel switching: zero full package-content rescans and no duplicate whole-library discovery jobs. Report necessary freshness checks separately from parsing.
+- One changed package only reparses that package and refreshes affected dependents. Unchanged packages are reused.
+- Concurrent Apex/Foundry requests share completed or in-flight work. Crash/restart and watcher overflow preserve correctness without endless rebuild loops.
+- Incremental results match a clean rebuild across additions, removals, renames, same-size edits, duplicate providers, interrupted copies, patch changes and large libraries.
+- Compare baseline and candidate with identical settings. No missing content, arbitrary library caps, fidelity loss or compatibility regression to manufacture speedups.
