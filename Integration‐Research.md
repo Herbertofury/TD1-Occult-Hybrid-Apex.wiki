@@ -84,3 +84,50 @@ The diagnostic walker records these gaps; it is not proposed as a production sec
 6. Handle missing embedded previews explicitly and queue authentic game-generated previews when supported; don't claim that a random texture from the package is the CAS image.
 
 Original analysis utility: `inspect_existing_thumbnail_samples.py`. Evidence: `retained-thumbnail-inspection.json`. Source files are retained privately; only aggregate observations are published. The inventory predates this analysis, so it is evidence about that corpus snapshot rather than the user's current entire Mods folder.
+
+
+---
+
+# Shared index: measured offline prototype
+
+2026-10-15. Original Python/SQLite prototypes ran in the cloud workspace. No Apex integration, game execution, Accelerator executable, package mutations or user-computer activity. These are database timings, not FPS or Sims loading-time results.
+
+## Existing audited CC metadata
+
+The prototype imported prior JSON index metadata for 369 packages and 31,121 resource occurrences. It opened zero package payloads. The database preserves all providers for each full TGI, including five ambiguous keys; it does not guess a winning load order.
+
+SQLite 3.53.1 in this environment:
+- JSON metadata → database: 0.320 seconds.
+- Database size: 1,302,528 bytes.
+- 2,000 deterministic warm exact-key queries: p50 3.199 microseconds, p95 4.511 microseconds, p99 74.976 microseconds.
+- 4,193 provider rows returned, illustrating that an exact-key match can have multiple providers.
+- Generation snapshot and failed-write rollback probes passed.
+
+## Synthetic scale and invalidation
+
+A separate synthetic fixture models 100,000 files and 1,000,000 resource rows. This is generated metadata, not a scan of real files or a terabyte of CC.
+- Database construction: 1.700 seconds; database size 61,648,896 bytes.
+- 2,000 warm exact-key queries: p50 4.767 microseconds, p95 7.251 microseconds, p99 26.930 microseconds.
+- Replacing 1,000 rows belonging to 100 changed synthetic files: 2.987 milliseconds in one transaction.
+- A reader with an open snapshot continued seeing the old rows while the writer committed new rows. After starting a new read snapshot, it saw the new rows.
+- An injected failed deletion rolled back and preserved the original rows.
+
+These are single controlled runs on this cloud host. OS caches were warm; there is no cold-disk, contention, Windows-filesystem or real UI result. The different p99 values are not a meaningful cross-fixture speed comparison.
+
+## What this supports
+
+Apex/Foundry can share a persisted exact-resource index rather than re-open every package when a panel asks for an item. SQLite is a concrete interoperable candidate, not a mandatory replacement for an already better existing core. Preserve all TGI providers, expose generation-qualified reads and transact changed-file replacements. Route live CAS, Tray, sliders and thumbnails through the same index contract.
+
+Do not rebuild the database at every F11 open. Do not treat these timings as initial parsing of all mod bytes. Initial discovery, package-index extraction, fingerprinting, load-order resolution, filesystem event recovery, thumbnail decoding and the native bridge still require implementation and measurement.
+
+## Integration qualification
+
+- Exactly one changed package should trigger exactly one package-index refresh, with explicit exceptions for dependent resources and load-order changes.
+- Partial writes, renames, missing files and watcher overflow must produce bounded invalidation/reconciliation, not silent stale data.
+- Long-lived readers must not indefinitely retain old WAL pages; end transactions at clear UI/request boundaries.
+- Performance tests must include mixed read/write activity, cancellation, large provider chains, thumbnail misses and process restart.
+- Unknown package/schema versions remain visible with a diagnostic state; never omit content to make the index appear fast.
+
+Original reproducible utilities: `probe_shared_index.py`, `probe_incremental_index.py`. Results: `shared-index-probe.json`, `synthetic-index-probe.json`. The database files are research artifacts and are not production package manifests.
+
+References: https://sqlite.org/wal.html and https://sqlite.org/isolation.html
