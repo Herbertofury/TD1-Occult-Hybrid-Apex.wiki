@@ -366,3 +366,33 @@ Source: https://modthesims.info/d/643617/occult-hybrid-unlocker-amp-stabilizer.h
 - Confirm initial load, CAS cancel, failed commit and save/reload in disposable fixtures before claiming parity. Do not require users to remove wings or repeatedly save each form as the final product solution.
 
 These extend existing Apex R002/R005/R007 requirements. They do not justify installing competing stabilizers together, destructive Sim reconstruction, automatic randomization or repeated global scans.
+
+
+# Legacy native helper contracts: preserve intent and unknown data
+
+2026-10-15. Audited the small public Source/TD1OccultNativeBridge.c at commit fec52b1032ef17561f107d284a1ed180ad6671a9. It identifies itself as the May 2026 v6 helper. The public recovery notes say the larger recovered Python/C++ implementation is not mirrored in this tree. Therefore these results do not establish that the user's current local Apex invokes these helpers or suffers these behaviors.
+
+## Actual isolated host probe
+
+Compiled only this inspected pure C helper for Linux with Windows export/calling-convention decorations removed; GCC 14.2.0, no game libraries, game process, overlay or install operation. Called four deterministic functions through ctypes:
+
+- ChooseSafeForm(available=6,current=2,requested=0) returns 2.
+- RepairMask(flags=(1<<40)|2,traits=0,supported=6) returns 2, removing the unknown bit.
+- NormalizeCurrent(available=6,current=6) returns the multibit value 6.
+- SimIdLooksValid receives the high-bit uint64 pattern through its signed i64 parameter and rejects it.
+
+All four observations matched the inspected source. These are contract probes, not assertions that the functions violate their original intended contract.
+
+## Integration implications
+
+1. Explicit "switch to human" and "no preference/fallback" must be different requests. If zero means human in a caller, passing it to the legacy safe-form selector does not guarantee human output. Model command intent explicitly and test the bridge call site.
+2. A supported-mask projection is useful for capability displays, but must not overwrite authoritative membership merely because an unknown future bit is unsupported. Preserve the original state and surface unsupported data; intentional removal is a separate operation.
+3. NormalizeCurrent and ClampCurrent have different behavior. Don't substitute one for the other or assume "normalize" produces a single active form. Validate the exact caller's invariant.
+4. Define the Sim-ID ABI from the actual game contract. If unsigned 64-bit IDs are supported, signed-positive validation is insufficient. The probe does not show that a real current Sim has such a high ID.
+5. The helper's named FNV-1a seed differs from the standard 64-bit offset basis. It may be a legacy protocol convention. Do not blindly change persisted/protocol hashes to match another library without versioning/migration. Hashes alone are not collision-proof command identities or exact appearance equality.
+
+The useful next step is call-site tracing against the real recovered/current implementation, not rewriting an old helper and declaring Apex fixed. Keep the canonical state, explicit edit scope, revision checks and safe unknown-field policy consistent across Python, native code and Rust consumers.
+
+Source: https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/fec52b1032ef17561f107d284a1ed180ad6671a9/Source/TD1OccultNativeBridge.c
+
+Source SHA-256: 4ad9d5b4ce4bf57b0a6543f2e0d8cb2e14a7465e56b9163468317c2838bd0b4e. Evidence: legacy-helper-contract-probe.json. The host-built .so is a private disposable research artifact and is not a production DLL or part of the handoff download.
