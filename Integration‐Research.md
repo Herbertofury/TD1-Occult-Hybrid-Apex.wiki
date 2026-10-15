@@ -337,3 +337,32 @@ Evidence: bodytype-coverage-anchors.json pins the supplied module hash and selec
 
 Community schema reference:
 https://github.com/Llama-Logic/LlamaLogic/blob/9b179d53b9c9f31f4d2a54265076adfdc681bcb1/LlamaLogic.Protobuf/Protos/Dialog.proto
+
+
+# Community regression deltas for Apex qualification
+
+Checked 2026-10-15. These are author-reported behaviors and fixture leads, not reproduced Apex bugs. Keep the different mods and dates separate.
+
+## Occult Hybrid Mod: July 8, 2026 notes
+
+The author reports a child-to-teen fairy wing visibility issue and a specific Library/CAS sequence that can restore Alien membership after it was removed: an Alien is saved, reintroduced through CAS, converted away from Alien, saved again and placed in the world. This is a useful Tray round-trip regression case.
+
+Older notes describe separate custom paint/pelt persistence for Fairy/Werewolf forms and wing-object cleanup around CAS. The same page later marks some earlier mermaid-tail failures fixed; do not list those as universally current bugs. Its history also documents form initialization before outfit restoration, relevant to Apex's load order.
+
+Source: https://direct.modthesims.info/d/691009/occult-hybrid-mod.html
+
+## TD1/IcedCream lineage
+
+The inspected MTS page presents a 1.13.6 changelog, including secondary-form animation/wing-removal handling. It also lists historical shared-paint/pelt and eye-color problems. This page is not proof of the full 1.13.7 FIXE distribution that Apex's existing reference matrix separately identifies. Preserve that distinction rather than downgrading or relabeling the baseline.
+
+Source: https://modthesims.info/d/643617/occult-hybrid-unlocker-amp-stabilizer.html
+
+## Apex-specific acceptance additions
+
+- Track wing attachment objects as lifecycle resources, separately from outfit part IDs and custom paint payloads. Verify creation, detachment, reattachment and cleanup across CAS, aging and form transitions.
+- Preserve independent per-form texture/pelt ownership. A successful CAS edit must not leave another form pointing to the wrong-sized or transient texture.
+- Test Library export/import after intentional occult removal; distinguish retained dormant appearance from active membership. Never "repair" an intentional removal by restoring the old type automatically.
+- Separate appearance edits from commands that intentionally change membership, progression or roles. Use explicit intent/revision metadata so delayed recovery cannot overwrite the user's newer decision.
+- Confirm initial load, CAS cancel, failed commit and save/reload in disposable fixtures before claiming parity. Do not require users to remove wings or repeatedly save each form as the final product solution.
+
+These extend existing Apex R002/R005/R007 requirements. They do not justify installing competing stabilizers together, destructive Sim reconstruction, automatic randomization or repeated global scans.
