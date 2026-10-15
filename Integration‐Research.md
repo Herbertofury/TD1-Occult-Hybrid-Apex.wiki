@@ -396,3 +396,30 @@ The useful next step is call-site tracing against the real recovered/current imp
 Source: https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/fec52b1032ef17561f107d284a1ed180ad6671a9/Source/TD1OccultNativeBridge.c
 
 Source SHA-256: 4ad9d5b4ce4bf57b0a6543f2e0d8cb2e14a7465e56b9163468317c2838bd0b4e. Evidence: legacy-helper-contract-probe.json. The host-built .so is a private disposable research artifact and is not a production DLL or part of the handoff download.
+
+
+# Native/Rust acceleration: choose the boundary at useful work granularity
+
+2026-10-15. Actual host-only experiment with the already reviewed legacy pure C helper. This is not an in-game, Windows, Rust or current Apex benchmark.
+
+The same 4096 uint64 input pairs produced identical results for a Python helper performing bitwise OR and TD1OccultMaskAdd called through ctypes. After 8192 warm-up calls per implementation, seven alternating-order rounds of 102400 calls each measured median cost including the common loop/checksum:
+
+- Python helper: 93.28 ns per call.
+- ctypes-to-C helper: 482.08 ns per call.
+
+Host: Python 3.12.14, GCC 14.2.0 host shared library using default compilation settings, Linux. These timings are specific to this environment and this trivial operation; Python 3.7 inside Sims can differ. They include language-boundary overhead and are not an isolated native instruction timing. No current game bottleneck was established.
+
+## Design consequence
+
+Moving a tiny operation into a compiled language is not automatically an acceleration. Don't create a separate Python-to-Rust/C call for every mask bit, CAS field or individual pixel solely because native code sounds faster.
+
+Prefer a meaningful operation boundary: parsing a package index, resolving a batch of resource keys, decoding a bounded set of previews, or validating/applying an explicit appearance diff. Reuse contiguous buffers and the shared index where appropriate, and measure allocation/marshalling costs as well as compute time. Batching can still lose if building/converting its input costs more than the original work.
+
+The game-facing bridge should preserve thread ownership and lifecycle contracts. A standalone core can own indexing/decoding and expose versioned operations without moving live Sim mutation to an unsafe worker thread. Retain the simpler implementation if matched end-to-end measurement shows no improvement.
+
+This supports selecting a coarse native boundary; it does not prove that C or Rust is generally slower, that all ctypes usage should be removed, or that these mask calls currently affect FPS.
+
+Original probe: probe_ffi_granularity.py. Full per-round measurements: ffi-granularity-probe.json. Source identity is checked before loading the disposable helper. No game files or compiled library are shipped in the handoff.
+
+
+Runtime boundary: the isolated protobuf 7.36.2 research dependency is not for installation into EA's Python 3.7 runtime. Qualify the actual game runtime separately.
