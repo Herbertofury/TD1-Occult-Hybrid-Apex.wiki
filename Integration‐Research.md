@@ -567,3 +567,49 @@ There is no explicit occult-form field in the inspected OutfitPickerRow construc
 The message schema is not proof that an external F11 HTML/native overlay can directly receive the generated image. Verify the actual transport, ownership, image retrieval and cancellation path. Preserve the complete preview key: game/schema version, Sim or isolated preview identity, form revision, category/index, thumbnail kind and resource generation. Rapid selection changes must discard stale results.
 
 Original source remains private. The observed UI module SHA-256 is 49994b5e98537cda545bfb626e449522512fba8d4fc82bfc4f67b84f76715efb. Sparse field offsets in OutfitPickerRow.populate_protocol_buffer: outfit_sim_id STORE_ATTR 20, outfit_category 28, outfit_index 36. This extends the existing exact-image research; no Apex feature completion is claimed.
+
+
+# Shared index: recover missed changes without repeated F11 scans
+
+Research addition, 2026-10-15. Design requirements for Apex/Foundry's shared CAS, Tray and slider catalog. This is not a claim that an unseen current implementation has these bugs, nor a Windows runtime test.
+
+## One writer, many UI clients
+
+Use one catalog owner to discover/parse changed packages and publish transactional generations. CAS, Tray, conflicts and slider panels subscribe to the same published generation instead of starting separate watchers or whole-library scans. Keep resource identities as full TGI plus provider and provenance. A filesystem event invalidates evidence; it does not establish game load order or prove that a resource is equipped.
+
+Open F11 against the last committed catalog immediately, with a visible refresh state when reconciliation is pending. Never block the simulation/render thread on disk discovery, package decompression, hashing, database locks or thumbnail decoding. Background work also needs bounded concurrency and IO budgets to avoid stealing all CPU/disk bandwidth from the game.
+
+## A watcher is a hint stream, not a perfect history
+
+Microsoft documents successful directory-change completion with zero bytes after buffer overflow, as well as ERROR_NOTIFY_ENUM_DIR. Treat both as a reconciliation requirement; don't interpret success alone as a complete event stream. Watch the appropriate parent when the watched root itself may be renamed/replaced. Network watching has distinct buffer constraints.
+
+Source: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-readdirectorychangesw
+
+Proposed state machine: HEALTHY -> DIRTY -> RECONCILING -> HEALTHY. Coalesce paths during ordinary bursts. For overflow/gaps, reconcile the affected watch scope, falling back to the root only when narrower scope cannot be trusted. Enumerating metadata is different from reparsing or hashing every package. Preserve existing catalog rows until replacement evidence is complete; an interrupted scan must not publish a wave of false deletions.
+
+Start observation before baseline enumeration and retain events across it. Replay/coalesce changes that arrived during the baseline, then publish a complete generation. If the event queue itself overflows, restart reconciliation rather than declaring the catalog fresh. Renames may arrive in partial sequences; cross-volume moves and root replacement need identity checks. Case-only renames must not duplicate entries on ordinary case-insensitive Windows volumes.
+
+For partial downloads/writes, debounce and validate package structure before commit. A before/after size/mtime check is useful but not a proof against all concurrent writers. Use an appropriate stable-file/handle strategy, retry changed inputs and retain last-good metadata with a stale/failed state. Do not silently treat corrupt or inaccessible packages as deleted.
+
+## Optional journal acceleration, with a safe fallback
+
+If supported and accessible, an NTFS USN cursor can help catch up after process downtime. Persist volume identity, journal ID and cursor together. A changed journal ID or a cursor older than retained records requires reconciliation. Do not change/create/delete the system journal or require administrator access just to open F11. Unsupported filesystems, network shares and inaccessible journals need a normal watcher plus metadata-reconciliation route.
+
+Sources: https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-read_usn_journal_data_v1 and https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-read_usn_journal_data_v0
+
+## Avoid turning an open F11 panel into an ever-growing WAL
+
+SQLite WAL supports concurrent readers and a writer, but a long-lived read transaction can prevent checkpoint progress. Don't hold a database cursor/transaction open for the entire lifetime of the CAS/Tray browser. Materialize a bounded page of results, release the read transaction, and use catalog generation tokens to refresh or consistently paginate. The UI can retain immutable result objects without retaining a database transaction.
+
+Use one serialized writer queue, short atomic batches and background checkpoint scheduling. Keep SQLite on a local supported filesystem; do not place its live WAL database inside a synced or network folder and assume ordinary multi-process semantics. Persisted thumbnails need explicit disk budgets and eviction; generated caches must not become another unbounded backup collection. Never delete SQLite WAL/SHM files manually while connections are active.
+
+Sources: https://www.sqlite.org/wal.html and https://www.sqlite.org/c3ref/wal_checkpoint_v2.html
+
+## Acceptance cases
+
+- Open/close F11 100 times: no full scans caused by panel opening and no retained reader transaction after close.
+- CAS, Tray and slider panels open together: one package parse per changed generation, shared results.
+- Rename, same-path replacement, write-in-progress, permission failure, directory removal, watched-root replacement and restart during indexing: no false completed state or silent loss of last-good evidence.
+- Inject overflow and journal rollover: correct scoped reconciliation, with an explicit stale state until complete.
+- Long thumbnail session plus continuous catalog updates: bounded WAL/cache memory, responsive UI, no checkpoint waits on the game thread.
+- Compare game frame-time tails with indexing off/on under realistic disk contention. No game-performance claim until measured.
