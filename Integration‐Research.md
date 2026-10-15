@@ -552,3 +552,18 @@ Source: https://github.com/TrollingDEAD/The-Sims-4-Mod-Manager-TS4MM/blob/716a38
 All observed corpus versions; counted exclusion lists with bounds/overflow checks; truncated name and tag data; missing/invalid resource indices; unsupported new versions; absent thumbnail; and part-level color/opacity settings versus live modifier values. Synthetic counts outside currently observed EA output are defensive parser tests, not allegations of real broken content.
 
 No new scans, package modifications, game tests or production integrations were performed for this source review.
+
+
+---
+
+# Outfit previews have a separate game message contract
+
+2026-10-15. Read-only inspection of the same supplied ui/ui_dialog_picker.pyc used in the existing CAS contract evidence; no game execution.
+
+OutfitPickerRow serializes outfit_sim_id, outfit_category and outfit_index, separately from ordinary picker base data. UiOutfitPicker adds category filters and a thumbnail-type selector; the inspected enum distinguishes SIM_INFO (1) and MANNEQUIN (2). This is a useful version-qualified route to investigate for full-outfit previews rather than treating every preview as an individual CAS catalog part.
+
+There is no explicit occult-form field in the inspected OutfitPickerRow constructor/serialization. Do not assume that passing the live Sim's ID automatically renders an arbitrary stored occult form. Apex must retain its own form/appearance revision and establish how the actual client resolves the preview Sim/outfit. Any mannequin or preview-actor solution must avoid mutating the live Sim just to browse.
+
+The message schema is not proof that an external F11 HTML/native overlay can directly receive the generated image. Verify the actual transport, ownership, image retrieval and cancellation path. Preserve the complete preview key: game/schema version, Sim or isolated preview identity, form revision, category/index, thumbnail kind and resource generation. Rapid selection changes must discard stale results.
+
+Original source remains private. The observed UI module SHA-256 is 49994b5e98537cda545bfb626e449522512fba8d4fc82bfc4f67b84f76715efb. Sparse field offsets in OutfitPickerRow.populate_protocol_buffer: outfit_sim_id STORE_ATTR 20, outfit_category 28, outfit_index 36. This extends the existing exact-image research; no Apex feature completion is claimed.
