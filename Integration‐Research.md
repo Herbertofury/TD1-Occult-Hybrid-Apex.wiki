@@ -275,3 +275,45 @@ Sources:
 - https://docs.rs/prost-reflect/0.16.5/prost_reflect/struct.DynamicMessage.html
 
 Original reproducible script: probe_proto_roundtrip.py; evidence: protobuf-roundtrip-probe.json. Install the pinned official protobuf 7.36.2 dependency into an isolated environment to reproduce. No game assets are required.
+
+
+# Actual supplied game scripts: CAS thumbnails and occult-switch side effects
+
+2026-10-15. Static inspection of three modules from the previously supplied simulation.zip. Used the existing xdis 6.3.0 analyzer; no game module was imported/executed, no package was changed, and no paused local test task resumed. This identifies contracts in that supplied snapshot, not a guarantee that the user's current installation is identical.
+
+## Native CAS catalog thumbnails have a concrete existing UI route
+
+CASCatalogPicker.picker_rows_gen calls cas.get_catalog_casparts_by_bodytype with the preview participant's native Sim information plus tag/body-type/variant/reward inputs. It builds ObjectPickerRow entries with ordinary catalog-product thumbnails disabled and CAS catalog-product thumbnails enabled. The row carries CAS gender and owner/target Sim identity. ObjectPickerRow.populate_protocol_buffer writes the CAS-specific flag and associated metadata into its client message.
+
+This is materially better evidence than assuming an embedded package image is the only authentic preview source. Apex should investigate reusing this actual client catalog-thumbnail path when running in game, especially for EA content without an embedded image in the inspected package. It also establishes that Sim-dependent context belongs in the preview request/cache key.
+
+Limits: these Python modules do not expose the client renderer implementation or prove that an external F11 renderer can directly obtain the resulting pixels. It is not a turnkey image-export API. Trace the supported client-side consumer/texture ownership before integrating. Preserve offline embedded-preview fallback with truthful provenance. This reward/catalog picker is not proof of exhaustive catalog enumeration; category filters, variants, locks and installed packs still require qualification.
+
+## Switching occult presentation is more than swapping a part list
+
+The inspected OccultTracker._switch_to_occult_type_internal saves the current form's outfits, selects the destination stored Sim information, copies physical/shared appearance and loads destination outfits. It handles current-outfit fallback, evaluates appearance modifiers, notifies an instantiated Sim of outfit changes, and resends physical/outfit/suntan state. The same function has conditional jewelry, tattoo and hair-growth updates and a pending-update flush.
+
+Apex must not bypass these contracts by writing an occult enum or a few CAS part IDs and assuming the rendered Sim is synchronized. Conversely, a read-only F11 preview should not invoke the live switch function merely to fetch a thumbnail: it has genuine gameplay/distribution side effects. The inspected get_occult_sim_info accessor reads the stored form map, providing a narrower starting point for a version-qualified read path.
+
+For actual edits, use the smallest supported appearance operation and its required notifications. Avoid replaying every expensive switch-side effect for every slider mouse movement. Coalesce draft edits in an isolated preview, then commit a validated change at the correct game-thread boundary, retaining undo and selected-Sim revision checks. Which hooks are necessary depends on the operation; this research does not authorize omitting them without tests.
+
+## Acceptance tests derived from actual contracts
+
+- EA and CC CAS catalog entries, multiple swatches/body categories, different preview Sims, locked/reward entries and absent packs.
+- Compare real game catalog image versus embedded preview and F11 display; label each image's origin.
+- Rapidly switch selected Sim/form while thumbnails load; stale completion must not replace the new selection.
+- Change one form, switch away/back, save/reload; preserve other forms, base appearance and optional modifiers.
+- Jewelry/tattoo/suntan/hair-growth state across a legitimate form switch; no repeated notifications on an unchanged draft.
+- Preview/cancel causes no live occult switch, outfit notification or progression mutation.
+- Non-instantiated Sim and missing outfit fallback, with current-build validation before writes.
+
+## Reproducible sparse evidence
+
+Original utility inspect_game_ui_contracts.py checks 29 sparse symbol anchors across three modules. game-ui-contract-anchors.json records module SHA-256, Python bytecode version and instruction offsets. Full vendor disassemblies and archive contents remain private and are excluded from the handoff.
+
+Module SHA-256:
+- CAS catalog picker: 4dc0aba6547a883db66dad8a08c5113117ef97bffa916abc1c55cb2b9cdb900c
+- UI picker: 49994b5e98537cda545bfb626e449522512fba8d4fc82bfc4f67b84f76715efb
+- Occult tracker: a38dc8ff1f162db4f11b7acad2c5a9e2d58705b4c2eb682765db9a9c4df99131
+
+These findings refine the existing F11/CAS-image and all-occult editing goals. They are not a claim that Apex has implemented or passed them.
