@@ -483,3 +483,36 @@ The upstream command path takes a shallow copy of the form map. That alone is no
 6. Multiple pending Sims: one invalid record cannot silently prevent valid independent records from being handled.
 7. Save switch and Sim deletion invalidate stale work without dropping recoverable data from the current session.
 8. Measure restoration selection cost separately from actual restoration and game loading before claiming acceleration.
+
+
+---
+
+# Apex performance contract: keep configuration IO out of repeated UI calculations
+
+2026-10-15. Static inspection of the hash-matched upstream 1.13.7 reference, not current Apex runtime. Nested ts4script SHA-256: 3bad5aa906ab6395609c2e1e5f722765c4deff283858d6e1ca614ceeddbd826c. No mod or game code was executed.
+
+## Verified call chain
+
+get_option_value calls ConfigJSON.getConfigData before retrieving the requested key. getConfigData invokes JSONHandler.formulate_json, which opens the configuration file, reads it and parses JSON into json_data. Thus every execution of that option helper follows a file-read/parse path, rather than just reading an already loaded option.
+
+send_commodity_list_msg queries override_motive_panel when its override feature gate is enabled. get_commodity_list contains eleven static call sites for debug_log_commodity. Those debug-option checks are guarded by optional logger conditions, and some sit in loops: eleven call sites is NOT eleven guaranteed reads per invocation. Additional callers occur in settings UI, genetics, occult removal and loading-screen restoration. Actual runtime frequency and frame impact remain unmeasured.
+
+The commodity helper also constructs formatted strings before ordinary logger calls. Disabling a logger does not by itself avoid an already-evaluated argument's formatting cost. Sparse bytecode evidence is in upstream-config-io-evidence.json; no full upstream bodies are redistributed.
+
+## Proposed Apex contract
+
+- Load and validate a typed immutable configuration snapshot once, then serve ordinary option reads from memory.
+- Publish a new generation after an explicit UI change, reload command or coalesced external-file notification; do not stat or reparse the file for each option getter.
+- Preserve unknown settings, validate exact types, and reject partial/corrupt updates while retaining the last known-good snapshot and a visible diagnostic.
+- Persist user changes atomically where supported. Clarify whether external edits update automatically or need a reload action, rather than silently removing a supported workflow.
+- At an operation boundary, capture one snapshot so one motive calculation cannot mix settings from two generations.
+- Guard expensive diagnostic formatting using the actual logging/configuration condition before building strings. Keep error diagnostics; avoid per-Sim/per-frame log spam.
+- Cache immutable tuning-derived tables separately from dynamic Sim state. Invalidate by tuning/configuration generation; do not freeze live traits, needs or current occult form.
+
+## Actual host model
+
+An original snapshot model passes 100,000 in-memory option checks with zero parses during those reads, rejects three invalid updates without replacing the old snapshot, and preserves an unknown future option on valid refresh. No disk watcher, game thread integration or runtime speedup was tested. These are behavior checks, not FPS measurements.
+
+## Qualification
+
+Trace current Apex first: it may already have solved this reference behavior. Instrument file opens, JSON parses, option reads, formatting and motive-message invocations separately. Verify live setting changes, external partial writes, missing files, reload cancellation and unknown keys. Compare output motive order/content and all per-form behavior before measuring matched CPU time and frame-time tails. No production code was changed and no zero-overhead claim is made.
