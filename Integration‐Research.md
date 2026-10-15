@@ -196,3 +196,37 @@ Source: https://help.ea.com/en/articles/the-sims/the-sims-4/sims-4-ghost-guide/
 5. Pack absent/present, including a saved reference to content from a missing pack; retain data and report the missing dependency.
 
 Scarecrow, Grim Reaper roles, PlantSim and other special states still need their own current-game capability inventory. This source does not establish that they share the ghost API or can safely be represented by arbitrary occult flags.
+
+
+# Conflict inspector: distinguish tooling metadata from gameplay overrides
+
+2026-10-15. Read-only reanalysis of the existing 369-package audit, without reopening package payloads or running the game.
+
+The five repeated full TGI keys in this corpus are not five proven gameplay conflicts:
+
+| Resource type | Providers | Distinct decoded hashes | Interpretation |
+|---|---:|---:|---|
+| 3453CF95 (RLE2 image) | 4 | 1 | Identical decoded content; preserve all provenance, avoid alarming duplicate warnings |
+| 00B2D882 (image) | 4 | 2 | Differing payload candidate; actual references and load precedence still needed |
+| BA856C78 (RLES image) | 2 | 2 | Differing payload candidate; not automatically a visible defect |
+| 7FB6AD8A (S4S merged-package manifest) | 147 | 147 | Tooling metadata, not 147 competing CAS items |
+| 0166038C (Name Map) | 2 | 2 | Name metadata; do not label as broken slider/mesh without dependency evidence |
+
+All five keys have group and instance zero in this audited sample. Do not globally discard zero IDs: retain the full key, type semantics and source. Conversely, don't feed package-local tooling metadata into an undifferentiated global gameplay-winner warning.
+
+The source ResourceType enum explicitly marks S4sMergedPackageManifest with ResourceToolingMetadata. This explains the largest collision group and is a concrete reason to make the inspector type-aware.
+
+## Required F11 behavior
+
+- Separate identical-content duplicates, differing runtime-resource candidates, tooling metadata, unknown semantics and actual dependency breakage.
+- Keep package-local manifests available to explain merged-package provenance. They should not count toward a scary gameplay-conflict total by default.
+- Compare decoded-content hashes when available; compressed bytes can differ without changing resource content. The observed identical image also has identical stored bytes, so this dataset does not itself test alternate compression encodings.
+- Resolve only proven referenced resources using the actual game-qualified load-order rules. No winner was established in this research because the original Resource.cfg/load order was unavailable.
+- Never delete or disable packages solely because of these counts. A package contains many independent resources, and an intentional override can be correct.
+- For unknown types, report uncertainty rather than assigning a guessed semantic category.
+
+This refines the earlier index prototype's term "five ambiguous keys": those are five multi-provider keys in the raw index, not five confirmed runtime conflicts. Preserve the raw index while applying semantic classification in the shared core/UI.
+
+Source: https://github.com/Llama-Logic/LlamaLogic/blob/9b179d53b9c9f31f4d2a54265076adfdc681bcb1/LlamaLogic.Packages/ResourceType.cs
+
+Private evidence: the pre-existing cross-package audit's decoded SHA-256 values. No creator files or source package names are published here.
