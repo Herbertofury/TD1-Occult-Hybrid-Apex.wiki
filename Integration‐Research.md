@@ -317,3 +317,23 @@ Module SHA-256:
 - Occult tracker: a38dc8ff1f162db4f11b7acad2c5a9e2d58705b4c2eb682765db9a9c4df99131
 
 These findings refine the existing F11/CAS-image and all-occult editing goals. They are not a claim that Apex has implemented or passed them.
+
+
+# F11 category coverage and catalog-message defaults
+
+2026-10-15. Follow-up to actual supplied-game script inspection; no game execution.
+
+The supplied BodyType class references 119 enum symbols including NONE/UNUSED sentinels. Selected coverage checks include eyelashes, skin overlay, body hair, occult birthmarks, head tattoos, wings, head decorations, skin specularity and base layer, in addition to ordinary clothing/skin details. Animal/equipment-specific entries also exist. This count is not 119 universally editable human CAS categories.
+
+Apex should derive its inventory from a version-qualified schema and resource metadata, then apply species, age, body/frame, pack and actual edit-capability constraints. Preserve unfamiliar numeric IDs as visible unsupported entries rather than dropping them. Separately show equipped state, catalog availability, hidden/locked status and whether a supported editor exists. Do not mistake a component slot for an independent user-facing clothing panel.
+
+The community Dialog.proto corroborates the thumbnail flag contract found in supplied game scripts: ObjectPickerRowData's ordinary product-thumbnail flag defaults true, while its CAS product-thumbnail flag defaults false. A caller that merely supplies a CAS part ID without selecting the CAS-specific route may therefore ask for the wrong preview kind. That is an integration hypothesis for Apex, not a proven diagnosis of its current UI implementation.
+
+Qualify the actual client schema before using numeric field tags. Preserve CAS gender and target/owner Sim context; distinguish display projection from authoritative save state. Preview-specific IDs must remain exact across the JavaScript boundary.
+
+Tests: each supported body-slot family; equipped item with no embedded thumbnail; multiple swatches; newer unknown slot; species-inapplicable slot; locked/reward content; missing pack; transparent layered items; hair/body/occult-form changes while a preview is pending. The correct outcome for an unsupported edit is a truthful read-only diagnostic, not silent omission or fabricated success.
+
+Evidence: bodytype-coverage-anchors.json pins the supplied module hash and selected symbols. This is static enum coverage, not a full native CAS API map.
+
+Community schema reference:
+https://github.com/Llama-Logic/LlamaLogic/blob/9b179d53b9c9f31f4d2a54265076adfdc681bcb1/LlamaLogic.Protobuf/Protos/Dialog.proto
