@@ -52,3 +52,35 @@ P2: authentic game-generated previews and deeper special-form tooling after game
 Do not claim all community tools are integrated or F11 is CAS-equivalent yet. Public Apex documents already require canonical appearance state, safe copy/undo and no per-frame wardrobe scans; these findings refine how to satisfy that design.
 
 Apex source baseline: https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/tree/fec52b1032ef17561f107d284a1ed180ad6671a9
+
+
+---
+
+# Real CC thumbnail evidence for Apex
+
+2026-10-15. Reused an existing audited user-provided CC corpus inventory and read only thumbnail payload offsets from its retained nine-package subset. No full Mods rescan, source-package writes, game execution or Accelerator test restart.
+
+## Measured static-data results
+
+Across the existing 369-package inventory, 15,988 CASP resources span versions 42, 43, 44, 46, 49 and 50. There are 5,475 CAS-part-thumbnail resources and two body-part-thumbnail resources. These counts are not one-to-one coverage: swatches can share images and resource ownership must be resolved. Of 366 packages containing CASP resources, one lacks both of those embedded thumbnail types; this does not prove the game cannot generate its preview.
+
+For the retained nine-package subset:
+- 34 thumbnail resources, representing nine unique decoded payload hashes.
+- All 34 contain ALFA PNG payloads.
+- 32 are 104×148; two are 400×569.
+- All stored and decoded payload hashes match the prior audit.
+- All JPEG color images and PNG alpha images decoded with Pillow 12.3.0, and their dimensions agree.
+- All 34 have extra bytes between an APP0 segment boundary and the next JPEG marker. A strict homemade marker walker initially rejected them; the established image decoder accepts them. Treat this as a real compatibility fixture, not a reason to delete/rewrite the images.
+
+The diagnostic walker records these gaps; it is not proposed as a production security-hardened JPEG decoder. No claim is made that Pillow matches the game's color compositing or that the C# integration has been executed.
+
+## Direct product implications
+
+1. Preserve the native portrait aspect ratio. Do not stretch 104×148 thumbnails into square tiles; use correct fit/crop policy and transparent backgrounds consistent with CAS.
+2. Decode the actual ALFA transparency. Opaque JPEG-only rendering loses the intended cutout. Verify against in-game CAS on light and dark backdrops before declaring visual parity.
+3. Deduplicate decoded preview storage by image hash while keeping separate resource/swatch/provider mappings. The sample's 34 resources collapse to nine unique image payloads; this is a sample observation, not a universal memory or FPS percentage.
+4. Cache failed-decoder outcomes by provider fingerprint and decoder version so one problematic item does not repeatedly stall F11, but invalidate after a file update or decoder repair.
+5. Test every observed CASP version. A parser that understands only one header layout will silently hide or miscategorize real content.
+6. Handle missing embedded previews explicitly and queue authentic game-generated previews when supported; don't claim that a random texture from the package is the CAS image.
+
+Original analysis utility: `inspect_existing_thumbnail_samples.py`. Evidence: `retained-thumbnail-inspection.json`. Source files are retained privately; only aggregate observations are published. The inventory predates this analysis, so it is evidence about that corpus snapshot rather than the user's current entire Mods folder.
