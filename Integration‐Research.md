@@ -343,13 +343,13 @@ https://github.com/Llama-Logic/LlamaLogic/blob/9b179d53b9c9f31f4d2a54265076adfdc
 
 Checked 2026-10-15. These are author-reported behaviors and fixture leads, not reproduced Apex bugs. Keep the different mods and dates separate.
 
-## Occult Hybrid Mod: July 8, 2026 notes
+## Occult Hybrid Mod: reconcile the current page with cached history
 
-The author reports a child-to-teen fairy wing visibility issue and a specific Library/CAS sequence that can restore Alien membership after it was removed: an Alien is saved, reintroduced through CAS, converted away from Alien, saved again and placed in the world. This is a useful Tray round-trip regression case.
+The main author page now shows September 14, 2026 updates, newer than the cached July page initially returned by the direct subdomain. Current reported limitations distinguish transient black/custom-texture or fur/outfit rendering problems from actual lost data. The author reports an alien-birth compatibility fix and an earlier correction limiting outfit synchronization to its intended scope.
 
-Older notes describe separate custom paint/pelt persistence for Fairy/Werewolf forms and wing-object cleanup around CAS. The same page later marks some earlier mermaid-tail failures fixed; do not list those as universally current bugs. Its history also documents form initialization before outfit restoration, relevant to Apex's load order.
+Older July wing-age and Library/CAS conversion sequences remain historical fixture leads, not established current defects. The October 14 Apex research already covered the newer author status; this follow-up must not downgrade that evidence.
 
-Source: https://direct.modthesims.info/d/691009/occult-hybrid-mod.html
+Source: https://modthesims.info/d/691009/occult-hybrid-mod.html
 
 ## TD1/IcedCream lineage
 
@@ -359,6 +359,7 @@ Source: https://modthesims.info/d/643617/occult-hybrid-unlocker-amp-stabilizer.h
 
 ## Apex-specific acceptance additions
 
+- Distinguish transient rendering/residency failures from corrupted serialized appearance before choosing any repair. Do not regenerate valid paint/pelt data merely because it renders black.
 - Track wing attachment objects as lifecycle resources, separately from outfit part IDs and custom paint payloads. Verify creation, detachment, reattachment and cleanup across CAS, aging and form transitions.
 - Preserve independent per-form texture/pelt ownership. A successful CAS edit must not leave another form pointing to the wrong-sized or transient texture.
 - Test Library export/import after intentional occult removal; distinguish retained dormant appearance from active membership. Never "repair" an intentional removal by restoring the old type automatically.
