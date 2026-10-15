@@ -131,3 +131,41 @@ Do not rebuild the database at every F11 open. Do not treat these timings as ini
 Original reproducible utilities: `probe_shared_index.py`, `probe_incremental_index.py`. Results: `shared-index-probe.json`, `synthetic-index-probe.json`. The database files are research artifacts and are not production package manifests.
 
 References: https://sqlite.org/wal.html and https://sqlite.org/isolation.html
+
+
+---
+
+# F11 slider inspector: schema details to preserve
+
+2026-10-15. Static schema research, not an Apex runtime test.
+
+EA's historical developer explanation identifies sculpt IDs and modifier key/amount pairs in facial customization data. The inspected newer LlamaLogic PersistenceBlobs schema also includes separate aged-face and aged-body modifier lists. Reading only the two lists shown in the old forum example can therefore miss data in a newer schema. Qualify the schema against the actual game build before applying this model to live Sims.
+
+## Proposed inspector contract
+
+- Display raw modifier IDs, float values, source list and selected Sim/form revision even when a friendly slider name cannot be resolved.
+- Distinguish face, body, aged-face and aged-body data; don't merge equal IDs from separate semantic lists without an explicit rule.
+- Link a friendly control to its HOTC/SMOD/morph dependency graph when supported. One control may use several modifiers; a raw coefficient is not automatically a single UI slider position.
+- Show source providers, authoritative winner if established, overrides and ambiguity. An equal resource key is a conflict candidate, not proof of visible breakage.
+- Preserve float representation and all unedited/unknown fields on round trips. Do not clamp every coefficient to a guessed universal range or discard zero/negative values as invalid.
+- Keep inherited/genetic appearance and current active appearance separate unless the action explicitly requests both.
+- Refresh the selected Sim/form after a version-qualified change notification; no periodic full-world scans. Use request/revision IDs so late replies cannot overwrite a newly selected Sim.
+
+## Targeted regression fixtures
+
+1. A synthetic document with distinct coefficients in each supported list, including equal IDs in different lists.
+2. A version with additional unknown fields; change one known value and prove the unrelated serialized data survives.
+3. Missing/disabled provider with a still-stored coefficient: show unresolved provenance without silently resetting the Sim.
+4. An age transition and occult-form switch followed by save/reload; compare semantic snapshots.
+5. A control whose positive and negative directions use different modifier resources, plus a preset that changes several values at once.
+
+This extends the existing missing-slider/conflict requirement. It does not establish that the current Apex bridge reads these lists or that every special occult state uses the same appearance storage.
+
+## Community renderer qualification
+
+A July 2026 SimRipper issue reports an array-bounds failure with a particular custom hair in build 3.14.2.11. Treat it as a fixture lead, not an independently reproduced current defect or a reason to reject the project. Any adopted rendering/parser subsystem should isolate failures per item, validate layer/index bounds, retain the original appearance and show a diagnostic instead of crashing the entire F11 session. Reusing community work should include its tests, format-version checks and license requirements, not just the happy-path renderer.
+
+Sources:
+- https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/accessing-cas-modifiers-from-script/1651115
+- https://github.com/Llama-Logic/LlamaLogic/blob/9b179d53b9c9f31f4d2a54265076adfdc681bcb1/LlamaLogic.Protobuf/Protos/PersistenceBlobs.proto
+- https://github.com/CmarNYC-Tools/TS4SimRipper/issues/108
