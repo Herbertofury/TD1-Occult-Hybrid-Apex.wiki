@@ -169,3 +169,30 @@ Sources:
 - https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/accessing-cas-modifiers-from-script/1651115
 - https://github.com/Llama-Logic/LlamaLogic/blob/9b179d53b9c9f31f4d2a54265076adfdc681bcb1/LlamaLogic.Protobuf/Protos/PersistenceBlobs.proto
 - https://github.com/CmarNYC-Tools/TS4SimRipper/issues/108
+
+
+# Ghost CAS support: build on current game capability
+
+2026-10-15. Documentation research; no live-game operations.
+
+EA's current Ghost guide documents creating ghosts in CAS, choosing cause of death, and toggling the ghost overlay to preview living versus spectral appearance. It also states that all occult types can become ghosts. Some options depend on installed packs, and Life & Death adds ghost-specific outfits and color controls. Therefore Apex should not be designed around an assumption that current CAS only offers vampire/alien-related appearance controls.
+
+Source: https://help.ea.com/en/articles/the-sims/the-sims-4/sims-4-ghost-guide/
+
+## Implications for Apex
+
+- Reuse the existing version-qualified CAS ghost-preview and appearance capabilities where available. A preview overlay toggle must not accidentally invoke death, resurrection or household transfer.
+- Preserve ghost state alongside the underlying occult combination. Do not implement one mutually exclusive selector that erases vampire/alien/werewolf/etc. membership when Ghost is selected.
+- Keep appearance copy, death/cause changes, powers/progression and household/lifecycle actions as separate scopes with explicit diffs.
+- Validate ownership and relationships of associated gameplay objects when a true lifecycle operation is intentionally requested. An ordinary outfit/skin edit must not rewrite them.
+- Feature detection should distinguish base-game functionality from installed-pack enhancements, with truthful unavailable states. Additional Apex-supported capabilities can be developed explicitly rather than falsely reported as native.
+
+## Regression scenarios
+
+1. Hybrid ghost: edit one outfit, switch its underlying occult presentation, save/reload; membership and unrelated forms remain intact.
+2. Living/spectral preview toggle: no unintended change to live/dead state, household membership, powers or progression.
+3. Copy appearance from a ghost to a living Sim with appearance-only scope: recipient remains living and its unrelated state is unchanged.
+4. CAS cancel versus commit while ghost overlay is active.
+5. Pack absent/present, including a saved reference to content from a missing pack; retain data and report the missing dependency.
+
+Scarecrow, Grim Reaper roles, PlantSim and other special states still need their own current-game capability inventory. This source does not establish that they share the ghost API or can safely be represented by arbitrary occult flags.
