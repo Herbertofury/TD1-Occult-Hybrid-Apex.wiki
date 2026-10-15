@@ -516,3 +516,39 @@ An original snapshot model passes 100,000 in-memory option checks with zero pars
 ## Qualification
 
 Trace current Apex first: it may already have solved this reference behavior. Instrument file opens, JSON parses, option reads, formatting and motive-message invocations separately. Verify live setting changes, external partial writes, missing files, reload cancellation and unknown keys. Compare output motive order/content and all per-form behavior before measuring matched CPU time and frame-time tails. No production code was changed and no zero-overhead claim is made.
+
+
+---
+
+# CASP schema coverage: don't promote catalog heuristics to authoritative editing
+
+2026-10-15. Community source inspection only; neither C# parser was executed. Existing real CC corpus observations remain versions 42/43/44/46/49/50, not evidence of testing newer versions.
+
+## Useful maintained source
+
+CmarNYC-Tools/TS4SimRipper at commit 862a32949e5156b371e2d2f83de4e37e0bb1afcc has a detailed CASP reader/writer. Its version gates cover a layer field at 50, a counted exclusion-flag list at 51, and another reserved byte at 52. It also models opacity/hue/saturation/brightness settings and version-dependent resource indices. This is a community implementation to qualify against actual resources, not an official EA format specification. Source: https://github.com/CmarNYC-Tools/TS4SimRipper/blob/862a32949e5156b371e2d2f83de4e37e0bb1afcc/src/CASP.cs . Repository licensing is GPL-3.0; check compatibility before integrating code, and contribute fixes upstream rather than silently stripping attribution.
+
+These part-level color/opacity controls are distinct from a live Sim's face/body modifier coefficients and from slider-mod tuning or bone/morph resources. F11 should label the source and scope of a value, not call every number a live slider.
+
+## Concrete limitation in the catalog shortcut
+
+The previously inspected TS4MM CasPartReader reads only enough header information for catalog display. It uses a fixed 40-byte flag block for versions 51/52. In the SimRipper layout, that prefix consists of parameter flags (2), layer (2), list count (4), N 64-bit exclusion entries (8N), and modifier-region flags (8): 16 + 8N bytes. Forty matches N=3; it is not a general parser for another list length. No claim is made that the current EA writer emits other lengths or that a retained user package triggers this mismatch.
+
+For unknown versions, TS4MM searches nearby bytes for a plausible tag list and then checks broad body/age ranges. That is a useful recovery heuristic for browsing, but plausibility checks cannot establish an exact schema. A wrong alignment can still contain plausible numeric values. Its own comment about graceful failure should not become a guarantee that all future formats either parse correctly or return no details.
+
+Source: https://github.com/TrollingDEAD/The-Sims-4-Mod-Manager-TS4MM/blob/716a38e4e2abc3ee19deafdd7dc9f2e1195f6a0c/src/Sims4ModManager.Core/Catalog/CasPartReader.cs .
+
+## Apex/Foundry integration rules
+
+- Use explicit supported-version decoders and counted-field bounds checks. Preserve raw resource bytes and unknown fields for unsupported versions.
+- Distinguish verified schema metadata from heuristic catalog metadata. Only verified metadata should drive edits, dependency deletion or compatibility repair.
+- Resolve textures through actual resource-key tables and the shared full-TGI provider index. A diffuse texture is not automatically the CAS thumbnail.
+- Preserve form-specific identifiers, swatch/color settings, layer fields and future exclusion data. Never upgrade a CASP just by changing its version number.
+- Test a field edit with a no-op byte-preserving round trip first. A community writer's ability to emit data is not proof that arbitrary newer fields survive.
+- Keep exact CASP provenance visible in F11 diagnostics: resource version, parser/version, confidence, source package, resource key and any unsupported fields.
+
+## Qualification cases
+
+All observed corpus versions; counted exclusion lists with bounds/overflow checks; truncated name and tag data; missing/invalid resource indices; unsupported new versions; absent thumbnail; and part-level color/opacity settings versus live modifier values. Synthetic counts outside currently observed EA output are defensive parser tests, not allegations of real broken content.
+
+No new scans, package modifications, game tests or production integrations were performed for this source review.
