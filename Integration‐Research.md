@@ -230,3 +230,48 @@ This refines the earlier index prototype's term "five ambiguous keys": those are
 Source: https://github.com/Llama-Logic/LlamaLogic/blob/9b179d53b9c9f31f4d2a54265076adfdc681bcb1/LlamaLogic.Packages/ResourceType.cs
 
 Private evidence: the pre-existing cross-package audit's decoded SHA-256 values. No creator files or source package names are published here.
+
+
+# Preserve appearance data across the F11/Rust boundary
+
+2026-10-15. Synthetic serializer experiment plus primary documentation. This does not establish which serializer Apex currently uses or qualify the live game bridge.
+
+## Concrete experiment
+
+An original proto2 fixture has known fields, a maximum unsigned 64-bit ID, explicitly present zero, a float coefficient, and future fields both at the outer level and in a nested message. An older descriptor does not know the future fields. With official Python protobuf 7.36.2 in this cloud workspace:
+
+- Editing one known coefficient on the decoded binary message preserves both unknown payloads.
+- CopyFrom also preserves them.
+- Converting through ProtoJSON and back loses both unknown payloads.
+- Reconstructing a new message from only known fields also loses them.
+- The maximum uint64 survives; standard ProtoJSON exposes it as a string.
+- Explicit zero presence survives the tested binary edit.
+
+The probe includes original/mutated wire bytes and assertions. This is an actual synthetic test, not execution of Sims, Apex or Rust. Python's behavior does not certify a different runtime.
+
+## Recommended UI contract
+
+Keep the original version-qualified binary appearance snapshot in the trusted core. Send the UI a readable projection plus snapshot revision, selected Sim/form/outfit identity and capability metadata. Return an explicit narrow edit command (field path, intended operation and value), rather than treating a UI JSON object as the complete replacement appearance document.
+
+The core checks identity/revision, clones with an unknown-preserving mechanism, applies the intended change, validates invariants and records undo data. If the selected Sim or form changed while the panel was loading, reject/rebase visibly rather than applying to a different target. Store 64-bit identifiers as exact strings across JavaScript/JSON; ordinary JS Number cannot represent every such ID.
+
+Unknown-field preservation is necessary but not sufficient: a future schema can add semantics that make an otherwise narrow write unsafe. Unsupported game builds remain read-only where compatibility has not been established. Do not promise arbitrary future-write compatibility merely because bytes survive.
+
+## Rust implementation choice needs a qualification gate
+
+Prost's statement about preserving unknown enum values is not a guarantee that arbitrary unknown message fields survive. Its unknown-field support PR 1340 was still open/unmerged when checked through GitHub's API on this research date. Do not silently route save/appearance documents through generated structs that drop future fields.
+
+prost-reflect's DynamicMessage documentation explicitly promises unknown-field preservation for binary decode/re-encode, making it a candidate for a versioned descriptor-driven editor. Test the exact pinned crate and descriptor set before adoption. Keep binary messages authoritative; dynamic reflection does not rescue unknown data after a lossy JSON round trip.
+
+## Acceptance additions
+
+Nested unknown fields, proto2 extensions, unknown enum numbers, absent versus explicit-default fields, repeated ordering, high uint64 IDs, negative/zero floats, malformed lengths, cancellation and stale revisions. Check semantic equality of unrelated fields and retention of unknown payloads. Binary serialization order is not generally a canonical identity, so do not require all valid serializers to reproduce byte-for-byte ordering unless the operation specifically uses a lossless wire-preserving representation.
+
+Sources:
+- https://protobuf.dev/programming-guides/proto3/#unknowns
+- https://protobuf.dev/programming-guides/json/
+- https://github.com/tokio-rs/prost
+- https://github.com/tokio-rs/prost/pull/1340
+- https://docs.rs/prost-reflect/0.16.5/prost_reflect/struct.DynamicMessage.html
+
+Original reproducible script: probe_proto_roundtrip.py; evidence: protobuf-roundtrip-probe.json. Install the pinned official protobuf 7.36.2 dependency into an isolated environment to reproduce. No game assets are required.
