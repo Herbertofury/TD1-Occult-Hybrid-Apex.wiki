@@ -424,3 +424,62 @@ Original probe: probe_ffi_granularity.py. Full per-round measurements: ffi-granu
 
 
 Runtime boundary: the isolated protobuf 7.36.2 research dependency is not for installation into EA's Python 3.7 runtime. Qualify the actual game runtime separately.
+
+---
+
+# Upstream 1.13.7: save exception safety and targeted CAS restoration
+
+Research date: 2026-10-15. Static analysis only. These are findings in a recovered upstream reference, not a claim that current Apex contains these defects.
+
+## Provenance
+
+The owner's downloaded Occult Hybrid Unlocker Stabilizer 1.13.7 archive contains TwelfthDoctor1_OccultHybridHandler.ts4script. Its SHA-256 is `3bad5aa906ab6395609c2e1e5f722765c4deff283858d6e1ca614ceeddbd826c`, matching the reference recorded in Apex's RECOVERED_BINARY_ARTIFACTS.md. The outer ZIP SHA-256 is `012e1a04eeaf15c3a6bd78bd05171724a0514ae369c7a3fd32bc114d7e1a9124`.
+
+35 Python 3.7 compiled modules were parsed with xdis; no target code was imported or executed. One additional plaintext module was inspected. Vendor files and disassemblies remain private and are not redistributed in this research handoff. Sparse hash/offset evidence is in upstream-reference-evidence.json.
+
+## 1. Save-time projection must restore live fields on failure
+
+In IC_Hybrid/_occult_tracker.pyc, the 68-byte save wrapper captures occult_types and _occult_form_available, applies a temporary serialization projection, recalculates form availability, invokes the original save, then restores the two fields. The restoration is normal-flow code; there is no exception handler or finally guard in this wrapper. A failure in recalculation or the original save can bypass restoration.
+
+Apex acceptance requirement:
+- Prefer a detached serialization projection when the game contract permits it.
+- Otherwise use an exception-safe, narrowly scoped projection that restores both values on success and failure, including a recalculation failure before the save call.
+- Preserve the original exception; never turn failure into an apparently successful save.
+- Verify nested/reentrant saves and all additional mutated state before claiming transactional safety. Restoring two attributes does not roll back arbitrary side effects inside the original save.
+- Validate the actual installed Apex implementation before changing it; this upstream reference is not proof of a current Apex bug.
+
+An original host-only failure-injection model passes success, recalculation-failure, and save-failure restoration checks. It does not run the game, the mod, or the real serializer, and does not establish save-file integrity.
+
+## 2. CAS restoration can be driven by pending IDs rather than a world scan
+
+Modules/occult_cas_restore.pyc injects SimInfoManager.on_loading_screen_animation_finished. When post_cas_occult_autoadd is enabled, it enumerates sim_info_manager().get_all() and processes only Sims whose IDs occur in occult_map_cache. This is a loading-screen completion path, not evidence of a per-frame scan.
+
+For Apex, consider a pending-restoration worklist keyed by save/session, Sim ID, CAS transaction ID and source revision. Resolve only those IDs through the manager, after validating the manager lookup contract. Snapshot the worklist before processing so callbacks cannot invalidate iteration. Remove entries only after verified success; retain bounded, diagnosable retry state for failures. Discard stale entries on save/session changes and handle deleted or not-yet-loaded Sims explicitly.
+
+This changes the selection cost from visiting all N Sims toward visiting K pending IDs; K may be much smaller. No timing or FPS gain is measured here. Hook ordering and restoration equivalence take priority over reducing traversal.
+
+## 3. Validate restoration inputs before modifying traits
+
+The reference process_sim path removes a memory trait and adds an occult trait before indexing the old cache for the corresponding form. A missing cached form can therefore raise after trait mutations have begun. This is a failure-ordering concern, not proof that ordinary play reaches a missing-cache case.
+
+Apex should validate all required form records, tuning availability and identity/revision preconditions before committing trait or form changes. Exercise missing forms, missing packs, expired sessions, cancellation, CAS success, CAS failure and one malformed Sim among several pending Sims. Isolate independent Sim failures without hiding diagnostics. Retrying must not duplicate traits or overwrite newer user edits.
+
+The upstream command path takes a shallow copy of the form map. That alone is not an immutable appearance snapshot: mutable values can still alias. Apex's preservation tests should deliberately mutate a nested form after capture and verify the intended snapshot semantics.
+
+## Findings deliberately NOT claimed
+
+- No measured memory leak: seeing cached maps without a nearby pop is insufficient to prove lifecycle leakage.
+- No always-running secondary-form fixer: the inspected plaintext StabilizeFix module has RUN_SECONDARY_FORM_FIX=False and describes the old fix as no longer required.
+- No missing-logger defect: the appearance tracker creates its ordinary logger after optional logger handling.
+- No demonstrated current Apex save corruption, FPS regression, or runtime compatibility result.
+
+## Ready-to-implement regression checklist
+
+1. Save success and every injected failure restore exact pre-call live state.
+2. Original exceptions and save return values retain their semantics.
+3. Missing cached forms cause no partial trait or form mutation.
+4. CAS cancel and successful commit are distinguishable, revision-checked transitions.
+5. Loading-screen completion with no pending work performs no full-world scan.
+6. Multiple pending Sims: one invalid record cannot silently prevent valid independent records from being handled.
+7. Save switch and Sim deletion invalidate stale work without dropping recoverable data from the current session.
+8. Measure restoration selection cost separately from actual restoration and game loading before claiming acceleration.
