@@ -1,7 +1,18 @@
 [← Home](Home) · [Live CAS](Live-CAS-and-Tray) · [Research proposals](Research-Proposals)
 
 # ◈ Roadmap & Verification
-**Status reviewed: October 14, 2026.** Existing issues are open. This wiki update does not certify a current build or resume paused game testing.
+**Status reviewed: October 21, 2026.** Existing broad issues remain open. Current work includes real disposable-household testing; this wiki does not certify the build for an actual save.
+
+## Current evidence, without shortcuts
+
+- V253: five-member native equipped-thumbnail category and return to the first member qualified; optional text list retained.
+- New search work: pinned metadata cache, typo planning, camel-case aliases and a latest-request DLL transport are implemented. Native CAS search presentation and exact card-selection proof remain open.
+- Keyboard card navigation is being built with native click routing, actual column geometry and background CLI key delivery; runtime proof is pending.
+- Dynamic CAS Companion: supplied package audited, shared resource collisions identified and the feature comparison published. Full feature merging and runtime A/B performance comparison are pending.
+- Real Alien → Vampire → Alien edits: six requested eyebrow/skin-detail/earring selections read back, but the full retained-record comparison detected an unexpected shared-Human genetic-data change. This is a failed preservation gate.
+- Bald eyebrow family: an explicitly requested swatch returned a different swatch. Keep the native mismatch open.
+
+The full CAS/Live/MCCC/F11, every-category/member, normal save/cold-load and Tray/Gallery release matrix is still required. [Architecture and failure detail](How-Apex-Works) · [Search detail](CAS-and-Content-Search) · [Merge inventory](Dynamic-CAS-Companion-Merge)
 
 ## Evidence levels
 | Label | Meaning |

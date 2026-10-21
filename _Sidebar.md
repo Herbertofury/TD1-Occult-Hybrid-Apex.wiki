@@ -3,6 +3,9 @@
 
 ### Explore
 - [Home](Home)
+- [How Apex Works](How-Apex-Works)
+- [CAS & Content Search](CAS-and-Content-Search)
+- [Dynamic CAS Companion Merge](Dynamic-CAS-Companion-Merge)
 - [Live CAS & Tray](Live-CAS-and-Tray)
 - [Occult Forms & Safety](Occult-Forms-and-Safety)
 

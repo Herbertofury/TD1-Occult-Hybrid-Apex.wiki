@@ -3,8 +3,18 @@
 
 Apex is a Sims 4 hybrid-occult project combining stable forms, a polished F11 Live CAS Studio, exact appearance copying, visual history, and integrated Tray/CC inspection.
 
-> **Development wiki · updated October 14, 2026**
+> **Development wiki · updated October 21, 2026**
 > This wiki describes the product contract and evidence needed to ship it. A documented feature is not automatically implemented or validated. The repository contains recovered implementation and ongoing work; current-game release proof remains required.
+
+## Inside the mod
+
+**[How Apex Works](How-Apex-Works)** — appearance ownership, native CAS fixes, packages/scripts/DLL responsibilities, linking/copying and what still fails.
+
+**[CAS & Content Search](CAS-and-Content-Search)** — filenames and readable names, creator hints, swatch families, typo search, keyboard navigation and measured worker timings.
+
+**[Dynamic CAS Companion Merge](Dynamic-CAS-Companion-Merge)** — read-only donor audit, every identified convenience, which implementation to retain, compatibility and integration gates.
+
+> **Release check:** The latest actual Alien/Vampire edit run caught an unwanted shared-Human genetic-data change. The Bald eyebrow swatch path also returned a mismatched swatch. Both remain open; neither has been hidden by accepting CAS or saving the test household.
 
 ## Explore Apex
 
@@ -34,7 +44,7 @@ Apex is a Sims 4 hybrid-occult project combining stable forms, a polished F11 Li
 - **Implementing?** Read the [complete execution handoff](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/main/docs/CODEX_APEX_COMPLETE_EXECUTION_HANDOFF.md) and [regression ledger](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/main/docs/USER_REPORTED_REGRESSIONS.md).
 - **Evaluating a build?** Use an isolated test profile and backed-up saves. Record exact game version, packs, artifact hashes and test evidence. Do not infer release readiness from this wiki.
 
-## Latest owner priorities
+## Continuing product workstreams (October 14 backlog)
 
 1. Full Tray browser: individual Sims, their occult forms, exact CC usage and copying to current/other Sims.
 2. Fix EA/CC catalog images so real CAS thumbnails and correct swatches appear.
