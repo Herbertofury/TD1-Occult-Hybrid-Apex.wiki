@@ -61,6 +61,35 @@ An item's image should come from its actual resource or a properly identified ge
 
 Favorites, hidden items, recently tried items and saved outfits need separate identities and semantics. A recently tried item is not an undo snapshot. A saved outfit is not a whole-Sim replacement. Form history must preserve skin details, tattoos, jewelry, presets, sliders, unknown fields and individual outfit numbers.
 
+## Native keyboard browsing
+
+
+Arrow keys move a separate white focus outline through the native item cards.
+Up/Down use that panel's actual column count, including a different count in
+Face and Clothing panels. Home/End reach the first/last item; Page Up/Down move
+by the visible rows. An off-screen target scrolls into view. Enter dispatches
+the original card-click event: ordinary catalogs select the item, while an
+equipped-item card opens its own category. Browsing alone does not equip a part.
+
+Text fields retain their keys. Loading screens, modal dialogs and pending
+semantic commands do not consume catalog navigation. A bounded FIFO retains
+rapid Arrow-then-Enter order; changing the Sim, form, panel or native feed
+invalidates old queued input and focus. The idle handler consumes one key per
+frame and redraws the outline only when its bounds change. It does not scan
+packages, call the metadata broker or rebuild the native catalog.
+
+The CLI can exercise movement directly with `cas catalog-key --key down`, or
+send actual window-addressed keyboard messages with `game key --background
+--key DOWN`. The semantic command checks the native movement receipt and does
+not provide an alternate equip path. A background delivery receipt establishes
+window-message acceptance only; the changed UI must be observed separately.
+
+The candidate package and DLL are built. Physical keys, scrolling, Enter,
+partial rows, equipped items, text fields and modal isolation still require
+actual-game qualification; fixture passes alone do not close that gate.
+
+The full regression passed 2,748 tests before the final keyboard queue/readback and asset-lock separation edits. Subsequent focused suites passed 128 cases; fourteen native test targets passed separately. Actual-game keyboard qualification remains open.
+
 ## Remaining proof
 
 - [ ] Complete and visually qualify the native CAS search bar and native result cards.
