@@ -3,7 +3,7 @@
 # ✦ Inside Apex
 ### Independent appearances. Native controls. Evidence you can inspect.
 
-> **Development reference · October 21, 2026**  
+> **Development reference · October 21, 2026**<br>
 > This page explains the implementation and the remaining release tests. “Implemented” means code exists; “qualified” requires evidence from the matching game build. Apex is not yet certified for an irreplaceable save.
 
 ## One Sim, one Human, many independent looks
@@ -70,7 +70,11 @@ Native layout work is guarded by actual geometry/context changes. Progressive pu
 
 The V253 equipped-category qualification covered five household members and a return to the first, publishing complete native thumbnail views without unresolved slots. Its recorded same-member publication maximum was 10 ms and native binding maximum 5 ms. Cold/member changes were slower; this is not a 0–1 ms end-to-end claim.
 
-The next real Alien → Vampire → Alien run read back distinct eyebrow, skin-detail and earring edits. Its complete comparison **failed** because the shared Human's genetic data also changed. A separate Bald eyebrow swatch returned a different native swatch. CAS acceptance and saving were withheld. These are open failures to diagnose, not validation successes.
+A first real Alien → Vampire → Alien run read back distinct eyebrow, skin-detail and earring edits but failed its strict comparison because Human genetic data changed. Forensics found the updated physique already present in that Human's own scalar data, and the updated hairstyle already present in its ordinary outfits. Other genetic root chunks, other part rows and unknown fields remained identical. This supports genetic-cache reconciliation, not a demonstrated Alien-to-Human appearance merge. Controlled initialization qualification remains open; the comparison was not weakened.
+
+The second household member then passed six actual Alien/Vampire category edits and three repeated form visits. All 193 other retained appearance records and all 20 save/backup files remained unchanged. This covers three categories on that member, not the full release matrix.
+
+A separate Bald eyebrow swatch still returned a different native swatch. CAS acceptance and saving were withheld for these tests.
 
 Counts such as 195 retained internal records are useful audit coverage, but do not prove 195 real forms or successful editing. Release requires visually distinct actual forms, all supported categories, all household members, CAS/Live/MCCC/F11 routes, normal save/cold-load and Tray/Gallery round trips.
 

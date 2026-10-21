@@ -14,7 +14,7 @@ Apex is a Sims 4 hybrid-occult project combining stable forms, a polished F11 Li
 
 **[Dynamic CAS Companion Merge](Dynamic-CAS-Companion-Merge)** — read-only donor audit, every identified convenience, which implementation to retain, compatibility and integration gates.
 
-> **Release check:** The latest actual Alien/Vampire edit run caught an unwanted shared-Human genetic-data change. The Bald eyebrow swatch path also returned a mismatched swatch. Both remain open; neither has been hidden by accepting CAS or saving the test household.
+> **Release check:** The second-member Alien/Vampire run retained all six edits and left the other 193 records unchanged. The first run still fails its strict comparison: its Human genetic cache caught up to that Human's own existing shape and hairstyle. Initialization needs separate qualification; the Bald eyebrow swatch mismatch also remains open. No test save was accepted to hide these differences.
 
 ## Explore Apex
 

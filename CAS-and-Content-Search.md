@@ -3,8 +3,8 @@
 # ⌕ CAS, content and fast search
 ### Find the item you recognize. Keep the identity you can verify.
 
-> **Development reference · October 21, 2026**  
-> The metadata backend, typo planning and native background transport are implemented. The new native CAS search presentation and its real card-selection proof remain unfinished. Do not interpret this design as a shipped search bar.
+> **Development reference · October 21, 2026**<br>
+> The metadata backend, typo planning and native background transport are implemented. A schema-5 real-CC lookup through the native worker also passed: five packages, 62 CASPs and five item families; typo + creator + type + CC filtering returned the correct lipstick package with 30 grouped swatches. The new native CAS search presentation and its real card-selection proof remain unfinished. Do not interpret this design as a shipped search bar.
 
 ## The intended workspace
 
@@ -49,7 +49,7 @@ The DLL worker retains at most the active request and the latest pending request
 
 ### Measured backend timing
 
-On a 539,005-row schema-4 snapshot, the recorded 50-repeat warm-query medians were approximately **0.19–0.79 ms**. The largest recorded warm sample was **0.97 ms**. A cold necklace query took **108 ms**; opening/verifying that snapshot took **9.2 seconds** outside the game.
+On a 539,005-row schema-4 snapshot, the recorded 50-repeat warm-query medians were approximately **0.15–0.79 ms** across two recorded runs. The largest recorded warm sample was **0.97 ms**. Cold necklace queries took **56–108 ms**; opening/verifying that snapshot took **9.2 seconds** outside the game.
 
 These measurements cover the metadata worker only. They exclude transport, native UI layout, thumbnail rendering and gameplay frame times. The older snapshot did not contain the new split-name aliases; tests of the alias feature use newly built schema-5 fixtures. A real large-library alias-index benchmark and in-game search qualification are still required.
 

@@ -9,7 +9,7 @@
 - New search work: pinned metadata cache, typo planning, camel-case aliases and a latest-request DLL transport are implemented. Native CAS search presentation and exact card-selection proof remain open.
 - Keyboard card navigation is being built with native click routing, actual column geometry and background CLI key delivery; runtime proof is pending.
 - Dynamic CAS Companion: supplied package audited, shared resource collisions identified and the feature comparison published. Full feature merging and runtime A/B performance comparison are pending.
-- Real Alien → Vampire → Alien edits: six requested eyebrow/skin-detail/earring selections read back, but the full retained-record comparison detected an unexpected shared-Human genetic-data change. This is a failed preservation gate.
+- Real Alien → Vampire → Alien edits: the second member passed all six requested category selections, repeated switching, 193 other-record comparisons and unchanged saves. The first member's strict comparison still fails a Human genetic-cache change; forensics match that Human's already stored shape and hairstyle. Qualify initialization separately; do not silently exempt genetics from comparison.
 - Bald eyebrow family: an explicitly requested swatch returned a different swatch. Keep the native mismatch open.
 
 The full CAS/Live/MCCC/F11, every-category/member, normal save/cold-load and Tray/Gallery release matrix is still required. [Architecture and failure detail](How-Apex-Works) · [Search detail](CAS-and-Content-Search) · [Merge inventory](Dynamic-CAS-Companion-Merge)
