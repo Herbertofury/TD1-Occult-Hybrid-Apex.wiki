@@ -360,3 +360,14 @@ checks remain intact. Its measured inventory median falls from 278.4 ms to
 - [ ] Compare cold startup, memory use, tail frame times and large-category responsiveness.
 
 [Follow implementation and evidence in PR #8](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/pull/8). The preservation failures documented in [How Apex Works](How-Apex-Works) remain release blockers independently of search.
+
+
+## V276: native form repairs
+
+An older Human/CC Werewolf look can contain beast head genetics and fur data even though it uses a Human rig. Select that variant and use **Reset Human/CC from Human** to replace its complete head, body, skin and wardrobe with the shared Human appearance. Then customize the CC look independently. The reset is explicit; opening CAS preserves existing CC edits. The EA beast and shared Human stay separate.
+
+Fairy's native paint header and radial now resolve the displayed form. **Wing Paint Mode** opens with the rear wing camera; actual orange brush marks survived a Fairy → Werewolf → Fairy test. Expanded EA portrait tooltips identify the displayed form. All 194 other captured appearances remained unchanged during the repaired-look test and during the wing-paint test. All 195 were checked again after test cleanup, with saved files unchanged and no new UI exception.
+
+Human/CC exposes the native head, ear and face-paint catalogs. One tested CC ear preset visibly applies, but the CLI's exact preset confirmation fails because the native getter returns no ID; Undo also leaves different facial-attribute bytes. These failures remain open. The test look was restored with the complete reset and compared again. This scoped UI qualification does not establish actual-save readiness or universal CC-preset compatibility.
+
+[Exact V276 scope and retained proof hashes](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/39299e2233a4fa4eec5f03ba651be7b5412e55d1/Reports/CAS_FORM_REPAIRS_V276.json).
