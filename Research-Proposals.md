@@ -66,3 +66,101 @@ The owner approved the shared content index and trustworthy slider inspector on 
 - Concurrent Apex/Foundry requests share completed or in-flight work. Crash/restart and watcher overflow preserve correctness without endless rebuild loops.
 - Incremental results match a clean rebuild across additions, removals, renames, same-size edits, duplicate providers, interrupted copies, patch changes and large libraries.
 - Compare baseline and candidate with identical settings. No missing content, arbitrary library caps, fidelity loss or compatibility regression to manufacture speedups.
+
+## Dynamic CAS → Apex: community evidence and merge safeguards
+
+Research captured 21 October 2026. Published as a research addendum on 22 October 2026. Research only: no Sims runtime tests were restarted, no fixes are claimed, and no third-party source code was adopted during this review.
+
+### Evidence and current baseline
+
+Reviewed the [Dynamic CAS Companion comments](https://www.curseforge.com/sims4/mods/dynamic-cas-columns/comments), including all 122 rendered comment/reply entries and expanded “Read more” sections. A deleted entry cannot be recovered or interpreted. The public listing attributes the project to maru. Comment claims are not automatically confirmed defects in Apex.
+
+The latest listed file was [9253317, uploaded 19 October 2026](https://www.curseforge.com/sims4/mods/dynamic-cas-columns/files/9253317), for game 1.128.90. Its file page explicitly had no changelog. Therefore an older author's promise to fix something is not proof the current file still has the issue, nor proof the fix shipped.
+
+The [current description](https://www.curseforge.com/sims4/mods/dynamic-cas-columns) already documents Ctrl+Shift+2 layout reset, up/down catalog navigation, P playback toggle, saved layouts, hidden-item management and an Alpha CC background warning. Preserve and verify those features; do not present them as newly invented requests. The [license page](https://www.curseforge.com/sims4/mods/dynamic-cas-columns/license) displays Creative Commons Attribution 4.0 International. Preserve attribution and exact provenance; review individual bundled components before adopting code/resources.
+
+### Priority 0: protect saved outfits and occult state
+
+#### CAS-01 — Incomplete removal of the nine-outfit limit
+
+Evidence: user_fd9c3r8ghx0llw01 reported a full-list error with no visible outfits six days before capture. Suzuli_x reported a nine-outfit error while only one outfit was visible five days before capture. The author acknowledged a leftover testing limit and later said its removal was incomplete. Another report could not see outfits even between two young-adult Sims. Separately, the author explained legitimate filtering by Sim type.
+
+Status: author-acknowledged historical defect; current-file resolution unverified. Do not collapse invisible filtered records, unsuccessful writes and count-limit failures into one diagnosis.
+
+Apex proposal:
+- No testing cap in the shipping persistence path. Count committed records, not stale counters or a filtered view.
+- Atomic outfit saves, validated read-back, stable record IDs, clear success/failure state and recovery of interrupted writes where possible.
+- Explicit total/compatible/filtered counts and an explanation of why a saved outfit is hidden.
+- Key ownership by Sim/form context and outfit category/slot. Never infer occult-form ownership from whichever form is currently rendered.
+
+Acceptance when testing is authorized: 0/1/8/9/10/100+ outfits; delete and resave; rename; interrupted write; upgrade/migration; adults/children/pets; two Sims of the same age; hybrid forms; clothing-only/makeup-only/hair-only application; undo; save/reload/restart. Preserve all unselected outfit slots and secondary forms. This extends existing Apex R001/R002/R004/R005, not a replacement for them.
+
+#### CAS-02 — Persistent preferences and lossless identity
+
+Evidence: a user asked whether hidden/favorite state survives restart; the author said it should. This is not yet a reproduced persistence failure. Shared settings examples contain long numeric resource IDs, while reinstalling did not reset off-screen layouts for multiple users.
+
+Apex proposal: versioned, idempotent migration of DCC layout/history/favorites/hidden state into Apex; preserve the old file and unknown keys; never equate reinstall with a settings reset. Keep resource identities lossless, using a 64-bit-capable representation or decimal/hex strings across JSON/JavaScript boundaries rather than unsafe numeric coercion. This precision risk is a design safeguard, not an established cause of the reported bugs.
+
+Acceptance: exact round-trip of IDs above JavaScript's safe-integer range, missing/reinstalled CC, duplicate providers, renamed packages, restart, partial migration failure and rollback. “Reset layout” must not erase favorites, history, hidden items or unrelated UserSetting.ini entries. Do not adopt commenters' broad settings-deletion workaround as product behavior.
+
+### Priority 1: compatibility and reliable navigation
+
+#### CAS-03 — Detect actual resource conflicts, not mod-name stereotypes
+
+Evidence: users isolated eyebrow-slider and CASQuickFind conflicts. Current documentation lists column-changing mods and Color Sliders' eyebrow package as conflicts, while listing base Color Sliders and More Traits as compatible. An older author reply also identified the More CAS Columns add-on as unnecessary/incompatible. Dsketch Pink UI was isolated by a user with empty head-category panels; other users reported different results with font/recolor variants. Early Color Sliders and More Traits comments contradict one another.
+
+Apex proposal: a single first-party CAS UI implementation with module feature flags, rather than independent overlapping override packages. Index exact GFX/UI resource IDs, payload hashes, versions and winning providers. Explain which feature loses ownership. Do not label every color/texture replacement safe or every font package broken solely by its name. Offer a non-destructive compatibility diagnostic, not automatic removal or load-order renaming.
+
+Acceptance: clean Apex; old DCC + Apex; duplicate DCC versions; More CAS Columns and its add-ons; base Color Sliders versus eyebrow package; CASQuickFind; named recolor/font variants; More Traits; Tidy CAS; HIDE CAS UI. Test head categories separately from body categories and separate package versions. Empty results must distinguish truly empty filters from failed initialization, resource conflict or unavailable data. Capture lastUIException/lastException evidence with consent and redact private paths where appropriate.
+
+#### CAS-04 — Off-screen controls, panel overlap and initialization
+
+Evidence: multiple users lost the resize handle beyond the viewport and reinstalling did not help. Reports also place the three side-panel icons over back buttons in traits, likes/dislikes, gender, orientation and boundaries panels. The author acknowledged overlap work and suspected initialization when History/Current Outfit tabs were missing.
+
+Current status: reset shortcut is documented now; some newer overlap and missing-tab reports remain useful regression fixtures, not proof they affect the current file.
+
+Apex proposal: clamp layout against the actual viewport and UI scale; keep a reachable reset command; recompute bounds after resolution/DPI/window-mode changes; give contextual menus input priority; suspend or reposition custom controls while native subpanels are active. Initialize once per valid CAS lifecycle, dispose listeners cleanly and expose failed initialization rather than silently omitting tabs. Feature-level toggles should share the same UI owner and data services.
+
+Acceptance: 2–6 columns, 50–100% thumbnails, accessibility scale extremes, narrow windows, resolution changes, repeated CAS entry/exit, head/body transitions, nested menus, swatch popups, focus changes and missing initialization dependencies. A layout reset preserves user content preferences.
+
+#### CAS-05 — Alpha CC transparency and background customization
+
+Evidence: a user reported selected Alpha hair rendering incorrectly with DCC; the author suspected the background feature and advised disabling it. The current description explicitly warns that transparent Alpha CC parts may disappear while that feature is enabled.
+
+Status: current documented limitation; exact rendering cause and Apex behavior not reproduced here.
+
+Apex proposal: isolate optional background rendering from Sim material/render ownership. Preserve Alpha CC transparency and draw order; provide a clear reversible background-off fallback. Do not “repair” the hairstyle/CASP or overwrite form appearance to fix a renderer problem.
+
+Acceptance: Alpha hair, eyelashes and transparent clothing; multiple backgrounds; rotate/zoom; human/occult forms; background off/on/off; saved background restoration; reference screenshots under the same lighting. Diagnose render-only disappearance separately from missing catalog entries or persistent CAS-part loss.
+
+#### CAS-06 — Eyebrow thumbnails and selected-item identity
+
+Evidence: user_xt4qql1y7vtevh4o described a regression eight days before capture: eyebrow thumbnails disappeared again, and selecting the eyebrow on the Sim no longer highlighted its catalog entry. The author promised another alignment fix. This is distinct from the separately reported eyebrow-slider package conflict. Current-file resolution is unverified.
+
+Apex proposal: maintain exact item/swatch/category selection identity across grid reflow, filters, thumbnail size and history/current-outfit navigation. Test eyebrow and other close-up categories separately; a visible but wrong thumbnail or highlighted item is a failure, not a cosmetic pass. Preserve the existing authentic-thumbnail research contract.
+
+### Priority 2: useful workflow improvements
+
+- **Current Outfit freshness:** the author describes clicking the icon to refresh after switching outfit category. Prefer event-driven refresh using Sim/form/category/slot generation IDs. Discard stale asynchronous results. Reuse the shared index and cached thumbnails, not another content scan.
+- **Exact outfit-slot copying:** Simterior explicitly requested individual slots, not whole categories. A reply about category checkboxes does not satisfy that request. Preview source, destinations and affected CAS categories, with undo and protection of unrelated forms/slots.
+- **Filename search, missing dependencies and cleanup export:** several users want CC filename search, a hidden-item cleanup list and broken-content reporting. Route all three through the already approved shared persistent content index. Show provider ambiguity and confidence; one package can own multiple items. Export a review list, not silent in-game file deletion. Any later cleanup should be explicit, reversible and performed safely outside active file use.
+- **Favorites and organization:** add visible favorite/hidden badges and optional category/subcategory browsing. Distinguish user-hidden catalog entries from EA reward/debug locks. The author currently recommends a separate unlocker rather than claiming DCC unlocks rewards. Keep masculine/feminine preference filters separate from eligibility or occult ownership.
+- **Keyboard and playback consistency:** P is documented and one user said it avoided the mouse-button pose-transition problem. Another reported fast-forward-like motion on resume with a controlled-position mod. Compare button and key paths, focus/text-entry guards and resumed animation time; do not blame PC performance without evidence. Arrow scrolling is already documented, so item-by-item preview navigation would need a distinct specification.
+- **Screenshot-friendly controls:** preserve the documented HIDE CAS UI compatibility and provide a discoverable way to hide custom overlays without losing state.
+
+### Reports not established as causal bugs
+
+A loading-screen freeze with lost unsaved progress has no logs or isolated reproduction in the thread. Treat its severity seriously, but do not claim DCC caused it or that its CAS-only scope proves it impossible. The comments about AI authorship likewise are not evidence of a specific security defect. Use reproducible builds, provenance and actual tests to establish trust.
+
+### Fit with the existing Apex research plan
+
+This work reinforces the existing shared-index/no-redundant-scans contract, authentic thumbnail identity, explainable conflicts and protected occult-form persistence. It must not create a separate CAS scanner, redefine a thumbnail as authoritative Sim state, or convert a UI cache into a saved-form baseline.
+
+Suggested order when implementation/testing is authorized:
+1. Persistence/identity/migration and the existing release-blocking occult regressions.
+2. One CAS UI resource owner, diagnostics, robust initialization and reachable controls.
+3. Alpha-background rendering, selection/highlight and category-specific regressions.
+4. Shared-index search/export and exact scoped outfit workflows.
+5. Optional organization and cosmetic polish, with measured frame/startup/memory and equivalent-work baselines.
+
+References: [Apex regression ledger](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/main/docs/USER_REPORTED_REGRESSIONS.md), [execution handoff](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/main/docs/CODEX_APEX_COMPLETE_EXECUTION_HANDOFF.md), [toolbox and provenance rules](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/main/docs/DEVELOPER_TOOLBOX.md). This addendum records evidence and proposed acceptance checks. It is not a completed implementation, compatibility certification or authorization to resume paused tests.
