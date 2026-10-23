@@ -1,6 +1,6 @@
 # SpinningPlumbobs collection
 
-The October 23 audit covers only the owner's supplied folder: 23 ZIP archives, 679 package files and 16 Python bytecode modules inside ten script archives. Originals remain unchanged. A local manifest records exact archive hashes and package inventories; nothing was installed indiscriminately or renamed.
+The October 23 audit covers only the owner's supplied folder: 24 ZIP archives, 679 package files and 16 Python bytecode modules inside ten script archives. Originals remain unchanged. A local manifest records exact archive hashes and package inventories; nothing was installed indiscriminately or renamed.
 
 ## Animated wings and tails
 
