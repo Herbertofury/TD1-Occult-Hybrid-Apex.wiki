@@ -2,6 +2,12 @@
 
 Updated October 23, 2026. This is the execution checklist for the current development build. An unchecked box is unfinished; retaining code or passing fixtures alone does not close a player-visible test.
 
+**Current execution order:** finish the Human/CC fur, animated-part and literal Companion work, then return to the reported Live interaction failure. The owner clarified that choosing **Dark Form in Live while Fairy was active** failed. Immediate CLI form selection is a different entry path and does not close that bug.
+
+Latest evidence: the V283 disposable session retains all 40 native appearances on cold load and all 195 captured records on full-CAS entry. All five members pass immediate Live Fairy → Vampire → Fairy, Mermaid and Werewolf selections with exact stored and active appearance comparisons. Actual CAS strip clicks select Fairy and Vampire in 50 ms and 46 ms respectively in this session. These are bounded observations, not universal latency or release claims.
+
+The chosen CC top survives the Human/CC Werewolf → beast → Human/CC round trip. Fur removal still fails the complete native outfit readback; the copy is refused and the original selected view restored. That failure remains open. See [SpinningPlumbobs Collection](SpinningPlumbobs-Collection) for the supplied-file audit and animation implementation requirements.
+
 ## First: switching must work
 
 - [ ] Reproduce and fix Fairy → Vampire and Fairy → every other owned form in native CAS and Live. Confirm the model, selected portrait, controls and actual owner all agree.
@@ -40,4 +46,4 @@ Scope: only the mods supplied in the owner's SpinningPlumbobs folder. Read origi
 - [ ] Measure CAS selection/category switching and Live pie-menu responsiveness with and without Apex; fix regressions and publish measured values. Do not promise impossible universal latency.
 - [ ] Complete the existing [Roadmap & Verification](Roadmap-and-Verification) and [open issues](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/issues), with concrete evidence for each closed gate.
 
-Current status: **development candidate; actual-save release qualification is open.** The next test starts with the reported Fairy exit failure, not another broad feature claim.
+Current status: **development candidate; actual-save release qualification is open.** Return to the exact Live Dark Form interaction after the current work; do not substitute a direct switch pass for that test.
