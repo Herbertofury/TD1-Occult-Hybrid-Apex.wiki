@@ -1,63 +1,47 @@
 [← Apex](Home) · [CAS search](CAS-and-Content-Search) · [How it works](How-Apex-Works)
 
-# ◇ Dynamic CAS Companion merge notebook
-### Keep the better implementation. Bring the missing conveniences across.
+# ◇ Dynamic CAS Companion integration
 
-The owner supplied `maru_Dynamic_CAS_Companion.package`. Its SHA-256 is `12cd97eedb4283330e89c898518bc21ff7542c938e1b0c63564d13d04d2b2d86`. The read-only audit found **25 resources**, including three GFX resources. Exported scripts were inspected locally; the donor package was not installed into the test profile.
+Apex now merges the owner's **actual compiled Dynamic CAS Companion**, rather than implementing only a similar toolbar. The current donor is `maru_Dynamic_CAS_Companion.package`, SHA-256 `054ca6a189a587063290df004a42072c5381e59404d33e58ddb737ab821cf9c3`. This is a different supplied revision from the older 25-resource inspection recorded here previously.
 
-The following assessment comes from that package inspection. The [author's feature page](https://www.curseforge.com/sims4/mods/dynamic-cas-columns) provides the public baseline. Credit: **maru**, [Creative Commons Attribution 4.0](https://www.curseforge.com/sims4/mods/dynamic-cas-columns/license). Apex's comparison and modifications do not imply the author's endorsement.
+Credit: **maru**, [Dynamic CAS Columns](https://www.curseforge.com/sims4/mods/dynamic-cas-columns), [Creative Commons Attribution 4.0](https://www.curseforge.com/sims4/mods/dynamic-cas-columns/license). Integration and modifications do not imply the author's endorsement.
 
-## What to retain, extend or port
+## What is included
 
-| Feature found in the donor | Apex decision | Qualification still needed |
-|---|---|---|
-| Edge-drag column resizing, reset shortcut | Compare against Apex's existing column slider; add the direct drag affordance if it remains cheap | Same viewport, UI scale and category; cold/warm timings |
-| Thumbnail scaling and automatic rearrangement | Keep Apex's independent card-size and horizontal/vertical gap controls; compare reflow cost | Recycled cells, partial last row, screen edges |
-| Resizing body, face, generic, featured-look and skin panels | Bring across missing panel coverage; current Apex custom fitting primarily targets clothing | Each actual panel, all supported forms |
-| Right-click favorites, favorite-only view and random choice | Integrate with stable resource/family identities and exact form ownership | Saved preferences and eligibility after patch/content changes |
-| Hidden-item mode and hidden-only view | Add reversible hiding without deleting or disabling packages | No interference with favorites, equipped items or search |
-| Recently selected-item history | Preserve as a browsing convenience alongside complete Apex appearance history | No confusion between “recent item” and reversible edit |
-| Dedicated swatch preview and compact hair colors | Compare native swatch handling; retain exact child variant and custom modifiers | Hair/brows, matching flags, color sliders, alternate forms |
-| Current outfit by category, individual/category removal | Integrate with Apex's native equipped category and optional text inventory | Layers, nonremovable defaults, undo, inactive forms |
-| Named saved outfits, selective application and fashion filtering | Port with explicit appearance/outfit scope; never overwrite gameplay or unrelated forms | Clothing/makeup/hair subsets and missing CC |
-| Eye preview/favorites and compatible color editing | Extend Apex color browsing using verified eye resources | Compatible textures; no claim every material can be recolored |
-| Background presets, sliders, saved colors and wheel | Port the useful controls; investigate alpha rendering before default enablement | Transparent Alpha CC must remain visible |
-| CAS animation pause/play and shortcut | Add focus-aware playback controls, separate from Live autonomy | Typing, dialogs, form animations and leaving CAS |
-| Expanded skin brightness and numeric input | Port precise controls only with actual native supported ranges and persistence | Boundaries, exact readback, CAS return and reload |
-| Persisted columns, scale and panel layout | Keep compatible Apex preferences and offer explicit migration | Reset, resolution/UI-scale changes and old settings |
+The reviewed package has 66 resources: three GFX movies, eighteen localization tables, four additional UI resources and forty-one textures. Apex retains all 65 dependencies byte for byte. Its combined CAS package has 71 resources, including the additional Apex resources.
 
-## Why this is a merge rather than another installed override
+The Customizer uses the donor's compiled classes and static initialization. Of 2,650 original method bodies, **2,633 remain byte-identical**. Seventeen narrowly reviewed adapters combine Apex's native CAS work and five additional named-form context checks. Build verification rejects unknown donor revisions, missing resources, unreviewed method changes and unresolved definition bindings.
 
-### V270 code now implemented; gameplay qualification pending
+The donor code retained by this process includes:
 
-Apex now includes a native-category companion toolbar and the donor's inspected
-right-button interaction pattern: favorite toggles, favorite-only browsing,
-reversible hiding, hidden-only browsing, recent choices and random eligible
-favorites. Preferences store stable catalogue keys, never Sim appearance data.
-They flush after idle rather than inside an input event. Badges touch recycled
-visible cells; queued actions retain their exact Sim, form, generation and feed.
+- Right-click favorites, favorite-only browsing, hiding, hidden-only browsing and recent selection history.
+- Edge resizing and donor panel coverage, thumbnail scaling and saved layout preferences.
+- Saved outfits, current-outfit tools, selective outfit application and category removal.
+- Eye previews and favorites, swatch helpers and numeric skin adjustments.
+- Background controls, saved colors and animation pause/play.
 
-CAS animation pause/play, a typing-aware Space shortcut, edge dragging for the
-existing Apex column layout and Ctrl+Shift+2 reset are also implemented. Apex's
-card size, spacing and selection styling remain in place. The text inventory
-remains an additional view. These code paths are not yet equivalent to a full
-donor merge: saved outfits, background/alpha controls, additional panel coverage,
-eye/swatches and numeric skin brightness still need implementation/qualification.
+**Retained code is not the same as qualified gameplay.** The corrected build is now detected in actual full CAS as the donor's native controls, with Apex's duplicate companion handlers disabled. Right-click favorites, every saved-outfit operation, transparency, keyboard focus and all panel layouts still need actual merged-build qualification.
 
-The donor changes the CAS Customizer and shared UI library resources that Apex also depends on. Loading both wholesale would leave resource order to choose a winner. It would not combine independent appearance handling, column work and the donor's drawers.
+## How Apex preserves its own features
 
-Apex's build process grafts inspected changes into the exact installed UI and checks that unrelated methods remain intact. Useful donor behavior should enter through that process, with narrow additions and explicit native service contracts. Raw shared-library replacement is not evidence of a correct integration.
+Apex continues to own its independent hybrid form graph, permanent preservation guard, category link/copy transactions, equipped-item view, search contracts, card spacing and selection effects. The integration bridges the donor's public column count, thumbnail scale and catalog width into Apex's existing geometry path. It does not install two competing Customizer overrides.
 
-The donor's resize method is guarded by a changed column count and updates multiple panel types. Apex already avoids repeated clothing reflow and retains a fitted recycled pool while moving between panels. Neither source inspection proves which feels faster. The runtime A/B comparison remains open; no winner has been declared.
+A pure UI context service identifies the selected Sim, exact named form and graph generation. Five donor helper methods use that context for cached selection, skin/eye state and outfit previews. They reject stale selection or a pending form switch. Outfit previews check the context lease again around the native outfit lookup. These checks prevent a cached Human or another occult from becoming the target simply because EA presents two physical portrait slots.
 
-## Merge acceptance
+The donor's unrelated methods and preferences are retained. Existing Apex features that are independently better are not discarded merely to copy the donor implementation.
 
-- [x] Inventory and decode the supplied package without writing it.
-- [x] Identify shared resource collisions and inspect the relevant scripts.
-- [x] Record the feature inventory, attribution and comparison strategy.
-- [ ] Measure both column paths under the same conditions.
-- [ ] Port all useful missing features and connect existing Apex equivalents.
-- [ ] Qualify native CAS, F11, all form owners, all household members and undo.
-- [ ] Test transparent CC, dialogs, keyboard focus, resolution changes and preferences.
+## What the test results establish
 
-The merge is **in progress**. This checklist deliberately does not mark code inspection as a completed feature port.
+Actual full-CAS entry in V280 retained all 195 captured native/named appearance records across the five-Sim test household. The donor class was detected with `native_controls: true` and `duplicate_handlers_installed: false`. The frozen V280 Python suite passed all 2,835 checks. The next native build passes sixteen CTest targets.
+
+Those checks do **not** establish equivalent runtime behavior for every donor feature, a performance win, or actual-save readiness. The background CLI's donor companion action path is still incomplete, and native right-click input has not been qualified. No zero-lag claim is made.
+
+## Acceptance still open
+
+- Actual favorites, hiding, history and saved-preference behavior after reload.
+- Column/card layout comparisons at the same viewport, UI scale and content set.
+- Saved outfits, eye/skin tools and previews across independent occult owners and household members.
+- Transparent CC, dialogs, keyboard shortcuts, search, recycled cards and resolution changes.
+- Complete CAS/Live/MCCC/F11, save and Tray/Gallery round trips.
+
+The merge is a **development candidate**. The [release verification page](Roadmap-and-Verification) keeps the remaining gates visible.

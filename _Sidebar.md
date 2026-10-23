@@ -10,6 +10,7 @@
 - [Occult Forms & Safety](Occult-Forms-and-Safety)
 
 ### Build & improve
+- [Active Player Checklist](Active-Player-Checklist)
 - [Roadmap & Verification](Roadmap-and-Verification)
 - [Tools & References](Tools-and-References)
 - [Research Proposals](Research-Proposals)

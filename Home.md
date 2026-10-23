@@ -8,6 +8,8 @@ Apex is a Sims 4 hybrid-occult project combining stable forms, a polished F11 Li
 
 ## Inside the mod
 
+**[Active Player Checklist](Active-Player-Checklist)** — the current execution order, starting with Fairy switching, Human/CC Werewolf fixes, animated parts and the literal Dynamic CAS merge. Unproved work stays unchecked.
+
 **[How Apex Works](How-Apex-Works)** — appearance ownership, native CAS fixes, packages/scripts/DLL responsibilities, linking/copying and what still fails.
 
 **[CAS & Content Search](CAS-and-Content-Search)** — filenames and readable names, creator hints, swatch families, typo search, keyboard navigation and measured worker timings.
