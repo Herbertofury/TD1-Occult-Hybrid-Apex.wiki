@@ -74,3 +74,22 @@ The matching V303 repeat passes 191 selections: all 42 directed native pairs on 
 Member setup still fails its speed target: five actual portrait clicks measure **1,621–2,001 ms**. Removing connection errors did not solve that delay. The next build pre-stages each exact member’s read-only menu against its captured native graph, allowing UI-thread presentation while the separate CLI handshake finishes. It retains one shared Human, exact owner/token checks and the permanent preservation guard. This architecture is implemented and being qualified; it is not yet a measured performance win.
 
 The purple Fairy layer survives two Vampire round trips without changing Human. The CLI Undo readback still fails because it assumed numeric selected colors; EA actually returns swatch-ID strings and resolves them through its palette. That projection is now corrected in the next build, which still needs actual Undo qualification. The original unresolved Undo is never replayed. The V303 test edits are discarded without saving; all twenty save/backup files remain unchanged.
+
+### V306/V307: full household repeat and measured local presentation
+
+V306 repeats **191 actual full-CAS selections**, all 42 directed native pairs on the fifth member, and all twenty exposed forms on every one of five household members. All **195 complete appearance records** and all twenty save/backup files remain exact. Actual Vampire/Human/Alien pointer clicks take **31–38 ms**. Member presentation still takes **1,405–3,556 ms**, so that build does not qualify the speed target.
+
+V307 builds the prepared form catalogue and EA link/copy panel from the exact opened native lease before the separate Source handshake. It retains one shared Human, independent native owners, native group/member/scope/model checks, claimed-command isolation and the permanent preservation guard. All five actual member clicks now finish on one frame in **737–854 ms**. Actual Vampire/Human/Alien form clicks take **31–43 ms**; queue handlers alone measure 0 ms at 1 ms resolution. **The member speed target remains open.** The next step is to measure the delay before the first frame and the local menu, pair and icon publication costs.
+
+The matching sources pass **2,912 Python tests and nineteen native targets**. Cold reload retains all forty complete native appearances and 155 named looks, including after Live simulation advances. Automatic full-CAS entry retains all 195 records. Native kind/owner checks do not substitute for every special-form mesh, shader or animation test.
+
+The actual native wing UI applies green swatches and a purple layer; the complete Fairy edit survives two Vampire round trips and Human stays exact. Correctly resolving EA swatch IDs acknowledges the first color Undo. The second Undo has no verified appearance change, remains unresolved, and is not replayed. An existing empty palette still starts gray; default-color repair and complete paint history remain open. The V306 edits were discarded without saving.
+
+- [ ] Meet the member-switch speed target with measured actual clicks, including the delay before the first frame.
+- [ ] Restore the exact legacy inherited/equipped hair state through Undo.
+- [ ] Complete actual paint history and initial empty/gray wing defaults without silently rewriting saved edits during navigation.
+- [ ] Complete edited MCCC/phone/F11 and native whole-household Tray/Gallery round trips.
+- [ ] Finish special-form meshes, head/ear/fur/tail behavior, every preset/slider and the installed SpinningPlumbobs animations.
+- [ ] Measure Live interaction/pie-menu and large-CAS-category responsiveness against the matching game baseline.
+
+Current status: **development candidate; actual-save release qualification remains open.**

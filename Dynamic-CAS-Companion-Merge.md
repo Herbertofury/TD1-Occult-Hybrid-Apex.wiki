@@ -45,3 +45,5 @@ Those checks do **not** establish equivalent runtime behavior for every donor fe
 - Complete CAS/Live/MCCC/F11, save and Tray/Gallery round trips.
 
 The merge is a **development candidate**. The [release verification page](Roadmap-and-Verification) keeps the remaining gates visible.
+
+V307's matching sources now pass 2,912 Python tests and nineteen native targets. The literal donor adapters and existing preferences remain in the combined package. Native form controls and EA link/copy panels are checked across the V306 191-selection household repeat; all 195 complete records stay exact. V307 cold-load and normal full-CAS entry retain those records. Five actual member selections now finish the prepared catalogue and native pair panel on one frame in 737–854 ms. This still misses the responsiveness target and does not close the donor input, history, visual, edited persistence or Tray/Gallery gates above.
