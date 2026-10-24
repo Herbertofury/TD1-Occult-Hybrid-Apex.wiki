@@ -1,5 +1,21 @@
 # Performance Research
 
+## 20:58 UTC supplement: RA-P03 synthetic parity, integration still open
+
+**24 October 2026; additive to r4. RA-P03 remains P1 and open: synthetic parity validated, integration unqualified. All twelve tasks remain open.** This update concerns only the research packet captured **20:17:54–20:23:04 UTC** and the isolated cloud validation completed by 20:58. It makes no claim about the latest installed or loaded build. Earlier failed runtime evidence and dated V322 observations remain historical.
+
+**H, executed synthetic evidence:** the **original, unchanged harness passed 48/48 cases**: 23 pure/normalizer rows, 17 switch scenarios and eight recovery scenarios. Expected values used the supplied source oracle; unchanged switch/recovery excerpts were compared against the candidate's anchor-count-checked substitutions. No original assertions, oracle or candidate files were weakened or edited.
+
+Separate additions also passed:
+- **Seven cache checks:** typed/large-ID and signed-zero distinctions; independent mutable result copies; unknown outfit/genetics bytes; repeated uncached exceptions and repair; the 32-entry cap; subtype/resource-marker bypass.
+- **Two suites:** exact fingerprint-exception traces across the existing eight recovery scenarios, including swallowed errors; and same/different-key nested cache entry against the uncached source-backed wrapper.
+- **Stricter reruns of the existing 25 switch/recovery scenarios:** exact types, dictionary insertion order, float bits and mutable aliases through tuples/dictionary keys. **These are not 25 new cases.**
+- **Three second-invocation checks:** in-memory pending records refused another native operation, setter or save after fake lost ACK, native failure or setter rejection.
+
+Do not sum reruns into unique coverage. All five bounded processes exited zero, with empty stderr, under **CPython 3.12.14 on Linux**; original packet files remained unchanged per the retained integrity receipts. Execution durations are diagnostic receipts, **not comparative performance measurements**. Validation-report SHA-256: `75fb60150bfd044939177804ef878cdd1f1d1d8e119cdaf2eda94942190f60c7`.
+
+**Limits and next acceptance:** the candidate remains **unintegrated**. This does not qualify Python 3.7, real native resource keys, owner callbacks/thread affinity, recursive transactions, game/UI behavior, full transactions, disk durability, fsync/crash recovery or durable replay. Matching a raw malformed-base64 exception preserves source behavior; it does not endorse its robustness. A 32-entry cap is not a byte bound; key/deep-copy cost and speed benefit are unmeasured. First reconcile the packet's per-file hashes with current source, then retain fresh observed evidence, complete final all-owner readback and every durability/identity gate during any separately approved integration. Do not transplant the fixture into changed source or infer a speedup from parity. The existing pinned [fingerprint](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/apex_core/form_appearance.py#L69-L117) and [guard-loop](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/apex_core/hybrid_persistence.py#L646-L712) references explain RA-P03's target; they are **not asserted to be the later packet's exact source revision**.
+
 ## 20:06 UTC addendum: V322 report and newer observer source
 
 **Revision 2026-10-24.r4, separately timestamped update on 24 October 2026.** The main body below remains the **20:02 UTC research checkpoint**. This addendum supersedes its latest-candidate/observer-source descriptions where they differ; earlier timings, failures and evidence limits remain historical, not erased. **RA-P08 remains P0 and open: V322 report unqualified, production readiness false.** No RA task is runtime-closed.
@@ -132,7 +148,7 @@ CASBridge/script/DLL/overlay-manifest differ from the copied V318 candidate; the
 |---|---|---|---|
 | RA-P01 | P0 | Open: critical-path tracing | Trace member switching before the first usable frame |
 | RA-P02 | P0 | Open: measure, then design | Bound Live transactions without weakening durability |
-| RA-P03 | P1 | Open: scoped cache candidate | Memoize immutable expected fingerprints |
+| RA-P03 | P1 | Open: synthetic parity validated; integration unqualified | Reconcile the tested packet before integrating expected-evidence reuse |
 | RA-P04 | P1 | Open: callback trace required | Measure native Sync and canonical-write amplification |
 | RA-P05 | P1 | Open: scheduler candidate | Separate F11 interactive and slow preview work |
 | RA-P06 | P1 validity / P2 optimization | Open: capture-path qualification | Keep screenshot readback and encoding out of clean timings |
@@ -179,7 +195,7 @@ Sources: [switch](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/90
 
 ### RA-P03 Memoize immutable expected fingerprints
 
-**Priority:** P1 · **Status:** Open: scoped cache candidate
+**Priority:** P1 · **Status:** Open: synthetic parity validated; integration unqualified
 
 **Evidence and target.** Expected appearance fingerprints repeatedly validate/decode, normalize, serialize and hash the same captured payload within guard/reconciliation loops; final diagnostics also have adjacent evidence reads.
 
