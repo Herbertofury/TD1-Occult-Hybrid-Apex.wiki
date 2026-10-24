@@ -2,34 +2,69 @@
 
 ## What to do first
 
-1. **Protect correctness and establish the exact candidate.** Reconcile this public snapshot with the active developer's current source and installed bytes before applying a recommendation. Keep existing failures and pending qualification gates open.
+1. **Protect correctness and establish the exact loaded candidate.** Six installed disk hashes now match V319, but loaded-code identity remains unknown. Reconcile the public snapshot, bounded local source delta and active developer's current code before applying a recommendation. Keep existing failures and pending qualification gates open.
 2. **Measure the largest delays first: RA-P01 and RA-P02.** Published V312 member presentation is 631–749 ms and initial uncontended Live switching is 1.47–2.04 s. The current pair-panel update is already 1–2 ms. Trace the pre-first-frame path and complete durability path, not only the cheap widgets.
 3. **Remove repeat pure work: RA-P03 and RA-P11.** Operation-local expected-fingerprint reuse is lower risk than a new transaction architecture. Tray paging currently rebuilds the library; connect that concrete gap to the already-approved shared-index work.
 4. **Remove unrelated waiting: RA-P05, with RA-P06 for measurement validity.** Separate optional F11 previews from interactive dispatch; mark capture frames and avoid synchronous capture I/O in clean timing runs.
-5. **Profile before suppression or wider parallelism: RA-P04, RA-P08, RA-P09 and RA-P12.** Preserve external edits, owner authority, exact source proof and visual completion. Then address per-frame F11 parsing and browser-only polling with RA-P07/RA-P10.
+5. **Profile before suppression or wider parallelism: RA-P04, RA-P08, RA-P09 and RA-P12.** Preserve external edits, owner authority, exact source proof and visual completion. Credit V318's existing worker/layout work and V319's precompiled/reused preview shaders; neither closes the remaining runtime gates. Then address per-frame F11 parsing and browser-only polling with RA-P07/RA-P10.
 
 No fixed percentage gain, FPS increase or zero-hitch guarantee is supported. The aim is less repeated work, shorter longest stalls and faster usable UI with identical content and preservation behavior.
 
 ## Evidence cutoff and noninterference
 
-Revision **2026-10-24.r1**. Research cutoff: **24 October 2026, 18:05 UTC**. Public source was pinned at 17:36 UTC to development branch `apex/recover-and-harden`, commit [9093284d993297f1f7382c4cbc9cc2da4230d51f](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/commit/9093284d993297f1f7382c4cbc9cc2da4230d51f). All Apex source links in this document refer to that snapshot, not the separate local-source checkpoint below. The sparse default `main` branch is an older recovery/documentation checkpoint, not the complete implementation audited here.
+Revision **2026-10-24.r2**. Research cutoff: **24 October 2026, 18:25 UTC**. Public source was pinned at 17:36 UTC to development branch `apex/recover-and-harden`, commit [9093284d993297f1f7382c4cbc9cc2da4230d51f](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/commit/9093284d993297f1f7382c4cbc9cc2da4230d51f). All Apex source links in this document refer to that snapshot, not the separate local-source checkpoints below. Later local files are identified by relative name, verified line spans where available and SHA-256, not falsely linked to the older commit. The sparse default `main` branch is an older recovery/documentation checkpoint, not the complete implementation audited here.
 
 **Do not interrupt or modify the active developer's work, running game, installed mods, saves or protected original profile.** Use the developer's existing approved disposable-test workflow only when its current run is complete and they choose to apply these tasks. This handoff contains research and implementation options, not permission to install, inject, change security, start profiling or run concurrent tests. No measured improvement is claimed.
 
-**Local/runtime reconciliation remains incomplete.** A supported scoped read-only approval succeeded at **18:00:45 UTC** (exit 0): profile metadata reports **1.128.90.1030**, Config.log reports **Release DX11 64-bit**, and Mods/Apex metadata is readable. This resolves the earlier profile-access blocker. Installed artifact hashes, actual loaded-module/image identity, Git worktree/uncommitted state and runtime qualification remain unverified; a narrow installed-artifact read is underway. Profile metadata is not proof of the currently loaded image or mod bytes. Respect remaining access restrictions, do not infer deployment from source freshness, and do not treat the older public V315 qualification state as the latest local V318 result.
+**Disk identity is established; loaded-code/runtime qualification is not.** Supported scoped read-only approval at **18:00:45 UTC** established profile metadata **1.128.90.1030** and Config.log **Release DX11 64-bit**. Six installed artifacts were then read twice, stably, at **18:05:05 UTC**; all six hashes match the later inspected V319 candidate manifest. The script contains epoch `2026-10-24-precompiled-preview-rust-v319`. These are installed disk facts, not proof of what the running process imported or mapped. Actual loaded-module/image identity, Git worktree/uncommitted state and uncontended runtime qualification remain unknown. Respect remaining access restrictions; do not combine the old V318 source capture, V319 disk files and older timings into one tested build.
 
-Evidence classes: **S** = pinned source; **R** = repository-reported runtime/benchmark result, not rerun here; **I** = engineering inference or candidate; **U** = unproved/pending. Preliminary local source observations are not runtime proof. The current priority reflects impact and risk, not a promised speedup. “Instant” means prompt honest feedback plus measured completion; pending feedback is not completed mutation.
+Evidence classes: **S** = inspected source, with public commit or local file digest specified; **D** = stable installed-disk identity; **R** = repository-reported runtime/benchmark result, not rerun here; **I** = engineering inference or candidate; **U** = unproved/pending. Source and disk observations are not loaded-runtime proof. The current priority reflects impact and risk, not a promised speedup. “Instant” means prompt honest feedback plus measured completion; pending feedback is not completed mutation.
 
-## Local source checkpoint V318
+## Local source checkpoints and installed identity
 
-**Source-only evidence, not deployment or runtime qualification.** Read-only capture at **17:38:29 UTC** selected **303 files / 6,176,346 bytes** with stable per-file reads. This was **not an atomic repository snapshot**. Ten key files remained unchanged on recheck at **17:51:49 UTC**. The candidate manifest identifies `2026-10-24-rust-cas-workers-v318`, 108 modules, bundle SHA-256 `c9a6c793837b5741f94720e7a563439c1ddd7b51140527cc508f7ef1b750f0e6`. Its deployed/runtime/F11-loader qualification flags are all false; they do not establish what is currently loaded.
+### V318 source baseline
+
+**Source-only evidence, not deployment or runtime qualification.** Read-only capture at **17:38:29 UTC** selected **303 files / 6,176,346 bytes** with stable per-file reads. This was **not an atomic repository snapshot**. Ten key files remained unchanged on recheck at **17:51:49 UTC**. The copied V318 candidate manifest identifies `2026-10-24-rust-cas-workers-v318`, 108 modules, bundle SHA-256 `c9a6c793837b5741f94720e7a563439c1ddd7b51140527cc508f7ef1b750f0e6`. Its deployed/runtime/F11-loader qualification flags are all false; this historical manifest does not establish current disk or loaded identity.
 
 Already present in this local source:
 - `Metadata/src/appearance_worker.rs` uses **two threads / four in-flight jobs** for **copied equipped-stamp bytes only**. File SHA-256: `56eba076230381b73f9feb707464c4f78c9c511c6e8a6b26f04ce41d88f90807`.
 - Native capture/serialization stays on the owner thread; result polling checks exact scope, channel, Sim, owner and generation. This does **not** offload model capture, Sync, native mutation or Live durability, and it does **not** replace complete comparators. `NativeOverlay/Source/ApexNativeCasEngineWin.h` SHA-256: `6ed21083d12cf68d291b699454ac3460188a984349e49f4f5ccfa66025f975a7`.
 - `catalog_columns_methods.as` already has one geometry owner, queued preferences, one final layout per frame and a **700 ms persistence delay**. Its dirty-bit/visible recycled-cell work is not a whole-library scan. File SHA-256: `f154cb04f250518a110479a068fbca80fb612517bb7592763e621a8daeb16c9e`.
 
-**Effect on TODOs:** do not propose another generic worker pool or rebuild the existing column batching. RA-P03 is operation-local expected-evidence reuse, not replacement of V318's stamp worker. RA-P04 still requires native capture/Sync tracing; RA-P08 should measure remaining resolution/publication cost while preserving the local geometry design. RA-P02's Live durability path is not offloaded by this stamp worker. Every remaining candidate must first be compared with the complete current local source. No local timing gain or deployed-build identity is established by this checkpoint.
+**Effect on TODOs:** do not propose another generic worker pool or rebuild the existing column batching. RA-P03 is operation-local expected-evidence reuse, not replacement of V318's stamp worker. RA-P04 still requires native capture/Sync tracing; RA-P08 should measure remaining resolution/publication cost while preserving the local geometry design. RA-P02's Live durability path is not offloaded by this stamp worker. Every remaining candidate must first be compared with the complete current local source. This source baseline alone establishes neither a timing gain nor installed identity.
+
+### V319 bounded source delta and reported validation
+
+**S:** A later exact-file checkpoint at **18:14:55 UTC** read **27 files / 1,714,111 bytes**, with **zero unstable reads**: **6 changed, 16 identical and 5 new** relative to the V318 comparison set. It is a bounded per-file comparison, not an atomic repository snapshot or a Git-clean declaration.
+
+V319 primarily moves preview shader compilation to build-time embedded DXBC and reuses the vertex shader, pixel shader and input layout for the **same DX11 device**. Source locations: `ApexSimPreview.h:6–7,196–207` and `ApexPreviewShaders.cmake:3–26`. Shader equations match the old version after comments/whitespace are removed. That textual equivalence is not independent pixel/runtime proof. Scene buffers, textures and setup remain; this is not a general scene-cache or GPU-compute rewrite.
+
+The Rust stamp worker, column/search/equipped UI, native Sync, Live transactions/finalizer, F11 FIFO and browser paths in this comparison are **unchanged from V318**. Thus V319 does not resolve RA-P02's synchronous durability or RA-P05's queue head-of-line risk. RA-P08 already has partial implementation (bounded worker/layout/publication mechanisms), but qualification remains open. **None of RA-P01–RA-P12 is runtime-closed by this update.**
+
+| Local V319 evidence | SHA-256 |
+|---|---|
+| `ApexSimPreview.h` | `b8807d8d635bf0f38296df2fa2bc540fda5de99d7eca56607adf167f0bd6734a` |
+| `ApexPreviewShaders.cmake` | `c19dc47ebdfa56354f4a932e0a0722a05121ff665d7630058dbf11dee971767f` |
+| HLSL shader source | `2b3c163532aa87f4e206e9a464bbd231f47e9988480558b77e6d1172d3ecbc1c` |
+| `Reports/CAS_MERGE_OPTIMIZATION_V319.json` | `9529c652b317985c0a417a6e870c691c5aff112a8ba2b53f2489fb742fb688a8` |
+| `manifests/candidate-build.json` | `cef999297b3aa83baa91e23ff9c35504fe293678dc7d5f8e4ceb72a37d03b06a` |
+
+**R, not independently rerun:** `CAS_MERGE_OPTIMIZATION_V319.json:15–32` reports 20 native targets, 33 Rust tests, 64 differential packets and preview pixel validation. Its **V318 actual-game subsection** reports a **17,733-byte packet**, **0.6361 ms capture/submit**, **0.0671 ms compute**, **2,048 ms refresh** and **682 ms maximum slice**. Native/GPU tests were running concurrently, so this is **not uncontended performance qualification** or a measured V319 speedup. Do not add overlapping spans or extrapolate tails from these observations. Measure the remaining capture/native resolution/refresh/publication boundaries before expanding worker offload.
+
+### Installed V319 disk checkpoint
+
+**D:** At **18:05:05 UTC**, six installed artifacts had identical hashes across two reads and unchanged three-point size/mtime/creation stats. Each file was stable during its reads; the set is **not an atomic cross-file snapshot**. All six hashes match the later inspected V319 candidate manifest. The installed script's version constant is `2026-10-24-precompiled-preview-rust-v319`; the overlay manifest references the measured script/DLL hashes and declares `game_runtime_verified:false`.
+
+| Artifact relative to the Apex mod folder | Bytes | SHA-256 |
+|---|---:|---|
+| `ApexCASBridge.package` | 1,504,983 | `700cac3631af5a0a3c5178306ee27e79f637430f59a2ff6ad3a807a55bca0148` |
+| `ApexCASUnlocks.package` | 16,550 | `b6e59c33b783530ba6d771fc98e69d21b719d95e48d9329f59ce5f2f4379c6e5` |
+| `ApexOccultHybrid.package` | 264,471 | `db8d3b8ec49fed2d798f4d061a919b4f8d116ac320a8556fc0b4880a776055c2` |
+| `ApexOccultHybrid.ts4script` | 1,062,224 | `1ca340e57790283c704cdeeec5697ce98f978409a5c6d1358536feedfd39807a` |
+| `Native/ApexOverlay.dll` | 4,957,696 | `3a83d2d4008f674fbbc6b2a055ce1236394625644f2be9fcb3cf2cb087e21e22` |
+| `Native/overlay-manifest.json` | 1,248 | `fee202b7bd860c827b9384b7d1fb1fa496c0e54a29ed71497de1983d9c9e1b1c` |
+
+CASBridge/script/DLL/overlay-manifest differ from the copied V318 candidate; the two other packages match. Files changed between the 18:00 metadata observation and 18:05 hash reads. Matching disk references establishes manifest/artifact correspondence, **not reproducible-build proof, currently loaded code or gameplay acceptance**. The existing source/runtime distinction and unresolved Git/loaded-image limits remain.
 
 ## Stable TODO ledger
 
@@ -42,7 +77,7 @@ Already present in this local source:
 | RA-P05 | P1 | Open: scheduler candidate | Separate F11 interactive and slow preview work |
 | RA-P06 | P1 validity / P2 optimization | Open: capture-path qualification | Keep screenshot readback and encoding out of clean timings |
 | RA-P07 | P2 | Open: profile, then cache | Publish immutable F11 view data once per response |
-| RA-P08 | P1/P2 after cold trace | Open: publication profiling | Bound native catalog resolution and publication |
+| RA-P08 | P1/P2 after cold trace | Open: partial implementation; qualification pending | Bound native catalog resolution and publication |
 | RA-P09 | P2 | Open: lifecycle trace required | Measure complete-transition visual refresh amplification |
 | RA-P10 | P2 | Open: browser-only candidate | Coalesce fallback polling and reject stale responses |
 | RA-P11 | P1 | Open: approved index workstream | Stop rebuilding Tray for each page and filter |
@@ -52,7 +87,7 @@ Already present in this local source:
 
 The gameplay backend targets Python 3.7 compatibility; Python 3.13 host CI is not the game interpreter. Native CAS is ActionScript/GFx plus C++ owner callbacks, not browser DOM. F11 is Win32/DX11 with ImGui 1.92.8; metadata uses an offline Rust/SQLite worker; preview assembly is a separate .NET 8 Windows helper. Locks/GIL do not grant engine-thread authority. See [build composition](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/NativeOverlay/CMakeLists.txt#L1-L56), [compiler/host distinction](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/.github/workflows/validate.yml#L14-L41), [preview architecture](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/PreviewWorker/README.md).
 
-Already implemented in the public snapshot: next-frame local form gestures, typed owner/generation checks, notified CAS pipe, worker search, progressive equipped cards, retained geometry/pair caching, immutable native comparison baseline, history externalization, exact-byte acknowledgement, batched package reads, Windows pinned metadata caching, and releasing the render mutex before real Present. Do not restart these as absent features. Current local V318 may contain further changes not reconciled here.
+Already implemented in the public snapshot: next-frame local form gestures, typed owner/generation checks, notified CAS pipe, worker search, progressive equipped cards, retained geometry/pair caching, immutable native comparison baseline, history externalization, exact-byte acknowledgement, batched package reads, Windows pinned metadata caching, and releasing the render mutex before real Present. The local checkpoints additionally credit V318 worker/column batching and V319 embedded/reused shaders. Do not restart these as absent features; later developer changes still require reconciliation.
 
 Exactly one shared Human, independent true occult/named owners and household members, unknown/opaque fields, copy/link semantics and fresh native edits must survive. UI/thumbnail caches never become authoritative form state. Originals and issued intent must be durable before the single native action; uncertain outcomes block replay. Native owner callbacks, Python game callbacks and DX11 render ownership are distinct. [Controlling requirements](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/docs/CAS_SHARED_HUMAN_REQUIREMENTS.md), [player-first rule](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/.cursor/rules/apex-player-first-hybrids.mdc).
 
@@ -79,6 +114,8 @@ Sources: [presentation observer](https://github.com/Herbertofury/TD1-Occult-Hybr
 **Implement and qualify.** Measure each phase/bytes and longest owner-thread slice first; preserve current V313/V314 fixes and reconcile newer local work. Explore immutable off-thread preparation and explicit resumable plan/commit only with revalidation on every owner-thread resume. Native mutation must wait for checked durable originals and intent; final success waits for durable evidence. Fault-inject crash/lost ACK/disk full/revision conflicts at every boundary. No worker game access or blind replay. Gate architecture/storage migration separately with recoverable rollback.
 
 Sources: [switch](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/apex_core/form_bank.py#L663-L866), [atomic writer](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/apex_core/cas_bank_transaction.py#L174-L310), [queue budget](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/apex_core/command_queue.py#L93-L130).
+
+**r2 local-source reconciliation.** The compared V319 Live transaction/finalizer paths are unchanged from V318. The current durable writer enforces canonical-thread ownership and cannot simply be invoked on a worker unchanged. An off-thread durability design requires an explicit new ownership/acknowledgement contract, not just a thread wrapper. Installed V319 bytes and preview shader reuse do not qualify this redesign.
 
 ### RA-P03 Memoize immutable expected fingerprints
 
@@ -130,15 +167,19 @@ Sources: [capture implementation](https://github.com/Herbertofury/TD1-Occult-Hyb
 
 Sources: [per-frame copy and parse](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/NativeOverlay/Source/TD1ApexD3D11Proxy.cpp#L3914-L3985), [ImGui 1.92.8 font warning](https://github.com/ocornut/imgui/blob/v1.92.8/imgui.cpp#L523-L536).
 
+**r2 existing-work credit.** Local source already uses ImGuiListClipper in F11 grids (`TD1ApexD3D11Proxy.cpp:1962,2776,3717`). Reuse those paths; do not propose basic grid clipping as absent. The remaining source-supported candidate here is unchanged-response copying/parsing, not a wholesale renderer replacement.
+
 ### RA-P08 Bound native catalog resolution and publication
 
-**Priority:** P1/P2 after cold trace · **Status:** Open: publication profiling
+**Priority:** P1/P2 after cold trace · **Status:** Open: partial implementation; qualification pending
 
 **Evidence and target.** Native search already resolves up to eight rows in a nominal 2 ms inter-call slice; individual native calls remain nonpreemptible. Changed feeds still filter/sort/compare and replace all items. Equipped publication is already progressive and geometry retained.
 
 **Implement and qualify.** Separate cold/warm native resolution, feed replacement, card bind, layout and first useful result timings. Attempt stable-identity incremental updates only if the real EA API supports them; otherwise budget publication without mismatched selection indices. Preserve lossless resource IDs, swatches, layered identities and native geometry. Test 2/6/12 columns, narrow views, large CC, new queries, snapshot/member/form changes and category return. Keep untouched-native-feed fallback; never hide entries to improve timings.
 
 Sources: [search publication](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/CASUi/catalog_search_methods.as#L265-L387), [equipped progressive updates](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/CASUi/equipped_category_methods.as#L111-L183), [retained geometry](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/CASUi/catalog_cards_methods.as#L94-L174).
+
+**r2 partial implementation, qualification still open.** V318 already supplies the copied-stamp worker, one geometry owner, one final column layout per frame and dirty/visible-cell handling; the V319 comparison leaves columns/search/equipped paths unchanged. The V319 report’s V318 actual-game subsection records 2,048 ms refresh and 682 ms maximum slice under concurrent native/GPU tests. Those reported observations motivate tracing remaining resolution/publication work, but are not an uncontended baseline, a V319 speedup or task closure. Preserve existing slices and measure the individual native calls and final feed publication separately.
 
 ### RA-P09 Measure complete-transition visual refresh amplification
 
@@ -186,9 +227,11 @@ Use bounded monotonic phase markers and counters before broad profiling; align c
 
 Python 3.7 threads do not parallelize ordinary Python bytecode; async does not make CPU work parallel, and neither gives game-object authority. Worker candidates are copied plain-data parsing/hashing/encoding and I/O with owner-thread revalidation on completion. Keep engine getters/setters on verified owners. ImGui context/font work and DX11 immediate-context/Present remain on the render owner. GPU compute is an optional preview experiment only after bulk arithmetic dominates including upload, synchronization and readback; no CUDA-only dependency or deferred-context rewrite without evidence. [Python 3.7 threading](https://github.com/python/cpython/blob/v3.7.17/Doc/library/threading.rst), [asyncio](https://github.com/python/cpython/blob/v3.7.17/Doc/library/asyncio-dev.rst), [DX11 ownership](https://learn.microsoft.com/en-us/windows/win32/direct3d11/overviews-direct3d-11-render-multi-thread-intro).
 
+V319 already embeds build-time DXBC and reuses same-device shaders/input layout. Do not prescribe those as missing optimizations. Remaining scene buffers/textures/setup need separate measurement; preserve device-loss/change, lifetime, pixel/color and bounded-memory checks. A matching shader equation or reported pixel check is not proof of a frame-time gain.
+
 ## Acceptance checklist
 
-- [ ] Reconcile exact game build, installed candidate/dependency hashes, current source changes and workload. A source snapshot alone is not deployed-build proof.
+- [ ] Bind the observed V319 installed disk hashes to the exact loaded/tested code through the established permitted workflow; reconcile game build, current source changes and workload. Disk/source correspondence alone does not close this gate.
 - [ ] Record matched baseline/candidate runs with identical work, explicit cold/warm state and no unrelated concurrent profiling, captures or builds on the Sims machine.
 - [ ] Separate input-to-feedback, queue wait, owner execution, first useful UI, actual result completion and visible presentation. Keep every small-sample value; report p50/p95/p99 only with sufficient sample counts, plus maxima.
 - [ ] Count bytes, opens, fsyncs, JSON/hash/clone work, native calls, canonical writes, readbacks, refreshes, rebuilds and queue age. Measure the longest nonyielding callback, not only total time or average FPS.
@@ -203,14 +246,23 @@ Python 3.7 threads do not parallelize ordinary Python bytecode; async does not m
 
 ## Research status and change log
 
-### 2026-10-24.r1
+### 2026-10-24.r2
+
+- Preserved the original r1 files byte-for-byte before this targeted update.
+- Added stable installed V319 disk hashes and their match to the later candidate manifest; loaded-code identity and Git worktree state remain unknown.
+- Added the bounded 27-file V319 delta: embedded build-time DXBC and same-device shader/input-layout reuse. Credited existing work rather than reopening shader compilation/cache tasks.
+- Added report-qualified V318 packet/worker/refresh timings and V319 host/differential/pixel validation claims, explicitly not independently rerun or uncontended performance qualification.
+- Marked RA-P08 partial implementation with qualification pending. All 12 RA tasks remain open; unchanged Live/native/F11 paths retain their previous investigation scope.
+
+### 2026-10-24.r1 historical checkpoint
+
 
 - Completed pinned public-source audit, primary-source methods review and reconciliation against existing live-wiki proposals.
 - Established 12 stable RA task IDs, source spans, scope-specific priorities, implementation options and qualification/rollback requirements.
 - Added concrete Tray per-query rebuild/grouping/count-only encoding evidence and repeated resource-verification pass evidence, while crediting existing batching and cached metadata search.
-- Added verified local V318 source excerpt: per-file stable capture and recheck, bounded copied-stamp workers, owner-thread scope checks and existing column layout batching. Installed/deployed identity, uncommitted changes and full local-runtime reconciliation remain pending.
-- Resolved the earlier profile-read blocker through the supported scoped approval: profile version 1.128.90.1030 and Release DX11 64-bit configuration metadata are readable. Installed hashes/loaded identity and runtime qualification are still unverified; configuration metadata is not deployment proof.
-- No implementation, runtime benchmark, game change or production-readiness claim is made by this research revision.
+- Added verified local V318 source excerpt: per-file stable capture and recheck, bounded copied-stamp workers, owner-thread scope checks and existing column layout batching. Installed/deployed identity, uncommitted changes and full local-runtime reconciliation were pending at r1's cutoff.
+- Resolved the earlier profile-read blocker through the supported scoped approval: profile version 1.128.90.1030 and Release DX11 64-bit configuration metadata became readable. Installed hashes/loaded identity and runtime qualification were unverified at that checkpoint; later disk evidence is recorded in r2 above.
+- Neither revision makes an implementation, new runtime benchmark, game change or production-readiness claim on behalf of this research.
 
 For later revisions, preserve RA IDs. Update each task's status, exact source/candidate reference, new evidence class, measured sample scope, tests and rollback together in this handoff and its Performance Research companion. Mark “implemented” separately from “runtime-qualified”; a passing host fixture is not a gameplay or pixel pass. Retire a candidate when newer source already fixes it instead of reopening the same work.
 
