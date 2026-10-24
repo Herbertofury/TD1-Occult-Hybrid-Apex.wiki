@@ -10,7 +10,7 @@ Credit: **maru**, [Dynamic CAS Columns](https://www.curseforge.com/sims4/mods/dy
 
 The reviewed package has 66 resources: three GFX movies, eighteen localization tables, four additional UI resources and forty-one textures. Apex retains all 65 dependencies byte for byte. Its combined CAS package has 71 resources, including the additional Apex resources.
 
-The Customizer uses the donor's compiled classes and static initialization. Of 2,650 original method bodies, **2,633 remain byte-identical**. Seventeen narrowly reviewed adapters combine Apex's native CAS work and five additional named-form context checks. Build verification rejects unknown donor revisions, missing resources, unreviewed method changes and unresolved definition bindings.
+The Customizer uses the donor's compiled classes and static initialization. Of 2,650 original method bodies, **2,632 remain byte-identical**. Eighteen narrowly reviewed adapters combine Apex's native CAS work and five additional named-form context checks and the native wing-color control recovery. The latter enables only exact resolved selected palette colors; it does not recolor a Sim automatically. Actual V300 testing now opens the native wing swatch and layer picker, enables all five controls after an initially empty gray palette, and preserves a purple Fairy paint edit through two Vampire round trips with Human unchanged. Complete palette Undo and the broader donor-feature gates remain open. Build verification rejects unknown donor revisions, missing resources, unreviewed method changes and unresolved definition bindings.
 
 The donor code retained by this process includes:
 
