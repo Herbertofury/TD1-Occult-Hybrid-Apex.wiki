@@ -4,9 +4,9 @@ Updated October 23, 2026. This is the execution checklist for the current develo
 
 **Current execution order:** finish the Human/CC fur, animated-part and literal Companion work, then return to the reported Live interaction failure. The owner clarified that choosing **Dark Form in Live while Fairy was active** failed. Immediate CLI form selection is a different entry path and does not close that bug.
 
-Latest evidence: the V283 disposable session retains all 40 native appearances on cold load and all 195 captured records on full-CAS entry. All five members pass immediate Live Fairy → Vampire → Fairy, Mermaid and Werewolf selections with exact stored and active appearance comparisons. Actual CAS strip clicks select Fairy and Vampire in 50 ms and 46 ms respectively in this session. These are bounded observations, not universal latency or release claims.
+Latest evidence: V287 retains all 40 native appearances on cold load and all 195 captured records on full-CAS entry. Its entry exceeded the automated timeout; later observation verified the original entry without resubmitting it. This is a responsiveness failure, not an entry-speed pass. The earlier V283 five-member immediate Live selections and actual CAS strip clicks remain separate, bounded observations.
 
-The chosen CC top survives the Human/CC Werewolf → beast → Human/CC round trip. Fur removal still fails the complete native outfit readback; the copy is refused and the original selected view restored. That failure remains open. See [SpinningPlumbobs Collection](SpinningPlumbobs-Collection) for the supplied-file audit and animation implementation requirements.
+V287's actual donor favorites handlers pass add/remove, Favorites view and All view with all 195 appearance records unchanged. Restart persistence and native right-click input are still unqualified. Human/CC fur removal now passes the complete scoped readback and visibly gives a Human body while retaining the chosen canine head, ears and CC; fur-on and repeated-transition qualification are in progress. Existing ear/eye distortion remains open. See [SpinningPlumbobs Collection](SpinningPlumbobs-Collection) for the supplied-file audit and animation implementation requirements.
 
 ## First: switching must work
 
@@ -26,7 +26,7 @@ The chosen CC top survives the Human/CC Werewolf → beast → Human/CC round tr
 
 Scope: only the mods supplied in the owner's SpinningPlumbobs folder. Read original archives without modifying them; record versions, dependencies, optional files and conflicts before installing a test combination.
 
-- [ ] Inventory every supplied archive and its package/script identities. Organize a readable collection manifest and link primary release information; never describe a filename date as proof of the latest release.
+- [x] Inventory every supplied archive and its package/script identities. Organize a readable collection manifest and link primary release information; never describe a filename date as proof of the latest release.
 - [ ] Audit Animated Tails and Animated Wings, including the supplied add-on sets. Make supported animated parts selectable for Human and every occult with explicit compatibility diagnostics.
 - [ ] Expose EA tails alongside supported animated tails. Verify the actual animation in CAS, F11 and Live; a still mesh or thumbnail is not animation proof.
 - [ ] Check Expanded Mermaids, Fairies VS Witches, Expanded PlantSims, Divine Ascension, Underwater Diving, Occult Preferences, Unicorn Mod and the other supplied packages against Apex's form ownership and gameplay hooks.
@@ -34,7 +34,7 @@ Scope: only the mods supplied in the owner's SpinningPlumbobs folder. Read origi
 
 ## Literal Dynamic CAS Companion integration
 
-- [ ] Compare the supplied folder's donor with the previously reviewed Downloads package; record exact identities.
+- [x] Compare the supplied folder's donor with the previously reviewed Downloads package; record exact identities.
 - [ ] Make the donor's actual favorites/right-click UI visible and functional alongside Apex search, columns, spacing and selection effects. Test adding/removing favorites and persistence after restart.
 - [ ] Qualify the donor's hiding, saved outfits, history, background and skin/eye controls individually. Verify their data belongs to the exact Sim and form.
 - [ ] Check input ownership and remove duplicate handlers. Retained donor method counts do not establish UI functionality.

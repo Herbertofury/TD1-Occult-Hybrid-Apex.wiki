@@ -20,7 +20,7 @@ The donor code retained by this process includes:
 - Eye previews and favorites, swatch helpers and numeric skin adjustments.
 - Background controls, saved colors and animation pause/play.
 
-**Retained code is not the same as qualified gameplay.** The corrected build is now detected in actual full CAS as the donor's native controls, with Apex's duplicate companion handlers disabled. Right-click favorites, every saved-outfit operation, transparency, keyboard focus and all panel layouts still need actual merged-build qualification.
+**Retained code is not the same as qualified gameplay.** V287 exercises the donor's actual favorite click handler and native Favorites/All buttons through the exact-owner CLI. Adding, removing and changing views pass, the original favorite preference is restored, and all 195 captured appearance records remain unchanged. The star and hidden-item controls are visibly present above Apex's native search. Native right-click input, restart persistence, every saved-outfit operation, transparency, keyboard focus and all panel layouts still need qualification.
 
 ## How Apex preserves its own features
 
@@ -34,7 +34,7 @@ The donor's unrelated methods and preferences are retained. Existing Apex featur
 
 Actual full-CAS entry in V280 retained all 195 captured native/named appearance records across the five-Sim test household. The donor class was detected with `native_controls: true` and `duplicate_handlers_installed: false`. The frozen V280 Python suite passed all 2,835 checks. The next native build passes sixteen CTest targets.
 
-Those checks do **not** establish equivalent runtime behavior for every donor feature, a performance win, or actual-save readiness. The background CLI's donor companion action path is still incomplete, and native right-click input has not been qualified. No zero-lag claim is made.
+Those checks do **not** establish equivalent runtime behavior for every donor feature, a performance win, or actual-save readiness. V287 closes the actual-handler CLI gap: it uses the donor's existing favorites preferences and event handlers, without adding another favorites store. Native right-click input has not been qualified. No zero-lag claim is made.
 
 ## Acceptance still open
 
