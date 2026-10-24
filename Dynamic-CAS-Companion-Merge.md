@@ -47,3 +47,14 @@ Those checks do **not** establish equivalent runtime behavior for every donor fe
 The merge is a **development candidate**. The [release verification page](Roadmap-and-Verification) keeps the remaining gates visible.
 
 V307's matching sources now pass 2,912 Python tests and nineteen native targets. The literal donor adapters and existing preferences remain in the combined package. Native form controls and EA link/copy panels are checked across the V306 191-selection household repeat; all 195 complete records stay exact. V307 cold-load and normal full-CAS entry retain those records. Five actual member selections now finish the prepared catalogue and native pair panel on one frame in 737–854 ms. This still misses the responsiveness target and does not close the donor input, history, visual, edited persistence or Tray/Gallery gates above.
+
+
+### V309 withdrawal and V310 native widget cache
+
+The V309 whole-method selector experiment **crashed during full-CAS entry** before its handshake/inventory completed. It is withdrawn. The previous native handler is restored; the failed source and changed crash bytes are retained privately. All twenty save/backup files remain exact. All five captured checkpoints were archived as metadata only, with the original bank preserved. This is not a successful CAS return or save/reload result.
+
+V310 retains EA's original handler and artwork. It reuses an existing link/copy panel only after a fresh check agrees on the exact Sim, both independent owners, selection, generation, link state, category mask and directional labels. Changing any of those refreshes the controls. The extended EA category definitions are retained within the current movie, and the permanent typed-pair observer remains active.
+
+The matching candidate passes **2,918 Python tests**. Its cold load retains all forty native appearances and 155 named looks after Live simulation; normal full-CAS entry retains all 195 complete records. Actual native Vampire/Human/Alien clicks settle in **35–65 ms**. All five actual household-member clicks show the proper EA link/copy controls in **745–998 ms**, with **111–147 ms** measured publishing the pair controls. These samples still fail the member responsiveness target. They do not establish universal 0–1 ms operation or a comparison against an unmodified game.
+
+The expanded run is in progress: **355 selections**, all 42 directed native pairs separately on all five members, Fairy Alternate and Human/CC Werewolf regression legs, and all twenty exposed forms per member. Keep that gate open until the complete comparison passes. Native owner/kind checks do not substitute for actual lifestate meshes, shaders or animations. Native Fairy/Dark Form interactions and a complete household return to Live follow this run; whole-household Tray/Gallery and the other open release gates remain required.
