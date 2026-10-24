@@ -1,25 +1,64 @@
 # Performance Research
 
+## 20:06 UTC addendum: V322 report and newer observer source
+
+**Revision 2026-10-24.r4, separately timestamped update on 24 October 2026.** The main body below remains the **20:02 UTC research checkpoint**. This addendum supersedes its latest-candidate/observer-source descriptions where they differ; earlier timings, failures and evidence limits remain historical, not erased. **RA-P08 remains P0 and open: V322 report unqualified, production readiness false.** No RA task is runtime-closed.
+
+**R, developer report, not independently rerun:** `Reports/CAS_ENGINE_PROFILE_V322.json`, SHA-256 `edd829f19e679f0825bdb86beb3372b9f2f936e37bca7b041169bec473962ce7`, reports **CurrentOutfit refresh 1,858 ms**, **publication 885 ms total / 98 ms maximum call**. Its **Body → Tattoo** scenario reports **226 ms binding** and a **1,641.5516 ms CPU-busy frame**. These are different endpoints/scenarios, not interchangeable totals or a matched gain over V320/V321. `production_readiness` is false. Current loaded-code identity remains unverified.
+
+**Report qualification gaps:** the report does not carry the necessary window, generation, in-flight or overflow metadata; the Body → Tattoo subsection repeats the previous outfit job verbatim. Do not treat that repeated job as independent scenario evidence. `native_ms` includes communication/merge work, and `selected_ms` includes search publication but excludes the final performance dispatch. These labels are not pure disjoint phases. Their exact boundaries, overlap and semantic endpoint must be qualified before attributing CPU cost. This report cannot retrospectively explain V321's CPU-busy extreme.
+
+**S/R, newer source checkpoint:** overflow accounting and test definitions **now exist in source and postdate this report**. The earlier warning about missing overflow evidence is retained as a historical observation, **not a claim that the current source still lacks counters**. Defined tests are not evidence that they executed; later code cannot repair missing metadata in an older trace. `Status()` builds owner/graph JSON while holding the state mutex; its observer overhead is unmeasured. Preserve the existing trace gates for interval unions, explicit worker activity, lost/incomplete events, dormant detours and first-cold/visible-generation endpoints.
+
+**Next acceptance step for the active developer:** reconcile report/source/candidate/loaded identity, then use the existing approved test workflow to record window/generation/in-flight/overflow and incomplete-span counts, fresh per-scenario job identity, exact phase boundaries, and enabled/disabled observer cost including `Status()` lock/JSON work. Qualify the newer counter tests and edited/first-interaction preservation before trusting performance attribution. No research worker implemented code, ran tests, operated the game or activated this observer. This checkpoint stops here; subsequent source changes require their own dated evidence.
+
 ## What to do first
 
-1. **Protect correctness and identify the exact tested candidate.** The last verified installed-disk checkpoint is V319; loaded-code identity remains unknown and V320 is a source candidate. Keep existing failures and qualification gates open.
-2. **Prioritize RA-P08's reported native-catalog failure and qualify the active V320 change.** The updated developer-labeled quiet V319 run reports 2,007 ms refresh, including 1,259 ms feed publication total and a 583 ms maximum publication slice. V320 already adds deferred donor swatch decoration; test its keyboard/open/hover/recycling behavior and first-hover cost rather than reimplementing the guards. No V320 runtime pass is established.
-3. **Keep the other P0 scenarios distinct: RA-P01 and RA-P02.** Published V312 member presentation is 631–749 ms and initial uncontended Live switching is 1.47–2.04 s; its pair-panel update is already 1–2 ms. Trace member pre-first-frame delay and Live durability separately. These are not directly comparable with the newer catalog refresh scenario.
-4. **Remove repeat pure work: RA-P03 and RA-P11.** Operation-local expected-fingerprint reuse is lower risk than a new transaction architecture. Tray paging currently rebuilds the library; connect that concrete gap to the already-approved shared-index work.
-5. **Remove unrelated waiting: RA-P05, with RA-P06 for measurement validity.** Separate optional F11 previews from interactive dispatch; mark capture frames and avoid synchronous capture I/O in clean timing runs.
-6. **Profile before suppression or wider parallelism: RA-P04, RA-P09 and RA-P12.** Preserve external edits, owner authority, exact source proof and visual completion. Credit the existing V318 worker/layout and V319 shader work. Then address per-frame F11 parsing and browser-only polling with RA-P07/RA-P10.
+1. **Keep the active developer's work in charge.** V320's reported 1,823/1,091/588 ms refresh/publication/max-call remains failed. V321 still fails its gate: 2,366 ms initial refresh; 1,231 ms second-member refresh, 126 ms max slice, 19 reused cards. Those are distinct scenarios, not a demonstrated speedup. V322 is now a scoped timing candidate with deployment/runtime false; loaded identity remains unverified.
+2. **RA-P08 stays P0: explain one expensive ADD and the first cold interaction.** One-card streaming, new-index-only selection, donor guards and card reuse already exist. Qualify current reuse/demand handling and the existing timing candidate, not another worker pool or profiler. Preserve keyboard/open-grid/recycling identity and separate publication completion from visible requested content.
+3. **Take the small proven algorithm resource next: RA-P11.** The unintegrated synthetic grouping fixture preserves tested ordered behavior with 82,816 → 384 filename decodes on the bounded case. That is a useful integration candidate, not a measured game speedup or a shared-index implementation.
+4. **Keep RA-P01 member latency and RA-P02 Live durability as distinct P0 scenarios.** Their older V312 timings are not the current catalog result. Prefer RA-P03 immutable expected-evidence reuse before a new durability architecture.
+5. **Apply focused support work only when its layer is measured.** RA-P07 parse-on-change must include old-snapshot retirement; RA-P05 needs bounded optional-work lanes. Keep exact-byte/unknown-field/owner authority and rollback intact. Defer new frameworks, parsers and GPU work unless they address a remaining measured boundary.
 
-No fixed percentage gain, FPS increase or zero-hitch guarantee is supported. The aim is less repeated work, shorter longest stalls and faster usable UI with identical content and preservation behavior.
+No percentage gain, FPS increase or zero-hitch promise is supported. Reduce repeated work and longest stalls without hiding first-use cost or weakening preservation.
 
 ## Evidence cutoff and noninterference
 
-Revision **2026-10-24.r3**. Research cutoff: **24 October 2026, 18:37 UTC**. This is a research checkpoint, not a runtime acceptance. Public source was pinned at 17:36 UTC to development branch `apex/recover-and-harden`, commit [9093284d993297f1f7382c4cbc9cc2da4230d51f](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/commit/9093284d993297f1f7382c4cbc9cc2da4230d51f). All Apex source links in this document refer to that snapshot, not the separate local-source checkpoints below. Later local files are identified by relative name, verified line spans where available and SHA-256, not falsely linked to the older commit. The sparse default `main` branch is an older recovery/documentation checkpoint, not the complete implementation audited here.
+Revision **2026-10-24.r4**. Research cutoff: **24 October 2026, 20:02 UTC**. This is a finalized research checkpoint, not a runtime acceptance. The historical r3 files are preserved unchanged. Public source was pinned at 17:36 UTC to development branch `apex/recover-and-harden`, commit [9093284d993297f1f7382c4cbc9cc2da4230d51f](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/commit/9093284d993297f1f7382c4cbc9cc2da4230d51f). All Apex source links in this document refer to that snapshot, not the separate local-source checkpoints below. Later local files are identified by relative name, verified line spans where available and SHA-256, not falsely linked to the older commit. The sparse default `main` branch is an older recovery/documentation checkpoint, not the complete implementation audited here.
 
 **Do not interrupt or modify the active developer's work, running game, installed mods, saves or protected original profile.** Use the developer's existing approved disposable-test workflow only when its current run is complete and they choose to apply these tasks. This handoff contains research and implementation options, not permission to install, inject, change security, start profiling or run concurrent tests. No measured improvement is claimed.
 
-**The last verified disk checkpoint is V319; V320 is an unqualified source candidate.** Supported scoped read-only approval at **18:00:45 UTC** established profile metadata **1.128.90.1030** and Config.log **Release DX11 64-bit**. Six installed artifacts were then read twice, stably, at **18:05:05 UTC**; all six hashes match the inspected V319 candidate manifest. The script contains epoch `2026-10-24-precompiled-preview-rust-v319`. These are time-bounded installed disk facts, not proof of what the running process imported or mapped or that later V320 source is installed. Loaded-module/image identity, Git worktree/uncommitted state and V320 runtime qualification remain unknown. The updated developer-reported V319 quiet run documents a native-catalog latency failure, not an independently rerun result. Respect remaining access restrictions and keep source, disk, report and loaded-runtime identities separate.
+**Historical r3 identity checkpoint, retained for provenance.** Supported scoped read-only approval at **18:00:45 UTC** established profile metadata **1.128.90.1030** and Config.log **Release DX11 64-bit**. Six installed artifacts were then read twice, stably, at **18:05:05 UTC**; all six hashes match the inspected V319 candidate manifest. The script contains epoch `2026-10-24-precompiled-preview-rust-v319`. These are time-bounded installed disk facts, not proof of what the running process imported or mapped or that later V320 source is installed. Loaded-module/image identity, Git worktree/uncommitted state and V320 runtime qualification remain unknown. The updated developer-reported V319 quiet run documents a native-catalog latency failure, not an independently rerun result. Respect remaining access restrictions and keep source, disk, report and loaded-runtime identities separate.
 
-Evidence classes: **S** = inspected source, with public commit or local file digest specified; **D** = stable installed-disk identity; **R** = repository-reported runtime/benchmark result, not rerun here; **I** = engineering inference or candidate; **U** = unproved/pending. Source and disk observations are not loaded-runtime proof. The current priority reflects impact and risk, not a promised speedup. “Instant” means prompt honest feedback plus measured completion; pending feedback is not completed mutation.
+Evidence classes: **H** = executed bounded host fixture, not game timing; **S** = inspected source, with public commit or local file digest specified; **D** = stable installed-disk identity; **R** = repository-reported runtime/benchmark result, not rerun here; **I** = engineering inference or candidate; **U** = unproved/pending. Source and disk observations are not loaded-runtime proof. The current priority reflects impact and risk, not a promised speedup. “Instant” means prompt honest feedback plus measured completion; pending feedback is not completed mutation.
+
+## r4 current evidence and research intake
+
+**R, developer reports, not independently rerun:** V320 reports **1,823 ms catalog refresh, 1,091 ms publication total and a 588 ms maximum publication call**, with **no-edit preservation checks passing in that reported scope**. The newer V321 gate still reports **FAIL**: **2,366 ms initial refresh**, then an **actual second-member refresh of 1,231 ms, maximum slice 126 ms, with 19 reused cards**. Initial and second-member/cached scenarios are not a matched before/after experiment. No-edit checks and reported reuse are narrower than edited swatch/copy/undo, first-interaction, recycled-cell, save/round-trip or full runtime acceptance. Preserve the earlier V319/V320 failures; none is erased by a later smaller submeasurement.
+
+The second-member capture also reports a **3,855.7734 ms CPU-busy frame**. That independent extreme is **not attributed to publication** by this evidence; match frame IDs, timestamps and dependency spans before assigning cause. Do not compare independent CPU/GPU maxima, add overlapping subphases, or infer a gain between different refresh/member/Live scenarios.
+
+**S/U, latest local change gate:** V321 card reuse is already active developer work. A later **V322 scoped native-service timing candidate** is now identified, with manifest deployment/runtime flags false; newer builder source is not proof of compiled or loaded bytes. No timing candidate was activated by this research. The last independently read installed-disk checkpoint in this handoff remains V319 at 18:05:05 UTC. Current source/candidate/installed/loaded correspondence and full qualification remain unverified; all twelve RA tasks remain open.
+
+| Exact local evidence | Capture/version and SHA-256 |
+|---|---|
+| `Reports/CAS_MERGE_OPTIMIZATION_V320.json` | Stable read **19:56:57 UTC**; `dcac842975ecde55515a177390ce8b78b0b57b41e836dcde908448cab3f13efe` |
+| Historical `manifests/candidate-build.json` | Captured **19:21:50 UTC**, epoch `2026-10-24-reuse-cas-cards-v321`; `b2c1e74f6964717cc3b4057b251d09b7dd893aefeda9ee7a347dc3b127968ebf` |
+| Later same mutable manifest path | Epoch `2026-10-24-native-pipeline-profile-v322`; `6d2b0334b04fff9014fc5003d55f5e9870cea6ecd981cda0ba7916fe7c9e30a1`; deployment/runtime false |
+
+The process-path query completed with **ExecutablePath = null**. It is not a pending retry and does not bind the current engine, embedded Python or GFx image/version. Profile/configuration metadata and older unbound installation files cannot fill that gap. These newer local digests must not be replaced with older r3 hashes or linked falsely to the public commit.
+
+**Research intake:** `docs/RESEARCH_SUPPORT_2026-10-24.md` is now referenced from the canonical local handoff by a 633-byte additive pointer. A supported message to the active developer was accepted; reading or consuming it is **not confirmed**. This is research delivery, not a takeover, implementation change or acceptance result. The developer's current card-reuse work stays in charge.
+
+## RA-P11 bounded synthetic result
+
+**H, executed host fixture, not Sims performance:** the separate Tray grouping resource completed one bounded run at **18:45:57 UTC**, with **14 test methods passing**, 2,000 seeded snapshots, 512 exhaustive subsets, 48 ordering permutations, named boundary cases and six deliberately incorrect mutations detected. Six operation-count cases first asserted exact ordered-output equality against the pinned original. The synthesis only checked artifact hashes; it did not rerun the fixture.
+
+For **128 bases + 256 sidecars in one group**, filename decodes changed **82,816 → 384** and all-base candidate visits **32,768 → 0**. The candidate also needed **1,794 predecessor comparisons**, index construction and offset sorting. These operations have different costs: **no speedup ratio, elapsed-time improvement, FPS or game/UI result was measured**. Temporary indexing memory was added; allocation totals were not benchmarked.
+
+The resource preserves native group keys, inclusive nearest-preceding offsets, the **first equal-offset tie**, stable native path order, exact spelling, duplicate behavior and downstream household ambiguity. It does not implement Gallery snapshot reuse, shared indexing, household count-only parsing, filesystem/security checks or exact-content validation. Actual Windows filesystem behavior and supported production-runtime integration remain unqualified. Keep current folder/reparse checks, original-read-only behavior and all existing validation unchanged.
+
+Resource: **APEX-TRAY-GROUPING-RESEARCH.zip**, with `RESULTS.md`, `DESIGN.md` and the synthetic implementation/tests. Results JSON SHA-256: `8be64dd510a8150caa646ad02eb48094efb46c3651ef4ddc1f656c2ec3558b42`; implementation SHA-256: `eb11eac556b077d09add954d3dba02fa53e8e16e97e707b94a0757fb75c7d7c0`. Source oracle: [tray_library.py at 9093284, lines 17–49](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/tools/tray_library.py#L17-L49). RA-P11 is now **synthetic grouping validated / integration and runtime open**, not complete.
 
 ## Local source checkpoints and installed identity
 
@@ -52,7 +91,7 @@ The Rust stamp worker, column/search/equipped UI, native Sync, Live transactions
 
 **Earlier R, not independently rerun:** `CAS_MERGE_OPTIMIZATION_V319.json:15–32` reports 20 native targets, 33 Rust tests, 64 differential packets and preview pixel validation. Its **V318 actual-game subsection** reports a **17,733-byte packet**, **0.6361 ms capture/submit**, **0.0671 ms compute**, **2,048 ms refresh** and **682 ms maximum slice**. Native/GPU tests were running concurrently, so this earlier result is **not uncontended performance qualification** or a measured V319 speedup. The later quiet-run update below has a different report digest and must not be merged into this earlier sample. Do not add overlapping spans or extrapolate tails from these observations.
 
-### Updated V319 quiet-run report and active V320 candidate
+### Historical V319 quiet-run report and V320 source checkpoint
 
 **R, developer-reported and not rerun:** the updated V319 report now records a developer-labeled quiet run with **2,007 ms native-catalog refresh**, **1,259 ms feed publication total / 583 ms maximum publication slice**, **1 ms selected-query total / 2 ms product-query total**, and **0.5545 ms copied-stamp capture / 0.0594 ms compute**. Its preservation checks report **40 native appearances, 155 named looks and 195 CAS records** retained. These checks apply to that reported V319 scenario, not to V320 or every gameplay/save route.
 
@@ -98,10 +137,10 @@ CASBridge/script/DLL/overlay-manifest differ from the copied V318 candidate; the
 | RA-P05 | P1 | Open: scheduler candidate | Separate F11 interactive and slow preview work |
 | RA-P06 | P1 validity / P2 optimization | Open: capture-path qualification | Keep screenshot readback and encoding out of clean timings |
 | RA-P07 | P2 | Open: profile, then cache | Publish immutable F11 view data once per response |
-| RA-P08 | P0 native catalog | Open: reported latency failure; V320 candidate unqualified | Qualify the active donor-decoration candidate and remaining publication cost |
+| RA-P08 | P0 native catalog | Open: V321 gate FAIL; V322 timing candidate unqualified | Attribute current publication and qualify reuse plus the existing observer |
 | RA-P09 | P2 | Open: lifecycle trace required | Measure complete-transition visual refresh amplification |
 | RA-P10 | P2 | Open: browser-only candidate | Coalesce fallback polling and reject stale responses |
-| RA-P11 | P1 | Open: approved index workstream | Stop rebuilding Tray for each page and filter |
+| RA-P11 | P1 | Open: synthetic grouping validated; integration unqualified | Reconcile the tested grouping resource and persistent snapshots |
 | RA-P12 | P1/P2 after asset trace | Open: approved index workstream | Reuse exact verified resource batches safely |
 
 ## Architecture and existing work to preserve
@@ -190,9 +229,11 @@ Sources: [per-frame copy and parse](https://github.com/Herbertofury/TD1-Occult-H
 
 **r2 existing-work credit.** Local source already uses ImGuiListClipper in F11 grids (`TD1ApexD3D11Proxy.cpp:1962,2776,3717`). Reuse those paths; do not propose basic grid clipping as absent. The remaining source-supported candidate here is unchanged-response copying/parsing, not a wholesale renderer replacement.
 
+**r4 lifetime requirement.** Include final old-snapshot release in the frame-time design. An atomic/short-lock publication does not prevent recursive CPU destruction on the last render-thread reference. Use proven consumer leases/quiescence and bounded off-render CPU retirement; never move owner-affine engine/GPU finalizers to a generic worker.
+
 ### RA-P08 Qualify the active donor-decoration candidate and remaining publication cost
 
-**Priority:** P0 native catalog · **Status:** Open: reported latency failure; V320 candidate unqualified
+**Priority:** P0 native catalog · **Status:** Open: V321 gate FAIL; V322 timing candidate unqualified
 
 **Evidence and target.** Native search already resolves up to eight rows in a nominal 2 ms inter-call slice; individual native calls remain nonpreemptible. Changed feeds still filter/sort/compare and replace all items. Equipped publication is already progressive and geometry retained.
 
@@ -200,7 +241,9 @@ Sources: [per-frame copy and parse](https://github.com/Herbertofury/TD1-Occult-H
 
 Sources: [search publication](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/CASUi/catalog_search_methods.as#L265-L387), [equipped progressive updates](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/CASUi/equipped_category_methods.as#L111-L183), [retained geometry](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/Source/CASUi/catalog_cards_methods.as#L94-L174).
 
-**r3 P0 reported latency failure; active V320 candidate, not runtime-qualified.** The updated developer-labeled quiet V319 report records 2,007 ms catalog refresh, 1,259 ms feed publication total / 583 ms maximum slice, versus 1 ms selected-query total / 2 ms product-query total and 0.5545 ms stamp capture / 0.0594 ms compute. These are reported scenario-specific observations, not our rerun or an additive complete breakdown. V320 already defers closed/unhovered donor swatch-grid decoration, preserving the original hover/open body; do not re-propose those guards. Qualify keyboard-open without hover, pointer leave while the grid remains open, recycled/stale product cells, category/member changes and first-hover/open cost. Preserve exact swatches and original donor navigation, compare cold/warm whole-refresh and longest-slice costs, and retain scoped original-behavior rollback. Neither source/verifier success nor the older V319 preservation checks closes V320 correctness, timing or loaded-identity gates.
+**r3 historical candidate checkpoint.** The updated developer-labeled quiet V319 report records 2,007 ms catalog refresh, 1,259 ms feed publication total / 583 ms maximum slice, versus 1 ms selected-query total / 2 ms product-query total and 0.5545 ms stamp capture / 0.0594 ms compute. These are reported scenario-specific observations, not our rerun or an additive complete breakdown. V320 already defers closed/unhovered donor swatch-grid decoration, preserving the original hover/open body; do not re-propose those guards. Qualify keyboard-open without hover, pointer leave while the grid remains open, recycled/stale product cells, category/member changes and first-hover/open cost. Preserve exact swatches and original donor navigation, compare cold/warm whole-refresh and longest-slice costs, and retain scoped original-behavior rollback. Neither source/verifier success nor the older V319 preservation checks closes V320 correctness, timing or loaded-identity gates.
+
+**r4 current action.** V320 still reports 1,823 ms refresh / 1,091 ms publication / 588 ms maximum call, with no-edit preservation passing only in scope. V321 reports a failed gate despite 19 reused cards: 2,366 ms initial and 1,231 ms second-member refresh, 126 ms max slice. The developer has already added card reuse and a V322 timing candidate. Qualify the existing observer, then attribute a single ADD; do not reimplement one-card streaming, new-index selection, donor guards or a second profiler. Exact current loaded identity, edited/first-use acceptance and uncontaminated critical-path attribution remain open; the independent 3,855.7734 ms CPU-busy extreme is not assigned to publication.
 
 ### RA-P09 Measure complete-transition visual refresh amplification
 
@@ -224,13 +267,15 @@ Source: [embedded fallback](https://github.com/Herbertofury/TD1-Occult-Hybrid-Ap
 
 ### RA-P11 Stop rebuilding Tray for each page and filter
 
-**Priority:** P1 · **Status:** Open: approved index workstream
+**Priority:** P1 · **Status:** Open: synthetic grouping validated; integration unqualified
 
 **Evidence and target.** Every `/v1/tray/query` creates Gallery anew: full directory grouping, signatures, all trayitem/household parsing, sorting and canonical hashing. Paging/filtering takes this path. Grouping scans all bases for each file, O(files×bases); count-only Gallery requests also base64-encode Sim payloads. Work is in the external broker, but waits on the shared F11 FIFO.
 
 **Implement and qualify.** Integrate with the existing approved shared index: immutable snapshots, changed-group/dependency parsing, atomic publication, cross-client coalescing and missed-event/overflow/offline reconciliation. Parse filename keys once and use per-group predecessor lookup; add exact count-only parsing without payload encoding. Warm pages must not reread all content. Compare incremental results/group associations against clean rebuilds under rename/delete/replace, same-time mutation, malformed/ambiguous data and concurrent readers. Retain exact selected-source validation and a safe rebuild fallback; no library caps.
 
 Sources: [per-query reconstruction](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/tools/live_cas_browser.py#L89-L97), [Gallery census](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/tools/tray_browser.py#L68-L105), [grouping and count encoding](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/tools/tray_library.py#L38-L75).
+
+**r4 synthetic progress, not closure.** The separate bounded grouping fixture passed 14 methods and ordered differential cases, reducing filename decodes from 82,816 to 384 in the specified 384-file synthetic case. It is unintegrated and does not implement warm-query snapshots or shared indexing. Preserve first equal-offset tie, inclusive predecessor, stable native path order, duplicate/ambiguity behavior and all production safeguards; qualify Windows/runtime integration before end-to-end claims.
 
 ### RA-P12 Reuse exact verified resource batches safely
 
@@ -250,9 +295,57 @@ Python 3.7 threads do not parallelize ordinary Python bytecode; async does not m
 
 V319 already embeds build-time DXBC and reuses same-device shaders/input layout. Do not prescribe those as missing optimizations. Remaining scene buffers/textures/setup need separate measurement; preserve device-loss/change, lifetime, pixel/color and bounded-memory checks. A matching shader equation or reported pixel check is not proof of a frame-time gain.
 
+## Ranked experiments without a parallel rewrite
+
+These are bounded next decisions for the active developer's existing workflow. They do not authorize new game operations, dependencies or concurrent profiling. Keep one candidate independently reversible; all unexecuted items below are **I, proposals**.
+
+### 1 RA-P08 Attribute and qualify the current card-reuse candidate
+
+**Already implemented:** one-card equipped publication, new-index-only selection and reset-only explicit layout. Do not prescribe those again. An individual ADD can still synchronously trigger construction, decoration, thumbnail, layout or selection callbacks; one card per frame cannot preempt a 588 ms call. [Existing adapter](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/9093284d993297f1f7382c4cbc9cc2da4230d51f/tools/cas_equipped_catalog.py#L34-L83).
+
+**Next test:** identify the exact current source/candidate first, then qualify the existing V322 timing candidate before using one slow ADD's nested callbacks and distinct/repeated cell bindings. Do not start a second profiler project. Retain keyboard-open without hover, pointer leave while open, first cold hover/open, category/member/form changes and recycled stale-product tests. **Advance only if** matched whole refresh and longest call improve without moving the stall to first interaction or changing product/swatch identity. V321's 19 reused cards and no-edit preservation are not full acceptance. Roll back only the changed card behavior through the established donor path.
+
+### 2 RA-P08 Prove invalidation and reuse before wider batching
+
+Separate logical product/source identity, recycled binding generation, content/decoration revision, geometry and current hover/open/keyboard demand. A reused object or unchanged Apex graph is not proof all inputs are fresh. Test A→B→A, reorder, removed selection, external edit, open-grid continuity and unload. Demand-driven output must match the original path at every supported interaction; reject stale swatches, listener growth or omitted output. Preserve the existing geometry owner. [Reason-specific CLIK invalidation](https://help.autodesk.com/cloudhelp/ENU/Scaleform-Help/scaleform_help/clik/clik_as3_user_guide/programming_details/invalidation.html).
+
+A stable-ID/range provider is conditional on the **actual EA API** supporting its insert/remove/reorder/selection semantics. Do not invent a batch API, partial complete catalog or a second hidden full feed. Only after individual calls are small should conservative cold/warm cost-aware admission be compared with one-card pacing; a lower average is not a maximum-call guarantee. [Provider concept, not proof of EA support](https://help.autodesk.com/cloudhelp/ENU/Scaleform-Help/scaleform_help/clik/clik_as3_user_guide/programming_details/components_datasets.html).
+
+### 3 RA-P11 Adapt the tested pure grouping resource only after reconciliation
+
+Compare the current grouping code first, then adapt parse-once group buckets and inclusive predecessor lookup without importing synthetic filesystem shims. Run the exact tie/order/Unicode/duplicate cases plus current upstream tests on supported Windows/runtime boundaries. **Advance only if** ordered output, ambiguity and source safeguards match, then measure end-to-end unchanged warm paging with enumeration/open/parse counters. Reject incorrect ties, lost entries or a claimed game gain inferred from operation counts. Keep the original grouping path as a scoped fallback; shared-index reconciliation remains separate work.
+
+### 4 RA-P03 Remove duplicate expected evidence before new FFI
+
+Count immutable expected normalization/serialization/hash repetitions in one transaction. Cache only owned expected inputs; retain fresh observed evidence and the final all-owner sweep after the last setter. Compare the old/new oracle on unknown fields, exact types, signed zero, large IDs and outfit/genetic order. **Reject** fewer checks, mutable aliases or a longer owner slice. Reported stamp computation is small relative to reported publication; that does not establish every queue/capture cost, but does not support another compute kernel as the first target. Consider a coarse Rust batch only if meaningful pure work remains after elimination.
+
+### 5 RA-P07 Parse once and explicitly retire old snapshots
+
+Keep the current parser as baseline; prepare a complete CPU-only view once per response and publish one consistent generation. Measure parse/clone counts, swap time and **final old-snapshot destruction** during rapid replacements with a slow reader. A pointer swap can leave thousands of frees on Present. Retain retired snapshots until all consumers release proven leases, then destroy CPU data off render; bound retired bytes, count and age. GPU/engine/ImGui-affine releases remain on their required owner. **Reject** mixed generations, render-thread destructor spikes, blocking admission or unbounded retention. A short lock is preferred unless contention is measured; ArcSwap/epoch reclamation does not itself schedule destruction off render. [ArcSwap](https://docs.rs/arc-swap/latest/arc_swap/), [epoch reclamation](https://docs.rs/crossbeam-epoch/latest/crossbeam_epoch/).
+
+### 6 RA-P05 Prove bounded lanes cancellation and shutdown
+
+In a host harness, stall a fake optional preview while interactive read-only control arrives. Bound queued, active, completed and retired **bytes**, not just jobs. Check stale work before expensive stages and at publication. Critical-thread admission must not block; accepted mutations retain ordering, UUID and reconciliation. **Reject** starvation, dropping a submitted mutation, a join on Present or treating canceled waiting as proof an operation did not happen. Start with the existing event/worker design, not a new async runtime; started blocking tasks are not automatically abortable. [Tokio blocking-task contract](https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html).
+
+### 7 RA-P02 P12 Gate larger storage parser and Rust changes
+
+For durability, first model delayed/lost ACKs, revision changes and cancellation at every boundary; do not call the canonical-thread writer from a worker unchanged. Originals and issued intent remain durable before native issue; unknown outcomes never replay. For parser/FFI work, preserve original bytes separately from projections and canonical mutation bytes; include capture/copy/queue/return/revalidation/destruction cost. **Reject** a parser-only gain with no end-to-end benefit or any unknown-field/numeric/byte mismatch. Generated `prost` can skip unknown fields and protobuf serialization is not canonical; PyO3 0.29 dropped Python 3.7. Neither is a drop-in lossless/game-runtime replacement. [Protobuf serialization](https://protobuf.dev/programming-guides/serialization-not-canonical/), [prost](https://github.com/tokio-rs/prost), [PyO3 0.29](https://github.com/PyO3/pyo3/releases/tag/v0.29.0).
+
+Defer IOCP runtimes, allocator replacement, SIMD/parser swaps and PGO until a surviving measured owned-data hotspot justifies them. Ruffle/whole-game rewrites, global GFx scheduling, unproved retail AMP hooks and new GPU kernels are not substitutes for the current publication investigation. A framework's speed claim or recent release is not Apex evidence.
+
+## Minimal trace rejection gates
+
+Extend existing bounded telemetry, not a second profiler project. Retain request/generation, explicit worker activity ownership, thread/parent span, exact integer clock ticks/frequency and named semantic endpoint. A worker thread's last activity is not automatically the next request's activity. Confirm the retrieved trace contains expected records; a successful event-write call is not proof of capture. [QPC](https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps), [EventWriteTransfer](https://learn.microsoft.com/en-us/windows/win32/api/evntprov/nf-evntprov-eventwritetransfer).
+
+- Compute exclusive residue using the **union of observed nested intervals**, not parent plus children or an unchecked child sum. Cross-thread overlap needs an explicit dependency edge; waits are elapsed time, not proof of CPU spinning.
+- Missing spans, dropped records, uncertain clock mapping or stale identity leave attribution **unqualified**, never a pass. Do not assign unexplained residue to an invented native bottleneck.
+- The V322 intake flags possible silent **probe-admission loss above 64 in-flight calls**, observer overhead, inclusive nested totals, and detours remaining after counting stops. Require explicit overflow/incomplete-span counts, enabled-versus-disabled overhead and a verified dormant/teardown contract before trusting results. Probe admission is instrumentation, not permission to drop native/game calls. Counting stopped does not mean hooks removed or overhead absent; do not unhook blindly or activate the candidate from this research.
+- Separate feed commit, first usable requested card, first cold hover/open/keyboard response and complete readiness. High FPS can still render the old UI generation; actual Sims GFx capture semantics remain unproved. Label unavailable visible endpoints honestly. [GFx snapshot concept](https://help.autodesk.com/cloudhelp/ENU/Scaleform-Help/scaleform_help/renderer_guide/multi_threaded_concepts.html).
+- Retain cold maxima and scenario identity; do not dilute a 588 ms call across unrelated frames. Capture/profiler overhead stays outside clean acceptance. Compare the first cold interaction as well as initial catalog open; moving a hitch is not removing it.
+
 ## Acceptance checklist
 
-- [ ] Bind the intended test candidate to exact installed and loaded code through the established permitted workflow. The verified V319 disk hashes do not establish V320 installation or loaded identity; reconcile game build, source and workload.
+- [ ] Bind the intended test candidate to exact installed and loaded code through the established permitted workflow. The verified V319 disk hashes do not establish newer-candidate installation or loaded identity; reconcile game build, source and workload.
 - [ ] Record matched baseline/candidate runs with identical work, explicit cold/warm state and no unrelated concurrent profiling, captures or builds on the Sims machine.
 - [ ] Separate input-to-feedback, queue wait, owner execution, first useful UI, actual result completion and visible presentation. Keep every small-sample value; report p50/p95/p99 only with sufficient sample counts, plus maxima.
 - [ ] Count bytes, opens, fsyncs, JSON/hash/clone work, native calls, canonical writes, readbacks, refreshes, rebuilds and queue age. Measure the longest nonyielding callback, not only total time or average FPS.
@@ -262,14 +355,28 @@ V319 already embeds build-time DXBC and reuses same-device shaders/input layout.
 - [ ] Prove immutable-cache freshness, source-content identity and stale-result discard. Warm unchanged Tray/panels must not trigger full content rescans; a changed group/package reparses only affected dependencies, with incremental results equal to a clean rebuild.
 - [ ] Keep all expected UI/content available. No library caps, fidelity/compatibility cuts, hidden failures or weaker comparators to pass timing gates.
 - [ ] Compare telemetry on/off and exclude or separately label intentional screenshot/profiler frames. Keep observer overhead and competing workloads explicit.
-- [ ] Qualify V320 keyboard-open without hover, pointer leave while open, recycled/stale product cells, category/member changes and first-hover/open cost; preserve the original donor behavior and scoped rollback.
+- [ ] Qualify the current candidate: keyboard-open without hover, pointer leave while open, recycled/stale product cells, category/member changes and first-hover/open cost; preserve the original donor behavior and scoped rollback.
 - [ ] Correlate catalog phase markers with individual PresentMon frames/timestamps. Do not combine CPU-busy and GPU-busy maxima from potentially different frames or merge member/Live/catalog scenarios into one distribution.
+- [ ] Qualify current card reuse and the V322 observer against exact source/manifest identity, including edited and first-interaction flows; V320's no-edit pass and V321's reused-card count do not close RA-P08.
+- [ ] Validate Tray integration on supported production hosts while retaining pure ordered-output parity, security/hash checks and downstream ambiguity. Synthetic operation counts are not game timing acceptance.
+- [ ] For immutable views, bound retired bytes/age and verify final CPU destruction is not accidentally on Present; owner-bound resources retain their owner.
+- [ ] Reject incomplete/lost traces, summed nested spans, worker activity misattribution, stale visible generations and first-cold-interaction regressions.
 - [ ] Stop on identity mismatch, new appearance discrepancy, uncertain native outcome or missing durability receipt. Preserve evidence; do not retry a possibly executed mutation.
 - [ ] Promote only after scoped correctness and matched performance both pass. Record rollback behavior and leave unrelated failures open.
 
 ## Research status and change log
 
-### 2026-10-24.r3
+### 2026-10-24.r4
+
+- Preserved the historical r3 bytes and hashes before finalizing this r4 research checkpoint; no new runtime acceptance is asserted.
+- Recorded V320's publication failure/no-edit report, V321's still-failing initial/second-member refreshes and the V322 timing candidate, with exact report/manifest digests and separate historical mutable-path captures.
+- Added the executed bounded synthetic Tray result as H evidence, with no FPS/elapsed-time claim and integration still open.
+- Condensed advanced UI/Rust research into ranked discriminating experiments, including single-ADD attribution, complete demand/invalidation rules, snapshot retirement/destruction and byte-bounded queues.
+- Added novel trace rejection gates: nested interval union, explicit worker activity, incomplete/lost trace refusal, probe-admission overflow, dormant-detour overhead and first-cold/visible-generation endpoints. No instrumentation was activated by research.
+- Recorded additive local research intake and accepted developer-message delivery without claiming consumption, implementation takeover or task closure.
+
+
+### 2026-10-24.r3 historical checkpoint
 
 - Preserved r2 byte copies and hashes before this research update; no new runtime test was performed by this investigation.
 - Added the updated developer-reported V319 quiet-run timings, preservation scope and PresentMon maxima with explicit scenario and same-frame limitations.
