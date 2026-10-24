@@ -421,3 +421,41 @@ Extend existing bounded telemetry, not a second profiler project. Retain request
 For later revisions, preserve RA IDs. Update each task's status, exact source/candidate reference, new evidence class, measured sample scope, tests and rollback together in this handoff and its Performance Research companion. Mark “implemented” separately from “runtime-qualified”; a passing host fixture is not a gameplay or pixel pass. Retire a candidate when newer source already fixes it instead of reopening the same work.
 
 The expanded companion, **APEX-PERFORMANCE-DEVELOPER-HANDOFF.md**, carries the same revision and RA IDs with detailed source evidence, options, fault-injection gates and measurement/compatibility appendices.
+
+## 24 October 2026 — bulk binding, layout attribution and V328 evidence boundary
+
+**Evidence cutoff: 23:03 UTC.** Append without replacing earlier findings. Completed reports, candidate packaging and loaded runtime remain separate evidence scopes.
+
+### What the measurements mean
+
+- **V324's 438 / 994 ms result is one telemetry sample for a bulk dataset bind.** Count is the post-filter array length, not one feed-item append, physical cell or unique-product count. This differs from equipped-view one-card publication.
+- **The timer includes donor filtering:** post-construction through the hidden/favorite filter and bulk `AddItemsFromIterable` return, including synchronous child work. Filtering/lookup costs are unmeasured; no filtering culprit or file-I/O cause is established.
+- **V327 failed responsiveness/layout qualification.** Its report records 436-item Hair binding at 2,906 ms. A separate 32-column action records pool growth 48→640 and a 23,454 ms layout maximum. These are reported broad boundaries, not exclusive construction time or FPS. V324/V327 are not controlled comparisons; independent maxima cannot be subtracted. Pool growth does not justify dropping products or required callbacks.
+
+The report identifies the canonical provider and passes scoped cold-load/CAS preservation checks; production readiness and broader edited-save/search/Gallery/Tray gates remain open.
+
+### Current implementation and diagnostic limits
+
+The current candidate is **`2026-10-24-compact-layout-profile-v328`**, with deployed/runtime/F11-loader verification **false**. Newer source wires owned resets through a phase helper, retaining provider/origin, suppression and reentry safeguards. This proves neither loaded identity nor a fixed regression.
+
+**Layout and Draw diagnostics are mutually exclusive:** configuring either disposes the other. Separate captures cannot form one nested trace. The layout helper covers routed resets, not every ADD/PositionCells/RESIZE path; sixteen selected records are not a complete timeline. Zero errors/records do not prove coverage or instant work.
+
+Base-feed event multiplicity, subclass overrides and the full resize chain remain unresolved. One handler cannot establish an event storm. Post-request layout/rebuild/refresh work is separate from the binding interval.
+
+### Next attribution experiment
+
+1. In the established disposable profile and agreed quiet interval, qualify loaded candidate/provider identity and geometry/ack behavior. Preserve products, order, filters, selection, donor controls and hybrid-owner checks. Do not replay unresolved requests.
+2. Bracket one matched native Hair operation and agreed column change. Retain operation receipts, context, viewport, requested/fitted geometry, dataset identity and before/after pool/layout state. Keep expensive snapshots outside the action and align frame capture/concurrent-load evidence.
+3. If needed, keep A post-construction and C post-Add; add B immediately pre-Add. Retain A→C while reporting filter-inclusive A→B and Add-inclusive B→C, with pre/post-filter counts and operation/generation. This split is proposed, not measured.
+4. For qualified Reset telemetry, retain caller coverage, provider, pool counts, setup/position/bind/resize phases, completed/suppressed/errors and explicit stop. Use a separately matched Draw run if needed; retain overflow/incomplete/record-limit evidence. Do not assume quietness or negligible observer cost.
+5. For nested attribution, subtract the **union** of child intervals, never summed inclusive totals. Missing start/end/parent correlation, losses or unmatched generations leave time unattributed/inconclusive. Never splice separate captures into a fabricated tree.
+
+Success means lower action-to-current-visible-UI latency and improved aligned frame-time tails **with preservation/usability gates passing**. No universal hitch-free or maximum-FPS claim follows.
+
+### Publication evidence receipts
+
+- Completed V327 regression report SHA-256: `78e4ae1c6a71e24fefba8e4fd747638f64f941f351edcab4ed1a0b60fa66b493`.
+- V328 candidate manifest SHA-256: `cb2c33cecfa7fd1eaf660d0273944fe4fadd2045ed53eb55aab64788dee4b3d7`.
+- V328 candidate bundle SHA-256: `3b05be554d398f391a7d7357af1e1cce716cc3bed3c49be1c2eb2512c5e1257c`.
+
+This addendum contains no private decompiled snippets, local filesystem paths, personal identifiers, raw runtime dumps or new researcher-run game measurements.
