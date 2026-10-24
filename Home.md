@@ -3,12 +3,12 @@
 
 Apex is a Sims 4 hybrid-occult project combining stable forms, a polished F11 Live CAS Studio, exact appearance copying, visual history, and integrated Tray/CC inspection.
 
-> **Development wiki · updated October 21, 2026**
+> **Development wiki · updated October 24, 2026**
 > This wiki describes the product contract and evidence needed to ship it. A documented feature is not automatically implemented or validated. The repository contains recovered implementation and ongoing work; current-game release proof remains required.
 
 ## Inside the mod
 
-**[Active Player Checklist](Active-Player-Checklist)** — the current execution order, starting with Fairy switching, Human/CC Werewolf fixes, animated parts and the literal Dynamic CAS merge. Unproved work stays unchecked.
+**[Active Player Checklist](Active-Player-Checklist)** — the current execution order: remove the measured CPU/UI stalls, retain and finish the literal Dynamic CAS features, then complete independent-edit/save/Tray and compatibility gates. Unproved work stays unchecked.
 
 **[How Apex Works](How-Apex-Works)** — appearance ownership, native CAS fixes, packages/scripts/DLL responsibilities, linking/copying and what still fails.
 
@@ -16,7 +16,7 @@ Apex is a Sims 4 hybrid-occult project combining stable forms, a polished F11 Li
 
 **[Dynamic CAS Companion Merge](Dynamic-CAS-Companion-Merge)** — read-only donor audit, every identified convenience, which implementation to retain, compatibility and integration gates.
 
-> **Release check · V263:** V263 admits the reviewed V261 saved named looks without native restoration. The matching game retains all 40 native appearances and 155 exact named looks. Full CAS opens without manual research arming and preserves all 195 captured internal records; returning to Live preserves all 40 before explicit disposition. After review, the native scope retires, and a second same-process entry creates a fresh scope with every captured field unchanged. Saved files remain unchanged. This is same-household lifecycle proof, not every requested form/category/edit route or production readiness. Native search presentation, portrait responsiveness and the broader release gates remain open.
+> **Current development check · V327/V328:** An ordinary five-hybrid household SaveAs and V327 cold-load retain all 40 native appearances and 155 named looks; fullCAS entry retains all 195 records. The catalog responsiveness gate **fails**: a 32-column layout takes 23.454 seconds, and its wide footprint can cover the Sim. A compact-layout fix and native phase diagnostics are being built; native incremental work is in progress. The permanent guard remains active, and normal save/load/Gallery controls must retain EA's availability rules. Actual-save readiness remains open. See the [Active Player Checklist](Active-Player-Checklist).
 
 ## Explore Apex
 

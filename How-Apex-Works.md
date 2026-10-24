@@ -6,6 +6,18 @@
 > **Development reference · October 21, 2026**<br>
 > This page explains the implementation and the remaining release tests. “Implemented” means code exists; “qualified” requires evidence from the matching game build. Apex is not yet certified for an irreplaceable save.
 
+## October 24: normal controls, persistence and the catalog regression
+
+**The preservation contract applies everywhere:** Save, SaveAs, household loading/travel, CAS acceptance/cancel, phone/MCCC, individual Sim and household imports/exports, local Tray and Gallery. Normal controls retain EA's availability rules. Apex's permanent guard checks authenticated data at serialization; a blanket manual-review UI lock is not the solution.
+
+**Actual persistence evidence:** V325's ordinary EA SaveAs creates a new disposable save after all five accepted household transactions settle automatically. All40 complete native appearances and 155 named looks remain exact. V327 cold-loads that save, advances Live simulation and enters fullCAS with all 195 complete records unchanged. This is a scoped five-Sim result; it does not certify every edited route, Gallery upload or fresh-ID Tray import.
+
+**Performance/layout failure remains open:** V327 renders32 columns, but the native pool expands48 → 640 cards for 436 items and one layout takes 23,454 ms. A 12-column release also fails its old acknowledgement check because the thumb is one twip from the ideal coordinate; the exact request is retained without replay. The owner reports the wide catalog covering the Sim. The next candidate restores a compact width independent of column count, fits more cards inside it and removes repeated scale-only resets. These source fixes still require matching runtime measurements. No hitch-free or actual-save-ready claim is made.
+
+Four additional import/export fixes reject malformed members, recheck the complete save/household after capture, prevent unloaded-Sim ID collisions and preserve recoverable WAL state if preimage capture fails. Native Gallery writer atomicity and complete native/named round trips remain separate release gates.
+
+**V328 actual result:** the 12-column catalog now renders beside the Sim within a 706-unit compact footprint. A 6 → 12 change still takes 3,955 ms: setup 3,212 ms, binding 742 ms, positioning 1 ms, resize 0 ms. Initial controlled Hair navigation binds 436 items in 3,214 ms. A real search test finds an unresolved native ScrollerEvent class and pauses catalog updates; the class/import and compiler gate are corrected for the next candidate, but filtering is not yet qualified. All195 complete appearance records and all 21 save/backup files remain unchanged after these UI tests. The responsiveness gate stays open.
+
 ## One Sim, one Human, many independent looks
 
 A hybrid's occult membership and its appearance are different things. Membership determines gameplay; an appearance owns its clothes, skin, tattoos, presets, morphs, colors and other retained data. Giving a Sim Vampire and Alien gameplay must not make those appearances interchangeable.
@@ -109,3 +121,63 @@ A separate Bald eyebrow swatch still returned a different native swatch. CAS acc
 Counts such as 195 retained internal records are useful audit coverage, but do not prove 195 real forms or successful editing. Release requires visually distinct actual forms, all supported categories, all household members, CAS/Live/MCCC/F11 routes, normal save/cold-load and Tray/Gallery round trips.
 
 **Trace the work:** [PR #8](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/pull/8) · [shared-Human requirements](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/apex/recover-and-harden/docs/CAS_SHARED_HUMAN_REQUIREMENTS.md) · [open issues](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/issues)
+
+
+### V310 completed switching run and V311 performance failure
+
+The V310 matrix completed **355 CAS selections across all five members**, including every directed native pair, actual alternate-owner regression legs and all twenty exposed choices per member. All 195 complete captured records remained exact. CAS acceptance retained all forty native appearances before the guard disposition, and all 155 named looks remained exact. A separate explicit Apex Live run completed **45 selections** across the household. Every existing appearance field and outfit row remained unchanged; EA appended one runtime Spellcaster outfit, so whole-record equality is not claimed for that run. The native Fairy interaction was refused by EA's swim-posture test before enqueue; that native interaction is still unqualified.
+
+V311 passes **2,926 Python tests**. Its native EA pair-widget update takes **0–1 ms** once the member event reaches the panel, but actual member clicks still take **605–1,023 ms**. Explicit Live switches take **4,075–4,146 ms**. These are failures of the responsiveness goal, not instant switching. The actual category-link test passes Alien, Vampire and Mermaid, then rejects Spellcaster tattoo-link → hair-unlink because EA's detached importer reorders unrelated outfits. The complete comparator blocks publication; it has not been relaxed. Normal CAS cancellation retains all forty complete native appearances. The session closes without saving; all twenty save/backup files remain exact.
+
+V312 is built to avoid re-encoding unchanged historical receipts, reuse exact whole-file lock decisions, and archive inactive diagnostic history through verified content-addressed storage. A private-copy check reduces this bank from **12,979,465 to 3,094,726 bytes**, with current named looks and recovery records unchanged. Its no-change category path deep-copies the destination rather than invoking EA's unrelated outfit importer; changed copies still require the full strict readback. All **19 native tests** pass. Actual-game performance and the original Spellcaster case must pass before calling these fixes qualified. Keep actual-save, category-edit, special-form visual and Tray/Gallery gates open.
+
+
+### V312 completed Live matrix; V315 verification pending
+
+V312 completes **230 Live selections**: every directed native pair separately on all five Sims, followed by extra Fairy → Vampire → Fairy return legs. Every existing appearance field and outfit row remains exact, as do all 155 named looks. Native category-9 outfit additions are retained and separately classified; this is not a claim of complete original-byte equality. Full CAS then retains all 195 captured records. Actual member clicks measure **631–749 ms** in this pass; the pair-panel update itself measures **1–2 ms**. The initial uncontended Live measurements improve to **1.47–2.04 seconds**, which still fails the speed goal.
+
+The original Spellcaster tattoo-link → hair-unlink case fails again: the no-change deep copy itself changes category traversal. Publication remains blocked. Normal CAS cancellation retains all forty complete appearances, and all twenty disk save files remain exact. The process is later observed absent before another exit-confirmation input; the exit cause is unqualified, and no input is replayed. Captured metadata is archived with the original bank preserved.
+
+V313's archive-directory batching passes **2,935 tests**; V314's complete-byte write acknowledgment and exact-type checks pass **2,942 tests**. These are combined in V315. The new native path preserves the destination's independent category-chain order after EA's head-insert copy/import, with every outfit payload unchanged. It validates the full map before linking any detached node, rejects source aliases/cycles/foreign categories and handles immutable empty buckets without writes. The original strict appearance comparator remains. All **19 native targets**, **26 seal tests** and **26 upgrade tests** pass. The next actual-game run must verify both the original failed pair operation and switching speed. Actual-save readiness and the other release gates remain open.
+
+
+### V319: performance-first merge, with parallel visual QA
+
+Apex retains the donor panels, favorites/hide controls and sliders. Apex owns the clothing geometry and its dedicated **2–12 column slider**. Eight narrow donor adapters preserve their original fallback bodies while routing active clothing-layout controls into one geometry owner. Current Outfit refreshes coalesce, run in bounded UI slices and verify the exact current Sim/form/outfit before publishing. Stale or partially published cards are masked rather than becoming actionable for another form.
+
+The DLL now includes an **edition-2024 / Rust 1.99** appearance worker using a bounded Rayon pool: **one or two threads, four in-flight snapshots maximum**, copied immutable bytes, no game pointers, game API calls, rendering or disk access on those workers. All **33 Rust tests** and **20 native test targets** pass. Sixty-four generated complete packets match the independent existing C++ canonicalizer; malformed, foreign, replaced and excessive requests are tested. A synthetic 4 MiB test reduced caller work from 5.20 ms synchronously to 0.62 ms submitting, with 3.08 ms on a worker. That fixture exceeds the current native capture limit and is **not a game-FPS claim**.
+
+Actual V318 cold load retains all **40 native appearances and 155 named looks**, and full CAS retains all **195 complete records**. Its real 17,733-byte snapshot takes **0.636 ms to capture/submit and 0.067 ms to normalize/hash off-thread**. The initial Current Outfit pass also records a **682 ms work slice / 2,048 ms total refresh**, while native GPU tests were running concurrently. That spike is retained as a failed responsiveness observation; it cannot identify the engine call or qualify uncontended FPS. V319 adds separate per-job/lifetime timing for selected-ID queries, product lookup, category filtering, eye color, feed publication, cell positioning and final layout.
+
+Preview HLSL now compiles during the build into embedded DXBC. Switching scenes on the same GPU device reuses immutable vertex/pixel shaders and input layout. GPU skinning and render-state isolation remain; readback tests produce identical pixels after reuse. Actual preview speed remains a separate runtime gate.
+
+V315's eight native pair-setting checks passed, but its real selected-category copy still refused because a unique detached destination record was absent; **no appearance was published**. Real copy/Undo/linked edits and the broader edited-household/save/Tray/Gallery gates remain open. This is a development candidate, **not an actual-save release or a zero-hitch claim**.
+
+**Current order:** finish quiet per-phase profiling and remove the remaining atomic stalls; run visual-control QA alongside that work; retain all appearance guards; then finish the remaining persistence and compatibility gates. CPU/GPU utilization alone is not success.
+
+
+### V319 quiet finding and V320 lazy swatches
+
+The quiet V319 capture runs without compiler/test/screenshot work during refresh. All forty native appearances and 155 named looks survive cold load; all 195 captured CAS records remain exact. Current Outfit takes **2,007 ms total**, with **583 ms maximum / 1,259 ms combined** in four feed publications. The fifty selected-ID queries total **1 ms** and eighteen product lookups total **2 ms**. PresentMon 2.6 records 2,088 frames without a lost-event warning: frame intervals p50 **6.69 ms**, p95 **11.86 ms**, maximum **918.34 ms**; CPU busy maximum **918.18 ms**, GPU busy maximum **8.92 ms**. This is a measured remaining CPU/UI hitch, not a smoothness pass.
+
+Inspection finds the merged donor eagerly builds full color-swatch display grids for closed, unhovered Current Outfit cards. V320 adds two narrowly reviewed lazy-swatch adapters: retain the complete donor continuation, defer hidden grids, and populate normal hover/open controls. Favorites/hide, thumbnails, removal, category routes, saved outfits and history remain. The retained-bytecode contract now permits exactly these two additional methods and preserves **2,621 other native methods** verbatim. Tests run the actual patched donor method bodies, including 10,000 closed visits, hover, cached hair colors, open grids and other-context isolation. The candidate builds with 108 script modules, seven packages and 275 independently Rust-verified resources.
+
+The parallel visual pass keeps the column/card-size tracks fixed under the pointer while the catalog reflows, then settles them on release. Three actual-method tests cover both sliders and viewport cleanup. Movable/scalable panels, deferred preference writes and compact controls remain. Actual V320 quiet runtime results are pending; do not close the responsiveness, category-copy or actual-save release gates from offline tests alone.
+
+
+### V321/V322: measured native engine path and exact ownership
+
+V320’s quiet repeat still fails:588 ms maximum feed publication and872 ms maximum frame interval. V321 reuses card control trees and publishes one full product per turn. Its first Current Outfit pass lowers the maximum slice to117 ms, but total refresh takes 2,366 ms. An actual second-member portrait click reuses 19 cards; its subsequent refresh takes 1,231 ms with 126 ms maximum slice. The entire capture contains a 3,855.9 ms frame interval and a 3,041 ms member-notification-to-first-frame delay. That remains a failure, not an instant-switching result. All 195 complete appearance records remain exact after the member change.
+
+V322 adds explicitly scoped, patch-pinned native service timing. Actual Current Outfit enumeration is fast:50 selected queries total 0.0938 ms, color families 0.0955 ms and color-list 0.0935 ms. Publishing 19 cards still costs 885 ms / max 98 ms. Body→Tattoo catalog calls total 5.1536 ms, while six tattoo cards require 66 ms UI binding; a 176-row Body catalog requires 226 ms binding. The next intervention targets retained native card Draw/thumbnail/super work. Suitable copied-byte CPU work already runs on bounded Rust workers; GPU preview shaders compile offline. Increasing utilization without removing the measured blocking span would not establish a win.
+
+The parallel correctness pass fixes queued Saved Outfit/Remove consumers to await an exact fresh Sim/form/outfit view, cancel stale context/dialog intent, and guard the one physical persistence sink shared by named and anonymous handlers. Toolbar capture prevents donor popup teardown from intercepting owned controls. Column/thumbnail geometry changes no longer invalidate appearance products. Offline/serialized fixtures pass; actual Save/remove UI remains unqualified.
+
+V322’s cold load retains all 40 native appearances and 155 named looks. Normal full-CAS entry and a later complete 195-record comparison after the engine timing hooks and Body → Tattoo → Hair navigation pass; all 20 save/backup files remain unchanged. These are preservation observations without an appearance edit or save. Full independent edits, real changed-category copy/Undo and whole-household save/Tray/Gallery remain open. Every Sim keeps its own native and named owners; no test-household appearance or identity is a runtime rule.
+
+
+### V323 diagnostic regression withdrawn; V324 requires actual qualification
+
+The full V323 offline suite passes 2,990 tests, but the actual diagnostic build produces null-object card Draw errors and zero usable samples. It is withdrawn. The bytecode reassembler omitted unconditional-jump relocation, and its original verifier repeated that mistake. V324 independently checks every jump/conditional destination and marker value stack, preserves the native scope prologue and inspected Function receiver, and makes callback disposal owner-specific. New serialized corruption/ABI fixtures pass; this does not close the actual UI gate.
+
+All 195 complete appearance records remain exact after the errors, and all 40 native appearances remain exact after actual CAS cancellation. Every one of the 20 save/backup files stays unchanged; no appearance edit or save is submitted. The next run must demonstrate callback_active, nonzero actual Draw samples, no new UI exceptions and complete ownership retention before phase timings are usable. Native Save/remove, real changed-category copy/Undo, persistence and Tray/Gallery remain open.
