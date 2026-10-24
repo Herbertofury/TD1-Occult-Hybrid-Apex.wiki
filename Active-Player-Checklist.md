@@ -93,3 +93,13 @@ The actual native wing UI applies green swatches and a purple layer; the complet
 - [ ] Measure Live interaction/pie-menu and large-CAS-category responsiveness against the matching game baseline.
 
 Current status: **development candidate; actual-save release qualification remains open.**
+
+### V308: profile the real member delay
+
+The complete V307 repeat passes all 191 selections, all five members and all 195 complete records, with all twenty save files unchanged. V308 cold load and normal full-CAS entry also retain the forty native appearances, 155 named looks and all 195 records.
+
+V308 passes **2,915 Python tests**, including all 73 EA permission tests. Its bounded counters show **700–1,504 ms before the first frame** in four member samples and **205–319 ms publishing the native pair panel**. Icons and drawing cost only 0–2 ms. The fifth member misses the bounded local bootstrap again. Regression tests were running concurrently, and this does **not** qualify the speed target. Direct Vampire/Human/Alien clicks take 28–57 ms.
+
+Next: retain complete actual hybrid portrait rows before EA filters them; keep the permanent observer; avoid rebuilding unchanged EA copy/link filter definitions; repeat real pointer timings and appearance comparisons. Counts and native kind checks still do not qualify every special-form mesh or shader.
+
+EA's exact UIA permission control now revalidates the current Sims handoff in a read-only child immediately before Invoke. This handles the blank Qt capture case without automating Windows UAC or requesting foreground activation. The actual V308 launch succeeds on its first attempt.
