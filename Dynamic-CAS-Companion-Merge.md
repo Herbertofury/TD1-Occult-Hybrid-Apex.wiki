@@ -38,7 +38,7 @@ Those checks do **not** establish equivalent runtime behavior for every donor fe
 
 ## Acceptance still open
 
-- Actual favorites, hiding, history and saved-preference behavior after reload.
+- Native right-click input, hiding, history and the remaining saved preferences. Favorite persistence after a normal unsaved restart is qualified in V288, and the test restores the original setting.
 - Column/card layout comparisons at the same viewport, UI scale and content set.
 - Saved outfits, eye/skin tools and previews across independent occult owners and household members.
 - Transparent CC, dialogs, keyboard shortcuts, search, recycled cards and resolution changes.
