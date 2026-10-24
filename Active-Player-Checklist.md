@@ -1,6 +1,6 @@
 # Active player checklist
 
-Updated October 23, 2026. This is the execution checklist for the current development build. An unchecked box is unfinished; retaining code or passing fixtures alone does not close a player-visible test.
+Updated October 24, 2026. This is the execution checklist for the current development build. An unchecked box is unfinished; retaining code or passing fixtures alone does not close a player-visible test.
 
 **Current execution order:** finish the Human/CC fur, animated-part and literal Companion work, then qualify the reported Live Dark Form/Fairy failure in both directions. The owner's description involves switching Dark Form and Fairy in Live; it does not establish only one direction. Immediate CLI form selection is a different entry path and does not close that bug.
 
@@ -11,6 +11,10 @@ Latest evidence: V288 passes 2,848 Python tests and sixteen native targets. It r
 The donor's actual favorites handlers pass add/remove, Favorites view and All view with all 195 appearance records unchanged. A favorite survives a normal unsaved restart in V288; the original preference is then restored. Native right-click input is still unqualified. Human/CC fur off/on now passes complete scoped readbacks and visible rendering through Werewolf and Fairy round trips, retaining the chosen canine head, ears and CC and leaving the other 194 records unchanged. Existing ear/eye distortion, male defaults and Live fur rendering remain open. See [SpinningPlumbobs Collection](SpinningPlumbobs-Collection) for the supplied-file audit and animation implementation requirements.
 
 ## First: switching must work
+
+The CLI now invokes the actual EA Fairy/Dark Form test-and-queue path without scene clicks or a direct occult setter. V291 clears the stale native Fairy back-carry owner, but a later observation reaches Human: an intermediate Vampire flag is **not** a stable pass. V292 moves cleanup after the original transformation pipeline exits, so it does not interrupt remaining loot/animation cleanup. Matching runtime qualification remains open. The permanent appearance guard is retained.
+
+Profiling found repeated full-bank reads from the opt-in hair hook. Its stable read index now supplies only the enabled bit; enabled repairs retain their fresh authority checks. Small immutable byte projections have bounded hot caches without skipping native reads or full appearance comparisons. These source changes do not establish instant switching or universal latency.
 
 - [ ] Reproduce and fix Fairy → Vampire and Fairy → every other owned form in native CAS and Live. Confirm the model, selected portrait, controls and actual owner all agree.
 - [ ] Exercise every directed transition, including repeated rapid selections, on several household members. Preserve each form's distinct appearance and the other members.
@@ -31,6 +35,7 @@ Scope: only the mods supplied in the owner's SpinningPlumbobs folder. Read origi
 - [x] Inventory every supplied archive and its package/script identities. Organize a readable collection manifest and link primary release information; never describe a filename date as proof of the latest release.
 - [ ] Audit Animated Tails and Animated Wings, including the supplied add-on sets. Make supported animated parts selectable for Human and every occult with explicit compatibility diagnostics.
 - [ ] Expose EA tails alongside supported animated tails. Verify the actual animation in CAS, F11 and Live; a still mesh or thumbnail is not animation proof.
+- [ ] Qualify native CAS wing swatches and painted colors across switches and saves. A real purple/teal Fairy setup visibly retains its five color layers in Live; other gray test forms have empty saved palettes. Do not recolor existing player paint automatically.
 - [ ] Check Expanded Mermaids, Fairies VS Witches, Expanded PlantSims, Divine Ascension, Underwater Diving, Occult Preferences, Unicorn Mod and the other supplied packages against Apex's form ownership and gameplay hooks.
 - [ ] Fix demonstrated integration defects narrowly, preserve author functionality and document incompatible/untested combinations instead of silently overriding them.
 

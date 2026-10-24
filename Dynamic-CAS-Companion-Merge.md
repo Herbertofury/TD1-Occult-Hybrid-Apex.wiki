@@ -20,7 +20,7 @@ The donor code retained by this process includes:
 - Eye previews and favorites, swatch helpers and numeric skin adjustments.
 - Background controls, saved colors and animation pause/play.
 
-**Retained code is not the same as qualified gameplay.** V287 exercises the donor's actual favorite click handler and native Favorites/All buttons through the exact-owner CLI. Adding, removing and changing views pass, the original favorite preference is restored, and all 195 captured appearance records remain unchanged. The star and hidden-item controls are visibly present above Apex's native search. Native right-click input, restart persistence, every saved-outfit operation, transparency, keyboard focus and all panel layouts still need qualification.
+**Retained code is not the same as qualified gameplay.** V287 exercises the donor's actual favorite click handler and native Favorites/All buttons through the exact-owner CLI. Adding, removing and changing views pass, the original favorite preference is restored, and all 195 captured appearance records remain unchanged. A favorite also survives a normal unsaved restart in V288, followed by restoring its original preference. The star and hidden-item controls are visibly present above Apex's native search. Native right-click input, every saved-outfit operation, transparency, keyboard focus and all panel layouts still need qualification.
 
 ## How Apex preserves its own features
 
