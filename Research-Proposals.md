@@ -79,6 +79,21 @@ The latest listed file was [9253317, uploaded 19 October 2026](https://www.curse
 
 The [current description](https://www.curseforge.com/sims4/mods/dynamic-cas-columns) already documents Ctrl+Shift+2 layout reset, up/down catalog navigation, P playback toggle, saved layouts, hidden-item management and an Alpha CC background warning. Preserve and verify those features; do not present them as newly invented requests. The [license page](https://www.curseforge.com/sims4/mods/dynamic-cas-columns/license) displays Creative Commons Attribution 4.0 International. Preserve attribution and exact provenance; review individual bundled components before adopting code/resources.
 
+### 24 October 2026: newest community feedback delta
+
+**Scope:** the [official comments](https://www.curseforge.com/sims4/mods/dynamic-cas-columns/comments) advertised 155 entries at **20:09:37 UTC on 24 October 2026**. This refresh reviewed only the **10 newest rendered top-level threads and visible replies**. Times below are the site's relative labels at that capture, not exact posting times. The historical 21 October review remains intact; no Apex defect or runtime pass is established.
+
+The listing linked [file 9311338](https://www.curseforge.com/sims4/mods/dynamic-cas-columns/files/9311338), labelled 24 October 2026. Its binary and file-page changelog were not inspected or installed. The [official description](https://www.curseforge.com/sims4/mods/dynamic-cas-columns), read at 20:12:17 UTC, supplies the dated release claim below. Commenters' exact installed artifacts remain unverified.
+
+- **Popup/continuous-slider lifetime, unresolved:** jeyelbee1 ("11 hours ago") reports Skin Details swatches closing after selection and the Body Details color slider disappearing during dragging. maru ("8 hours ago") promised a fix that day; no observed confirmation closes it. Extend RA-P08 tests with repeated selections and uninterrupted drags during publication, card reuse and donor decoration, including pointer leave, keyboard opening, focus changes and mid-gesture refresh. Preserve popup/drag ownership, intended item/swatch and final appearance. This does not establish V320's guards as the cause.
+- **Naming shortcuts, documented shipped-change claim:** Zasz_ ("21 hours ago") reports C taking screenshots and W switching household members while naming outfits. maru ("16 hours ago") promised the next update; the description's **24 October** notes say naming now disables shortcuts. No reporter confirmation or Apex verification was observed. Qualify C/W/P/arrows during editing, commit/cancel and focus loss, with shortcuts restored only after editing ends.
+- **Current Outfit navigation, author-only fix claim:** cerulyn ("10 hours ago") reports item clicks no longer opening their category. maru ("2 hours ago") says a suspected cause was fixed in the new upload and asks for retesting. Reporter confirmation is absent. Verify exact category/item/swatch navigation.
+- **Skin Details lag, one user-confirmed improvement:** cheshire_simms ("5 hours ago") reports lag/stuck subfilters with and without other mods. After maru's "2 hours ago" reply, the reporter's "31 minutes ago" reply says the new upload works. Keep that sequence as a first-use/steady-state regression case with content and gesture checks. It does not qualify general performance or resolve Apex's current catalog bottleneck.
+- **Accessories, unresolved:** sabirah ("4 hours ago") reports missing entries/categories after updating. maru ("2 hours ago") requests exact categories and a screenshot. Reproduction remains insufficient; distinguish filtering, navigation and absent content before diagnosing deletion or an Apex regression.
+
+**Next step:** compare these claims and cases against **Apex's exact bundled donor version/resources and current merge patches**. Do not blindly import the latest upstream package or overwrite Apex-specific adaptations. Add remaining cases to the existing approved qualification workflow; no code/game changes or paused-test restart are authorized by this research update. Performance Research r4 remains unchanged.
+
+
 ### Priority 0: protect saved outfits and occult state
 
 #### CAS-01 — Incomplete removal of the nine-outfit limit
