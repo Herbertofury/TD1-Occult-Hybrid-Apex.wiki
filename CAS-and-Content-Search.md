@@ -1,5 +1,17 @@
 [← Apex](Home) · [How it works](How-Apex-Works) · [Dynamic CAS comparison](Dynamic-CAS-Companion-Merge)
 
+<!-- apex-current-catalog-20261025 -->
+**Current qualification — V335, October 25:** twelve compact columns stay beside the fully visible Sim. Apex retains its column/card controls and the Dynamic CAS panels, sliders, favorites and hide functions. Additional columns fit smaller cards inside the reserved footprint.
+
+**Initialized native cards now survive layout changes.** Four actual six/twelve-column changes produce zero additional construction, attachment or retirement. Hidden surplus cards are invisible, unmapped and excluded from published focus/enumeration. Every active card still receives fresh current-owner data and selection before input; the permanent appearance guard and fresh write validation are unchanged. Actual Body → Tattoos → Hair, five arrow/Home navigation actions, no-match search, matching CC search and clear pass. Search returns two eligible Simbience Hair entries and clearing restores 436 entries.
+
+**Interaction hitching remains open.** A 60-second repeated-layout capture has 6,569 frames: p99 16.17 ms, maximum 60.77 ms, ten frames above 33.33 ms. A separate 30-second quiet catalog capture has 3,305 frames: p99 13.80 ms, maximum 18.98 ms and no frames above 33.33 ms. Own compilation/indexing was stopped during both windows. These are different workloads from V334 and have no matched unmodified-game baseline; do not infer a percentage improvement or universal smoothness. The next candidate removes a verified duplicate panel bind when the same native event already applied the current fitted geometry. That candidate still requires runtime qualification.
+
+**The actual five-member preservation checks pass for this UI workload.** Cold load retains all 40 native appearances and 155 named looks. Full CAS and the catalog/search/navigation work retain every compared field across all 195 captured owner records; all 21 disposable save/backup files are unchanged. No appearance edit or save was submitted. This does not certify every edited category, link/copy destination, MCCC/phone/F11 route, native Tray/Gallery round trip, animation or actual-save release.
+
+**Build checks remain explicit.** The broad CAS run completed 1,568 tests and exposed eleven fixture/integration failures, including postpass-history fixtures and missing cross-diagnostic mocks. Corrections are verified with targeted reruns; that is not a new whole-suite pass. Full native-code retention and chained bytecode rollback checks remain mandatory.
+<!-- /apex-current-catalog-20261025 -->
+
 # ⌕ CAS, content and fast search
 ### Find the item you recognize. Keep the identity you can verify.
 
