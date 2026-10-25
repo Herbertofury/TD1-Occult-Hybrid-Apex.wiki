@@ -1,5 +1,17 @@
 [← Apex](Home) · [CAS & content search](CAS-and-Content-Search) · [Merge notebook](Dynamic-CAS-Companion-Merge)
 
+<!-- apex-current-catalog-20261024 -->
+**Current qualification — V332, October 24:** the compact catalog renders twelve columns beside a fully visible Sim. Count changes fit smaller cards inside that footprint. Apex retains its column and card controls plus the Dynamic CAS panels, sliders, favorites and hiding. Selection supports a complete custom four-sided border.
+
+**Responsiveness still fails.** The latest 45-second real-action capture contains 5,422 frames without lost-event warnings: median 6.89 ms, p99 41.91 ms, maximum 239.13 ms, with 137 frames above 33.33 ms. Attachment reaches 42 ms and drawing 58 ms. This includes CLI observations and has no matched unmodified-game baseline; it does not establish an FPS improvement. Explicit catalog-only observations now avoid full appearance inventories, while appearance/form/save operations retain their complete checks.
+
+Three exact native libraries now carry the guarded listener-membership adapter. An actual-card diagnostic exposed an error in its own static singleton/map lookup, so a null diagnostic is **not proof that a listener is absent or that the optimization is active**. The next pass copies the game's exact native lookup operands and reports explicit presence/reason fields. A separate fast path targets redundant, non-dispatching listener-removal misses; positive removals, dispatch queues, alias exposure and uncertain cases retain the native path. Both changes require new actual-game measurements.
+
+**CC search is now grounded in the active installed library.** The immutable metadata snapshot covers 904 packages, 542,860 CAS parts, 3,917 CC parts and 111 CC Hair resources. All 2,575 older version-42/43 resources were independently checked against the installed full parser. Existing rows, source provenance, creator/provider records and usage identities are retained. No package is renamed, no visual assets are exported, and no runtime network/background indexing service is added. Actual CAS filters a CC name to two eligible cards, a no-match to zero, and clearing restores all 436 current Hair entries.
+
+**Preservation passes remain scoped.** All five saved Sims cold-load with 40 complete native appearances and 155 named looks intact. Normal full-CAS entry and the catalog/search tests retain all 195 independent native/named/active records; all 21 save/backup files remain unchanged. The preceding actual Alien → Vampire dark form → Alien round trip also retains all 195 records. This does not certify every edited category, member, MCCC/phone/F11 route, link/copy, native Tray/Gallery import/export, animation or actual-save release.
+<!-- /apex-current-catalog-20261024 -->
+
 # ✦ Inside Apex
 ### Independent appearances. Native controls. Evidence you can inspect.
 
