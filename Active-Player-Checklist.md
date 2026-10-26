@@ -1,7 +1,26 @@
 # Active player checklist
 
+<!-- apex-v355-actual -->
+**Current measured build — V355; release remains blocked.** The clean exact
+source passes4,170 cases with no failures/errors and411 explicit skip entries.
+Compiled, source, actual Python3.7 receiver and all three library-cache checks
+pass. Cold load retains40 native appearances and155 named looks; full CAS
+entry retains all195 records.
+
+The first Body navigation visibly selects Bodies but its original ACK remains
+unobserved. Native status proves a pipe generation2→3 restart within the same
+CAS episode; the precise lost-receipt stage remains unknown. The intent was
+never replayed, and no guard was bypassed. Width zero-work, row/EOF, all59,
+video and FPS have no V355 runtime pass.
+
+Raw native Cancel preserves all195 records before restoration. Five original-only
+commits and normal unsaved exit pass; all21 save/backup hashes stay unchanged.
+The next protocol retains exact immutable original receipts across restarts,
+without repeating actions or inferring completion from a new snapshot.
+[Detailed V355 evidence and retained failure](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/apex/recover-and-harden/Reports/CAS_RECEIPT_AND_WIDTH_VALIDATION_V355.json).
+
 <!-- apex-v354-actual -->
-**Current measured build — V354; actual-save release remains blocked.** Body
+**Previous measured build — V354 (historical evidence).** Body
 renders 12 columns at 35% card size. Dragging the edge 200px outward and back,
 nine actual native button exclusions, and overflow navigation pass. Widening
 still rebuilds a valid completed card bank: width alone changes while card
