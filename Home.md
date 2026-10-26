@@ -18,17 +18,19 @@ to the CLI's duplicate native routes, rather than proving an ordinary EA click
 cost. A strict four-pixel rail-background/mask bounds overlap remains unqualified.
 
 **Evidence stays separate from readiness.** The clean exact source passes
-3,991 cases with zero failures/errors and 367 explicit optional skips. Fifty
-category cases have qualified; Mouth completed slowly after original-ID ACK
-recovery, with final categories still being tested. All 195 appearances match
-after the first partial sweep. This process's final native Cancel/return is
-pending. The video is timing-invalid: all 3,893 decoded pixels were audited
+3,991 cases with zero failures/errors and 367 explicit optional skips. All
+59 planned geometry cases now pass: 56 nonempty and three genuine empty states,
+including the four separate Skin families. Mouth required original-ID ACK
+recovery before its completed geometry was qualified. All 195 records stay
+exact on raw native Cancel before restoration preparation; five original-only
+commits and normal unsaved exit complete, with all 21 save/backup files unchanged.
+The video is timing-invalid: all 3,893 decoded frames were audited
 separately without dropping or retiming frames; no whole-field wipe candidate
 was found, but this is not an instant/current-page or blank-free proof. A
 separate quiet API-cadence sample is not displayed FPS or a matched no-mod test.
 [Detailed V353 evidence and open gates](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/apex/recover-and-harden/Reports/CAS_SHARED_LAYOUT_AND_SCROLL_VALIDATION_V353.json).
 
-**Next checks:** finish native categories and Skin families; verify surplus,
+**Next checks:** qualify conditional forms/species and Styled Looks; verify surplus,
 EOF and frame-budget fixes in game; repeat rendered scrolling and cadence;
 then finish independent edits, link/copy/unlink, household, phone/MCCC/F11,
 save/cold-load and Tray/Gallery round trips. The permanent guard stays enabled.
