@@ -1,7 +1,31 @@
 [← Apex](Home) · [CAS search](CAS-and-Content-Search) · [How it works](How-Apex-Works)
 
+<!-- apex-v354-actual -->
+**Current measured build — V354; actual-save release remains blocked.** Body
+renders 12 columns at 35% card size. Dragging the edge 200px outward and back,
+nine actual native button exclusions, and overflow navigation pass. Widening
+still rebuilds a valid completed card bank: width alone changes while card
+geometry, owner, outfit and feed revision remain unchanged. A geometry-only
+transfer is being built under those exact checks.
+
+The first Head Decorations Home key was sent while cards were allocating.
+The key was not consumed, but its incomplete error response left the CLI request
+pending and blocked the next read. The original UUID and error remain intact;
+no request-slot bypass or input replay was used. The padded EOF scroll,
+large-to-small row test, all59 sweep and video therefore have **no V354 pass**.
+The next build adds a distinct authenticated unconsumed-key failure, preserving
+the existing timeout and identity checks.
+
+The clean exact source passes 4,112 cases with zero failures/errors and 396
+explicit skip entries. Cold load retains all 40 native appearances and 155
+named looks. Native Cancel returns all 195 records exactly before restoration;
+five original-only commits and normal unsaved exit pass, with all 21 save/backup
+files unchanged. These results do not establish instant response, blank-free
+scrolling, displayed FPS or actual-save readiness.
+[Detailed V354 evidence and retained failures](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/apex/recover-and-harden/Reports/CAS_SCROLL_AND_WIDTH_VALIDATION_V354.json).
+
 <!-- apex-v353-partial -->
-**Current measured build — V353, still in validation.** Search and category
+**Previous measured build — V353 (historical evidence).** Search and category
 tabs now compose one native list layout. Head Decorations publishes its current
 240-card page, and the idle samples show zero native work-counter changes over
 105 observed UI callback frames. Body honors 12 columns and 35% size. Real
