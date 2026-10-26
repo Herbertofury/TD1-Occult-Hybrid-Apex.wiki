@@ -1,7 +1,41 @@
 [← Apex](Home) · [How it works](How-Apex-Works) · [Dynamic CAS comparison](Dynamic-CAS-Companion-Merge)
 
+<!-- apex-v353-partial -->
+**Current measured build — V353, still in validation.** Search and category
+tabs now compose one native list layout. Head Decorations publishes its current
+240-card page, and the idle samples show zero native work-counter changes over
+105 observed UI callback frames. Body honors 12 columns and 35% size. Real
+200px edge growth/shrinkage, nine measured native button exclusions, and Body
+overflow navigation pass.
+
+**Scrolling is not finished.** A large-to-small category transition leaves
+hidden surplus in the active vector, preventing six-card row reuse. The final
+page also falls back to a full rebuild when it contains empty EOF slots. Both
+failures are retained and have separate fixes undergoing executing, bytecode
+and rollback checks. A frame-only API will remove redundant status allocations;
+it does not establish instant response. The 809ms traced navigation cost belongs
+to the CLI's duplicate native routes, rather than proving an ordinary EA click
+cost. A strict four-pixel rail-background/mask bounds overlap remains unqualified.
+
+**Evidence stays separate from readiness.** The clean exact source passes
+3,991 cases with zero failures/errors and 367 explicit optional skips. Fifty
+category cases have qualified; Mouth completed slowly after original-ID ACK
+recovery, with final categories still being tested. All 195 appearances match
+after the first partial sweep. This process's final native Cancel/return is
+pending. The video is timing-invalid: all 3,893 decoded pixels were audited
+separately without dropping or retiming frames; no whole-field wipe candidate
+was found, but this is not an instant/current-page or blank-free proof. A
+separate quiet API-cadence sample is not displayed FPS or a matched no-mod test.
+[Detailed V353 evidence and open gates](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/apex/recover-and-harden/Reports/CAS_SHARED_LAYOUT_AND_SCROLL_VALIDATION_V353.json).
+
+**Next checks:** finish native categories and Skin families; verify surplus,
+EOF and frame-budget fixes in game; repeat rendered scrolling and cadence;
+then finish independent edits, link/copy/unlink, household, phone/MCCC/F11,
+save/cold-load and Tray/Gallery round trips. The permanent guard stays enabled.
+This candidate is not qualified for the owner's actual save.
+
 <!-- apex-current-catalog-20261025 -->
-**Latest measured build — V352.** The complete native PositionCells interception fixes the Bracelets reproduction: 16 cards publish with no extra readiness poll. Seven category surfaces now pass 12-column/35% geometry. Head decorations then fails to settle; its data revision stays zero while position/scroll events recur. Executing the unchanged rail and Search methods reproduces two competing height writers every frame. The new shared-layout fix will retain both features, give them one authoritative native baseline, and prevent their controls from overlapping. It is still undergoing compiled checks; runtime recovery is not yet claimed.
+**Earlier measured build — V352.** The complete native PositionCells interception fixes the Bracelets reproduction: 16 cards publish with no extra readiness poll. Seven category surfaces now pass 12-column/35% geometry. Head decorations then fails to settle; its data revision stays zero while position/scroll events recur. Executing the unchanged rail and Search methods reproduces two competing height writers every frame. The new shared-layout fix will retain both features, give them one authoritative native baseline, and prevent their controls from overlapping. It is still undergoing compiled checks; runtime recovery is not yet claimed.
 
 V352 also repeats the original one-row scroll, Body sizing, width drag and overflow passes. All 195 appearance records remain exact after the failure and raw native Cancel; five original-only transactions and normal unsaved exit complete, with all 21 save/backup files unchanged. Exact clean Source `a7407b84` passes 3,950 cases with zero failures/errors and 341 explicit skip entries. [V352 native-layout and merge-feedback report](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/apex/recover-and-harden/Reports/CAS_NATIVE_LAYOUT_AND_MERGE_FEEDBACK_V352.json). Actual-save readiness, the remaining category sweep, small-card latency and the full form/household/save/Tray matrix remain open.
 
