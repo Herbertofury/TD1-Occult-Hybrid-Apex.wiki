@@ -88,3 +88,12 @@ The owner's November 4 package was read-only inspected: SHA-256 d8c005adebdf7897
 - [ ] **Standalone unlock package:** generate and validate ApexCASUnlocks.package for installed packs and current game data. Keep normal categories and compatible occult surfaces available across Sim/form/outfit changes, CAS re-entry, MCCC entry and history restore; report resource owner/conflict. Test hidden/reward/debug/NPC visibility separately from actual item compatibility. Keep unsafe age/species/frame bypass explicitly opt-in.
 - [ ] **Werewolf regression:** enter CAS from human and while already transformed; edit wolf hair, headwear, body, coat, scars, tattoos and CC; change category/outfit, switch wolf-human-wolf, save/reload and confirm no parts disappear or bleed into human form.
 - [ ] **History and stale recovery:** exercise per-form branches/checkpoints, undo/redo, jump-to-state, category revert and interrupted-session recovery. A newer deliberate edit must win over an older snapshot; ambiguous ownership must preserve both states and report failure instead of silently repairing.
+
+## Hybrid regression scenarios from creator reports
+
+These are test cases from [BearlyBearable’s published notes](https://modthesims.info/d/691009/occult-hybrid-mod.html), not verified Apex failures or fixes.
+
+- [ ] Create a fairy/werewolf with distinct painted wings and wolf coat. Edit wing paint and color, switch forms, exit CAS, travel, save/reload and reopen CAS. Verify both textures and form data remain independent; repeat with wolf paint and entering Build mode immediately after loading.
+- [ ] Edit a hybrid mermaid, switch forms and outfits, save/reload and verify its tail mesh, swatch and appearance. Repeat with vampire or spellcaster eyes and ears; confirm the human and other forms retain their selections.
+- [ ] Deliberately remove a vampire dark form, then exit CAS, travel and reload; confirm it remains removed unless explicitly restored. Switch multi-occult needs and progression panels across forms and verify needs, perks and selected panel persist without overwriting other forms.
+
