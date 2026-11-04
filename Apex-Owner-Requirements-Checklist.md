@@ -1,0 +1,37 @@
+# Apex — owner requirements and completion checklist
+
+**Start here before each pass and before declaring the mod finished.** This is the owner's outcome checklist; the detailed [Active Player Checklist](Active-Player-Checklist), current reports and latest user instructions remain authoritative for specific evidence and ordering. Unchecked means the complete player-facing outcome is not yet established, even if individual pieces pass.
+
+## Rebuild and performance
+
+- [ ] Preserve the current mod and source; use them as the base. Establish a repeatable base-game baseline, add existing Apex elements incrementally, and isolate and fix hitching before adding the next element. Preserve features, prior evidence and rollback points.
+- [ ] Improve actual CAS and Live-mode behavior, including load time, UI responsiveness, input/scroll latency, frame-time tails, freezes, memory and large mod/CC collections. Measure matched workloads against both base game and current implementation; retain raw evidence and failures. Do not equate an offline test or faster cache with a hitch-free game.
+- [ ] Use both package and DLL capabilities where justified and compatible. Research existing work before replacement, verify provenance/licensing and do not remove correctness or features for speed.
+
+## Updated Dynamic CAS and UI
+
+- [ ] Integrate **all features from the owner's updated Dynamic CAS package**, not an older donor. Audit exact package/resources and reconcile with current work before merging. Preserve favorites, hide/right-click, panels, history, swatch preview, current outfit, categories, filters, playback, settings, sliders and other donor functionality established by the actual package.
+- [ ] Implement smooth integrated edge-drag expand/collapse in the spirit of the owner's SimMattically reference, not a detached button. Use the heart as Favorites control and filter favorites when clicked. Keep the bottom size and column sliders the owner likes.
+- [ ] Preserve Apex's requested 2–32 columns and 20–160% card sizes, compact placement, search and readable metadata. Verify every applicable category, window size, scrolling, navigation, selection and native controls without stale or blank content.
+- [ ] Implement the actual separate Styled Looks preview/page/variant behavior and test it, not a substitute numbered grid. Preserve other mods' compatibility and diagnose shared resource conflicts.
+
+## Hybrid and occult behavior
+
+- [ ] Support the owner's full hybrid vision across applicable native and custom occult combinations, special forms and states; preserve underlying traits, powers, needs and form-specific data.
+- [ ] Keep human and occult appearances independently editable where requested; support safe link, unlink, exact copy and undo without altering unrelated forms, outfits or Sims.
+- [ ] Verify household-wide editing, aging, pregnancy/genetics, removal/addition of occult states, missing packs, CC werewolf anatomy, paints, wings/tails and sliders where applicable.
+- [ ] Verify CAS accept/cancel, travel, Live, save/cold-load and repeated entry, with exact before/after data and recovery. Do not call temporary snapshots proof of durable preservation.
+
+## Studio, content and integration
+
+- [ ] Complete F11 Live CAS Studio with authentic thumbnails and item/swatch identity, real names/filenames, creators, slider values, conflict information, content search and responsive browsing.
+- [ ] Finish shared favorites and outfits, history/undo, organization, Reveal in Folder, Open in Sims 4 Studio and exact CC/Tray dependency views.
+- [ ] Verify phone/MCCC and other requested integrations, multiple household Sims, Tray/Gallery import/export and round trips without unwanted changes. The standalone external CAS is tracked in its [own owner checklist](External-CAS-Owner-Checklist).
+- [ ] Use standalone [Sims4Foundry](https://github.com/Herbertofury/Sims4Foundry/wiki/Owner-Requirements-Checklist) for non-Computer-Use game testing as its real capabilities are qualified; it must not depend on Apex to test other mods.
+
+## Completion and continuity
+
+- [ ] Test the actual game and the owner's required configurations, not only fixtures; distinguish functional success, failures, untested cases and release readiness. Preserve save/profile data and do not blindly repeat uncertain actions.
+- [ ] Publish conflict-aware code, documentation and evidence checkpoints to GitHub; verify exact remote artifacts and CI. Keep substantive work moving at each closeout until the full requested mod is complete.
+
+The owner manually supplied a newer Dynamic CAS package on 2026-11-04. The smooth drag/heart design and retained bottom sliders supersede earlier conflicting presentation ideas. See [research inventory](External-Sims-4-Research-%E2%80%90-2026%E2%80%9011) and the detailed [execution checklist](Active-Player-Checklist) for source evidence and finer gates. Last reconciled 2026-11-04.
