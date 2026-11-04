@@ -2,6 +2,8 @@
 
 **Research inventory, not a recommendation or proof of superiority.** Compare each candidate against the current Apex/Foundry implementation and its full requirements before adopting it. Verify exact versions, attribution and rights for each file; neither source availability nor a claimed performance improvement establishes reuse rights or target performance.
 
+**Concrete next evaluations:** [External CAS reuse map](External-CAS-Reuse-Map) adds current GameTimeDev CAS/Tray/Game Link documentation, pinned SimRipper source entry points, and hybrid texture-persistence regression cases.
+
 ## Occult hybrids
 
 - [TD1 occult hybrid source](https://github.com/L-P-TD1/ts4-occulthybrid/tree/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2): public source snapshot with v1.13.8 source and package resources. The repository includes an MIT license, but individual source headers exclude material owned by other parties. Treat inherited Iced Cream code and EA/third-party assets separately; verify their rights before copying. The snapshot predates the October 27 game update, so current-patch behavior and parity with Apex are not established. Disabled/commented pelt-cache code does not prove pelt preservation.
