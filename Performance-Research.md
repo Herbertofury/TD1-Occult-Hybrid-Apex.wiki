@@ -562,3 +562,7 @@ Success means lower action-to-current-visible-UI latency and improved aligned fr
 - V328 candidate bundle SHA-256: `3b05be554d398f391a7d7357af1e1cce716cc3bed3c49be1c2eb2512c5e1257c`.
 
 This addendum contains no private decompiled snippets, local filesystem paths, personal identifiers, raw runtime dumps or new researcher-run game measurements.
+
+## 4 November 2026: uncertain background cleanup
+
+[Background-work benchmarking guidance](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/wiki/Background-Work-Benchmarking-Research-2026%E2%80%9011) separates functional outcomes from diagnostic timing and clean comparative claims. Continue already-authorized correctness tests under their existing owner, preserve uncertain outcomes and original receipts, and mark background state unknown when no permitted completion evidence settles it. The source-pinned PresentMon notes explain why a stopped CSV or target-process filter is insufficient evidence of whole-workload cleanup or restricted collection scope. No new game measurement or speedup is claimed.
