@@ -35,3 +35,22 @@ Related: [Apex active checklist](Active-Player-Checklist), [external research](E
 - [ ] Show exactly which installed or missing CC and game resources each Tray item uses, comparable in purpose to Sims 4 Tray Importer; preserve item-to-file identity and make unresolved dependencies explicit.
 - [ ] Display actual game CAS images and correct item/swatch identities in the EA/CC library rather than generic stand-ins; test skin details and other categories separately.
 - [ ] Verify these paths with real user-authorized Tray and CC examples, including multiple Sims and occult forms, missing CC, cancellation, save/reload and no unintended changes. Keep fabricated fixtures and real-game results distinct.
+
+## Concrete external CAS work items
+
+### Render and edit the Sim
+- [ ] Decode and render RLE and LRLE textures used by color-slider CC clothing and other items. Check diffuse, alpha, normal/specular and applicable materials against native references, including missing or malformed resources.
+- [ ] Render actual skin tone, facial features, tattoos and skin details, hair, clothing, accessories and occult parts together. Check actual meshes, UVs, normals, weights, morphs, texture composition and correct item/swatch identity; do not substitute a gray mannequin for the owner's Sim.
+- [ ] Expose swatches and color sliders plus the requested color wheel and finer numeric controls. Test exact color persistence across outfit/form changes, undo/redo, reload and explicit copy/apply.
+- [ ] Support the same applicable face/body presets, sliders, category/part selection and editing available in in-game CAS and Apex. Test individual controls with before/after readback, including unsupported age/species/pack states.
+
+### Pose, animation and room
+- [ ] Recover the earlier working pose browser and actual pose playback checkpoint. Browse/search/filter pose packs, select a compatible rig and clip, play/pause/scrub/reset, and preserve the last-good frame for unavailable or incompatible data.
+- [ ] Pose and animate the fully dressed Sim, including skin details, hair, clothing and accessories; test reset and undo/redo and compare geometry/poses with an independent reader and real game where possible.
+- [ ] Compare the external room, lighting, camera, zoom, orientation and viewport behavior to the real in-game CAS room. Record remaining differences and verify full-Sim visibility and controls at smaller window sizes.
+
+### Apply, save and interoperability
+- [ ] List the current loaded household and available in-game Sims; select an exact Sim and form. Apply a chosen external outfit, skin detail or other scoped appearance change in CAS or Live mode, with before/after readback and no changes to other Sims or forms.
+- [ ] Create a Sim, save directly to Tray, load it back, and compare every applicable form, outfit, colors and CC reference. Test missing resources, partial failure, cancel and rollback without overwriting an unrelated item.
+- [ ] Share saved outfits and favorites with in-game Apex CAS, including changes made on either side; exercise search by folder, folder sort, author filter, history, undo/redo, Reveal in Folder and opening the exact package in Sims 4 Studio.
+- [ ] Build the external application in Rust and compare suitable current UI/runtime stacks with the real workload; Tauri is a candidate, not a fixed choice. Test responsiveness and full fidelity before selecting a stack.
