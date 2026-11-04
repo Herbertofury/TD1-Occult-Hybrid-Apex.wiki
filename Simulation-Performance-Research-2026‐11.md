@@ -16,3 +16,12 @@
 Use matched game version, household, save copy, mods and scenario. Establish repeatable base-game and current-Apex baselines, retain complete raw frametime and timing evidence, and compare each change one at a time. Measure startup, CAS interaction and scroll, Live-mode frame-time tails and stalls, memory and correctness. Confirm autonomy, animations, interactions, clocks, all occult forms and save/reload behavior remain intact. Preserve failures and roll back changes that do not pass; an isolated microbenchmark or a clock-speed change is not proof of smoother gameplay.
 
 Checked 2026-11-04. Creator descriptions and source review are not proof of compatibility, current runtime behavior, or an improvement in this project.
+
+
+## Targeted profiling and guarded fixes: Loose Ends
+
+[Loose Ends](https://github.com/BigBadBleuCheese/LooseEnds) is MIT-licensed source describing pie-menu lookup and scoring, autonomy participant/tag checks, and event-listener lifecycle fixes. Its author also documents menu and autonomy profilers, picker timing, and a tick-triggered lag watcher. The watcher profiles the period after a slow tick, not the tick that has already elapsed; correlate it with independent frametime captures rather than treating it as the cause by itself.
+
+The repository describes per-function code fingerprints, per-fix all-or-nothing installation with rollback, selective wrapper stacking, and a separate in-game testkit. Its unit tests use the local game’s Python 3.7 bytecode with stubs; they are not a substitute for actual runtime tests. Its claimed fixes, guards and performance have not been verified on this user’s game build or compared to Apex.
+
+Evaluation cases: inventory exact functions already patched by Apex and other mods; compare function fingerprints on the current build; test the base game, current Apex and one isolated candidate at a time in the same busy household and menu/autonomy scenarios. Retain profiler overhead, full frametime captures, disabled/conflict reasons, correctness and save/reload results. Test changed fingerprints, wrapper order, partial installation failure and rollback. Review EA-derived material and attribution separately before reuse. Do not install or stack overlapping fixes without the comparison.
