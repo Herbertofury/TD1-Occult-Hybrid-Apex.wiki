@@ -30,3 +30,12 @@ Research checked 2026-11-04. Claims above reflect source descriptions and code i
 
 ### Source-only build finding
 The pinned [TD1 StabilizeFix module](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/Modules/TD1_OccultHybrid_StabilizeFix.py) fails a Python compile check because RAN_FIX is used before its global declaration. A false runtime flag does not avoid a compile-time error. This finding concerns that source file only; it does not establish whether the distributed script imports it or fails in game. Retain the source failure and test exact release/build behavior separately.
+
+## Additional external CAS, pose and Tray references
+
+- [Sims 4 Viewer](https://github.com/zsofts/Sims4Viewer): creator describes a 3D CAS/Build-Buy viewport, poses, sliders and a Tray household inspector. Its repository displays an MIT license but the visible root contains README, license and icons rather than the application source; do not treat the application implementation as available for reuse without verifying source and rights. Feature descriptions are creator claims, not independent parity or performance evidence.
+- [S4AnimTools](https://github.com/thepancake1/_s4animtools): Blender tooling for multiple actors and clips, with documented rig and clip references. It complements Sims 4 Studio rather than replacing it. No explicit license was verified in the inspected repository page; request or establish reuse rights before copying code.
+- [Blender Sims 4 GEOM Tools](https://github.com/blancodagoat/blender-sims4-geom): GPL-3.0 add-on describes direct package/GEOM imports, multiple UVs, vertex colors, weights, morph and rig tooling. Compare its outputs against the current decoder on owned test inputs and check GPL obligations; it does not prove in-game rendering fidelity.
+- [Sims 4 Mod Manager TS4MM](https://github.com/TrollingDEAD/The-Sims-4-Mod-Manager-TS4MM): MIT repository describes grouping Tray entries and detecting incomplete files and CC dependencies. Its README says certain Tray thumbnail formats are not rendered. This is a source/behavior comparison for the Tray browser, not proof of save-write correctness or external CAS parity.
+
+Iced Cream's [creator permissions](https://modthesims.info/m/10205997) permit use with credit and a link and free uploads, subject to the author's stated conditions. These permissions do not transfer ownership of EA or other third-party material. Confirm applicable terms for the exact source and distribution.
