@@ -1,3 +1,5 @@
+> **Start here:** [Apex owner checklist](Apex-Owner-Requirements-Checklist) · [External CAS owner checklist](External-CAS-Owner-Checklist) · [Detailed player checklist](Active-Player-Checklist)
+
 # ✦ APEX
 
 <!-- apex-v355-actual -->
