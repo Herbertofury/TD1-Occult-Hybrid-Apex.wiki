@@ -17,7 +17,11 @@
 
 ## Hybrid and occult behavior
 
-- [ ] Support the owner's full hybrid vision across applicable native and custom occult combinations, special forms and states; preserve underlying traits, powers, needs and form-specific data.
+- [ ] Support Vampire, Alien, Mermaid, Spellcaster, Werewolf and Fairy combinations where their packs and game capabilities apply; separately account for Ghost, PlantSim, Servo, Reaper, scarecrow and custom/unknown states without forcing temporary or special states into a linked-form model. Test single-occult controls, pairs and representative larger combinations.
+- [ ] Provide explicit Add Occult, Remove Occult, Switch Active Form, Select Gameplay/Perk Panel and Repair/Diagnose actions. Removing one identity must not erase another form or its data.
+- [ ] Preserve each supported occult's ranks, powers, perks, weaknesses, points, spells, motives and resources, including Spellcaster charge, Werewolf Fury and applicable Vampire, Mermaid, Fairy and Alien state. Keep gameplay-panel selection separate from occult membership.
+- [ ] Preserve normal compatible transformation paths: Spellcaster Rite, Mermaidic Kelp, Vampire and Werewolf conversions, and applicable Alien, Fairy and future occult paths. Verify pack/version-specific eligibility rather than removing unrelated tests.
+- [ ] Detect and recover stuck, partial or snapping-back transformations without deleting forms. Verify target form, visible appearance, linked identity and selected panel; use a human intermediate only when required for that transition.
 - [ ] Keep human and occult appearances independently editable where requested; support safe link, unlink, exact copy and undo without altering unrelated forms, outfits or Sims.
 - [ ] Verify household-wide editing, aging, pregnancy/genetics, removal/addition of occult states, missing packs, CC werewolf anatomy, paints, wings/tails and sliders where applicable.
 - [ ] Verify CAS accept/cancel, travel, Live, save/cold-load and repeated entry, with exact before/after data and recovery. Do not call temporary snapshots proof of durable preservation.
@@ -56,3 +60,19 @@ The owner's November 4 package was read-only inspected: SHA-256 d8c005adebdf7897
 - [ ] Background and floor color editing, saved colors, hex input and color wheel; skin brightness numeric controls; body-fat values; tag exclusion and sub-slot/category filters.
 - [ ] Styled Looks; cross-category saved CC-list creation, filtering, editing and export to UserSetting.ini for companion consumption.
 - [ ] Feature toggles that hide panels without deleting saved data, plus every remaining donor resource and setting discovered by the complete audit. Test migration, persistence, identity and failure handling in the actual game.
+
+### Additional donor parity cases
+
+- [ ] Original-outfit preview/restore; category-scoped removal that preserves protected hair, skin, body and wings; saved outfits create/name/rename/search/delete and gender filters; clothing/accessory, makeup and hair application plus exact outfit-slot copy. Show missing or unverified parts and permit recheck.
+- [ ] Favorites across ordinary items, eyes and Styled Looks; hidden-item lists and hide/unhide without deleting packages or worn items; donor shortcuts, preset catalog, worn-item checks and tag exclusions.
+- [ ] Background/floor presets and H/S/B controls, saved colors, HEX and color wheel, original-background restoration; eye reset/saved colors; muscle and body-fat numeric values.
+- [ ] Saved cross-category CC-list select/edit/filter/commit/cancel/delete and companion export; feature switches and scoped resets for history, favorites, hidden items, outfits, display, background and compatibility cache, without silent data deletion.
+
+### Individual special-state acceptance cases
+
+- [ ] **Ghost:** expose and switch to the applicable ghost appearance/state in CAS; edit it independently where the game supports it, then verify switching, CAS return and save/reload preserve the other forms.
+- [ ] **Scarecrow:** expose the requested scarecrow appearance/state in CAS where applicable, make its editing and switching behavior explicit, and test it alongside other states without losing their data.
+- [ ] **Reaper:** expose the requested Reaper appearance/state in CAS where applicable; test edit, switching and persistence separately rather than assuming it behaves like a linked occult form.
+- [ ] **PlantSim:** expose the PlantSim state and applicable appearance controls, test entering/exiting CAS and state expiry or removal, and verify other forms remain unchanged.
+- [ ] **Servo and other special/custom states:** identify actual game capabilities and installed-pack requirements, expose supported editing/switching, and report unsupported cases rather than silently discarding state.
+- [ ] For every supported normal occult form, explicitly test control, stable switching and independent CAS editing, not just the game's default Vampire/Alien form switcher. Verify before/after form records, switch-away/back and save/reload.
