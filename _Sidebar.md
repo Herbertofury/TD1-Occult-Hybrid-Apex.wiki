@@ -14,6 +14,7 @@
 - [Roadmap & Verification](Roadmap-and-Verification)
 - [Tools & References](Tools-and-References)
 - [Research Proposals](Research-Proposals)
+- [Background-work Benchmarking](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/wiki/Background-Work-Benchmarking-Research-2026%E2%80%9011)
 - [Integration Research](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/wiki/Integration%E2%80%90Research)
 
 ### Project
