@@ -49,3 +49,56 @@ Iced Cream's [creator permissions](https://modthesims.info/m/10205997) permit us
 - [Copy Outfits](https://github.com/Oops19/TS4-CopyOutfits) describes copying outfits and appearance characteristics between Sims, categories and mannequins. Its README distinguishes the native skin tone from CAS-part overlays, notes modifiers are not copied, says occult Sims are not explicitly supported, and documents child/elder compatibility and mannequin limitations. Use these as concrete cases for selected-Sim outfit, skin-tone and save/reload validation; this is not proof that external CAS can write or preserve them. Its non-package content is stated CC BY 4.0 unless otherwise noted, with EA and other materials governed separately. Verify exact rights and current-game behavior before reuse.
 - [TS4-Library quaternion conversion](https://github.com/Oops19/TS4-Library/blob/8ecef165bb883273c02fc37d032a4f012e35cab3/ts4lib/classes/coordinates/std_quaternion.py) constructs the game Quaternion in x, y, z, w order while its own class uses w, x, y, z. Its README cautions its vector axes may differ from the game. Check identity and known 90-degree rotations, handedness, parent-child bone transforms, normalization and a real pose against the game, then round-trip; this is a test case, not a finding that the existing renderer is wrong. Check licensing before reuse.
 
+
+
+## Upstream hybrid regression cases from pinned source
+
+**Checked 4 November 2026.** This is TD1/IcedCream's **Occult Hybrid Unlocker & Stabilizer**, not BearlyBearable's separate Occult Hybrid Mod. The current repository snapshot is [7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2](https://github.com/L-P-TD1/ts4-occulthybrid/tree/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2), with [v1.13.8 source added October 16](https://github.com/L-P-TD1/ts4-occulthybrid/commit/d0114cce0b4ced50fefb9a1621dec64ea955cdf8). GitHub's [published release notes are 1.13.7](https://github.com/L-P-TD1/ts4-occulthybrid/releases/tag/1.13.7), while [MTS documents 1.13.6](https://modthesims.info/d/643617/occult-hybrid-unlocker-amp-stabilizer.html). Do not equate these with the installed Apex build or claim qualification for the October 27 game update.
+
+These cases extend, rather than repeat, the existing save-exception, CAS-cache, per-form paint and broad transition matrices. **Five isolated Python 3.12.14 AST/stub checks were executed against unchanged pinned function bodies; no game imports, mod binaries, installed files or running tasks were used.** Other cases below are source-derived tests, not executed findings. Stub behavior does not establish a current Apex defect.
+
+### Needs display: test the final merged list
+
+**N1. An override can undo filtering.** In [_trait_tracker.py, lines 87–95 and 229–267](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/_trait_tracker.py#L87-L267), trait sort overrides are collected separately, then prepended after filtering. The later override filter only handles one Fairy/Vampire-power case. In the isolated Werewolf-form fixture, the control displayed Fury; supplying Spellcaster Charge as a trait override replaced it with Charge under the one-orb cap. A separate Ghost Stamina override also survived its blacklist.
+
+**Acceptance:** exercise Werewolf versus Human form, selected needs panel, and trait overrides independently. Verify the final displayed set and ordering after switching household members and reopening the panel. Retain underlying statistic values, decay and threshold behavior: hiding an orb must not remove its gameplay state.
+
+**N2. Overflow fallback has an empty occult-motive map.** [Lines 77–85](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/_trait_tracker.py#L77-L85) insert a dictionary entry only in the duplicate branch, while first items are appended to an unregistered temporary list. The isolated fixture supplied two occult commodities but observed an empty map. The later cap therefore cannot remove candidates through that map.
+
+**Acceptance:** exceed each supported display-style cap with distinct ordinary and occult motives; vary trait/commodity order. Assert the intended visible subset, not just its count. Include both long-bar Vampire/Fairy needs and the shared orb slot. This is not a claim that hidden statistics were deleted.
+
+### Perks and points: separate reset intent from removal failure
+
+**P1. Reset-picker currency coverage differs from removal.** [interactions.py, lines 23–44](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/interactions.py#L23-L44) hardcodes Vampire **40961/40962**, Spellcaster **49153**, Werewolf **135169**, and Fairy **129025**. The [picker and callback](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/interactions.py#L540-L572) use that map; removal instead reads the occult tuning's currency fields. The callback delegates to the game's perk API and does not calculate refunds locally.
+
+**Acceptance:** seed distinct balances and purchased perks/weaknesses in every supported currency. Reset exactly one occult, repeat the reset, switch panels/forms, then save/reload. Check exact target accounting, no second-reset windfall, and unchanged other currencies. Include a custom occult with tuning but no hardcoded map entry. Do not infer the API's final Boolean meaning or promise point conservation from this source alone.
+
+**P2. A failed removal still reaches reset calls.** [occult_utils.py, lines 269–303](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/occult_utils.py#L269-L303) catches an exception from the original removal and continues. With form memory disabled and a synthetic removal failure, the isolated test still recorded both Vampire currency reset calls, each with the Sim ID and final argument True. This confirms call ordering, not actual lost points.
+
+**Acceptance:** inject failure before and during removal, separately from an explicit successful reset. Require clear failure reporting and a defined rollback/commit boundary for traits, membership, forms, purchased perks and balances. Retry must not silently repeat destructive accounting.
+
+### Form switching and appearance failures
+
+**F1. Current-form labels can advance after a failed switch.** [_switch_to_occult_type_internal, lines 210–226](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/_occult_tracker.py#L210-L226) suppresses an original-switch exception, then assigns current_occult_types anyway. This is source inspection only.
+
+**Acceptance:** fail the engine-switch callback and compare current/pending types, actual outfit, posture, wing attachments and membership before retrying. Exercise the direct picker separately from animated interactions. The author's historical MTS notes identify Vampire Dark Form → Werewolf → Dark Form problems involving ManualDarkForm and a later Fairy-wing carry-exit animation fix; use those exact routes, not merely a generic switch count.
+
+**F2. Appearance evaluation and form generation need their own failure fixtures.** [_appearance_tracker.py, lines 21–40](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/_appearance_tracker.py#L21-L40) temporarily narrows the membership mask but restores it only after the original call succeeds. [_generate_sim_info, lines 37–95](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/_occult_tracker.py#L37-L95) also disables active modifier display before generation and later reenables it without a finally guard.
+
+**Acceptance:** inject exceptions in modifier evaluation and new-form generation, including nested evaluation. Compare the exact original membership mask, each modifier's visibility and all untouched appearances. Do not treat a logged/swallowed exception as successful restoration.
+
+**F3. Mermaid filtering must not alter a shared caller list.** [apply_appearance_modifiers, lines 43–81](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/_appearance_tracker.py#L43-L81) attempts to filter SET/RANDOMIZE CAS-part modifiers for shoes, socks and full-body parts, removing entries from the supplied list itself.
+
+**Acceptance:** reuse one fixture list for Mermaid and Human evaluation in both orders. Assert exact retained entries and no cross-form list mutation; include unrelated accessories and validate BodyType versus BodyTypeFlag conversion. This source observation does not prove that game callers actually share the list.
+
+### Save metadata: test tuning order independently of exception safety
+
+**S1. Save-form availability can retain stale state.** [recalc_occult_form_availability, lines 160–176](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/IC_Hybrid/occult_utils.py#L160-L176) returns after the first nonmatching tuning entry in saving mode. In the isolated Human+Spellcaster fixture, stale availability remained True when Vampire preceded Spellcaster, but became False when Spellcaster was first.
+
+**Acceptance:** permute tuning insertion order, begin with both availability values, and cover required/optional/missing forms. Compare serialized metadata and post-load form availability without regenerating intentionally removed forms. This checks deterministic field selection, separately from the already documented save-wrapper exception test.
+
+### Reuse and evidence boundaries
+
+The repository [MIT license](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/LICENSE) and [TD1 file notice](https://github.com/L-P-TD1/ts4-occulthybrid/blob/7aa4f8f7ce756f8d0243b5cef0a5ae7671e6a3d2/OccultHybrid/CoreLib/TD1_OccultHybrid_Config.py#L7-L28) permit reuse of covered work with notices retained, but expressly exclude other parties' code. IC_Hybrid is credited as adapted IcedCream work; verify applicable inherited permissions rather than treating every module or package asset as automatically MIT. The older [blog policy](https://td1sims.tumblr.com/policy) applies different terms to works posted there. No upstream code, game resources or release binaries were republished in this addition.
+
+Record input/source hashes, exact operation and selected Sim/form, before/after full appearances, currency balances/perks, raw statistics, displayed motives and serialized fields. Only the existing coordinated game-testing workflow should perform the later game checks; these research results do not authorize simultaneous stabilizers or change current release gates.
