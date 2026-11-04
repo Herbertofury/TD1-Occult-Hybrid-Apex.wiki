@@ -88,3 +88,7 @@ Retain the existing [MIT/EA-derived-code caveat](https://github.com/ExtReMLapin/
 [TURBODRIVER's diagnostic guide](https://turbodriver.io/simulation) describes a 100-update tick-time average and recommends collecting its diagnostics at normal game speed. Use that alongside active work, errors and action wait reasons; do not equate it with displayed FPS or treat its thresholds as Apex acceptance limits. Capture useful state before reset/cancellation. No public source-reuse license or current-patch qualification was established for the linked diagnostic download, so it remains a reference rather than an automatically approved dependency.
 
 For every later experiment, retain exact artifact/version, workload, preconditions, state transitions, exceptions and excluded intervals. Successful recovery must preserve intended actions, ownership and save behavior, not merely make the queue shorter or the clock appear faster.
+
+## When background cleanup cannot be confirmed
+
+Use the [background-work benchmarking procedure](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/wiki/Background-Work-Benchmarking-Research-2026%E2%80%9011) to keep already-authorized functional testing moving while withholding clean performance-comparison claims. Retain unknown background state, original operation receipts and capture-loss evidence. Do not infer cleanup from parent exit or a stopped CSV, and do not launch a second collector or recover denied process metadata through another route. This is measurement guidance, not evidence of a new benchmark or completed fix.
