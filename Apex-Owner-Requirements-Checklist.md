@@ -46,3 +46,13 @@ These items are drawn from the pinned project documentation and remain unchecked
 - [ ] **Color:** retain exact swatch and compatible color state across copy, presets, history, Tray and forms; support documented part/color modes, palettes and color controls without assuming another color mod is a runtime dependency. [Color Studio contract](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/6a0bb2a6012e3ed9895a14a1c73dacbe1555d53e/docs/APEX_COLOR_STUDIO.md).
 - [ ] **CAS unlocks:** implement and test the documented first-party core and occult-expanded policies, including applicable werewolf and other occult surfaces, pack-aware safety, explicit advanced bypass and conflict diagnostics. [Unlock contract](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/6a0bb2a6012e3ed9895a14a1c73dacbe1555d53e/docs/APEX_CAS_UNLOCK_CORE.md).
 - [ ] **Complete master scope:** reconcile every applicable item in [master execution](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/6a0bb2a6012e3ed9895a14a1c73dacbe1555d53e/docs/CODEX_MASTER_EXECUTION.md) and [complete handoff](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/blob/6a0bb2a6012e3ed9895a14a1c73dacbe1555d53e/docs/CODEX_APEX_COMPLETE_EXECUTION_HANDOFF.md) against current code and newer user instructions. The older document's priority order does not override the owner's later hitching-first request.
+
+## Updated Dynamic CAS package inventory
+
+The owner's November 4 package was read-only inspected: SHA-256 d8c005adebdf78974b750dfec2f85886c3d24bb955b26fb0414cbdbb6d5fbd44, 88 DBPF resources. The following are static English labels and UI symbols in that exact file, not proof of working behavior. Map every supplied-package feature and resource to Apex implementation and parity tests; preserve the owner's newer drag/heart design and bottom sliders.
+
+- [ ] Swatch preview; Current Outfit; saved outfit naming, rename, search and gender filters, including the donor UI's nine-outfit limit as behavior to examine rather than an assumed Apex cap.
+- [ ] Eye-color preview and saved colors; favorites manager, category groups and randomize favorites; hidden-item editing and list.
+- [ ] Background and floor color editing, saved colors, hex input and color wheel; skin brightness numeric controls; body-fat values; tag exclusion and sub-slot/category filters.
+- [ ] Styled Looks; cross-category saved CC-list creation, filtering, editing and export to UserSetting.ini for companion consumption.
+- [ ] Feature toggles that hide panels without deleting saved data, plus every remaining donor resource and setting discovered by the complete audit. Test migration, persistence, identity and failure handling in the actual game.
