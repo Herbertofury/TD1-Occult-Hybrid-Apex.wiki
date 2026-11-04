@@ -1,4 +1,4 @@
-> **Start here:** [Apex owner checklist](Apex-Owner-Requirements-Checklist) · [External CAS owner checklist](External-CAS-Owner-Checklist) · [Detailed player checklist](Active-Player-Checklist)
+> **Start here: [Game test runbook](https://github.com/Herbertofury/Sims4Foundry/wiki/Sims-4-End%E2%80%90to%E2%80%90End-Game-Test-Runbook) ·** [Apex owner checklist](Apex-Owner-Requirements-Checklist) · [External CAS owner checklist](External-CAS-Owner-Checklist) · [Detailed player checklist](Active-Player-Checklist)
 
 # ✦ APEX
 
