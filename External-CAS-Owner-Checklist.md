@@ -26,3 +26,12 @@
 - [ ] Ship an accessible, tested working build with source, instructions and recovery path; verify the exact published artifacts. Do not call the project complete on fixture-only or partial preview results.
 
 Related: [Apex active checklist](Active-Player-Checklist), [external research](External-Sims-4-Research-%E2%80%90-2026%E2%80%9011), [Foundry](https://github.com/Herbertofury/Sims4Foundry). Last reconciled 2026-11-04; update with exact evidence as work progresses.
+
+## Specific Tray and CAS-image acceptance cases
+
+- [ ] Browse every relevant Tray item, including households, individual Sims, lots and rooms, with explicit handling of incomplete or unavailable files.
+- [ ] Show each Sim within a household and each applicable occult form/state; allow the user to select the exact Sim and form rather than treating a household as one appearance.
+- [ ] Copy a selected Tray Sim's appearance, outfit or specific occult form to the current Sim or another selected Sim, preserving unrelated forms, outfits and gameplay data. Verify the selected target, preview/diff and the result.
+- [ ] Show exactly which installed or missing CC and game resources each Tray item uses, comparable in purpose to Sims 4 Tray Importer; preserve item-to-file identity and make unresolved dependencies explicit.
+- [ ] Display actual game CAS images and correct item/swatch identities in the EA/CC library rather than generic stand-ins; test skin details and other categories separately.
+- [ ] Verify these paths with real user-authorized Tray and CC examples, including multiple Sims and occult forms, missing CC, cancellation, save/reload and no unintended changes. Keep fabricated fixtures and real-game results distinct.
