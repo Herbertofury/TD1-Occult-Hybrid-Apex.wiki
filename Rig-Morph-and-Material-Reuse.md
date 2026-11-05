@@ -93,6 +93,9 @@ The Blender loader linked above is **not a v15 preservation alternative**: it ha
 
 ## TONE lookup, texture decoding and skin composition
 
+
+**Garment-shadow follow-through, 5 November 2026:** [CASP shadow references and atlas resolution](Garment-Shadow-Texture-Resolution) adds version-aware key-table checks, null-reference semantics, CASTools' nonzero CC group, exact shadow-loader behavior and composition tests. Source inspection does not establish the cause of an installed-app failure.
+
 Checked against the same SimRipper pin above, with decoder dependencies pinned separately below. These are community implementations, **not EA's shader specification**. Resource discovery, successful image decoding, skin composition and in-game appearance parity are separate milestones.
 
 ### Resolve the tone before choosing a texture
