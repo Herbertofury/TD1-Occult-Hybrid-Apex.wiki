@@ -15,8 +15,41 @@ Recorded 2026-11-10. **Eliminating hitching and freezing completely remains the 
 
 These are open to-dos, not completed fixes. The linked issues hold the focused acceptance checks; the existing appearance, fidelity, compatibility and release gates below remain intact. Continue from existing work and coordinate testing without interrupting an active session.
 
+<!-- apex-nov09-v122-latency -->
+## Latest actual latency evidence — November 9, 2026
+
+**Performance and actual-save readiness remain open.** The latest V122
+disposable latency trial uses game 1.129.39.1030 and 1,232 CC packages
+(17.2 GB), including 897 slider/preset packages. Its single Human Sim is a
+latency fixture; it does not qualify hybrid households, preservation or Tray.
+
+Native Present recordings still show a **1,107.5 ms** spike expanding Tops
+from 6 to 32 columns, **453.5 ms** on the first Bottoms opening, **187.7 ms**
+returning to Tops, and **156.3 ms** on a later visually verified Tops → Bottoms
+switch. A separate verified switch traced **152.4 ms**, with 144 UI-thread
+samples and zero lost trace events/buffers. CPU-side timeline traversal and
+catalogue gather remain active costs; render-lock wait does not explain the
+pause. These are failures, not a broad improvement or hitch-free pass.
+
+V120/V121 were rejected after native crashes on first clothing opening.
+V122 keeps Main/assets and every class definition exact V119; its first
+clothing opening succeeds, but still spikes at 237.8 ms. Its 96,774 serialized
+host cases do not establish Flash rendering, scrolling or release readiness.
+The lower result from a click that did not visibly change category is excluded.
+Settled captures contain cards; transient blank-free scrolling remains unproved.
+
+Search diagnosis now identifies its dependence on an armed hybrid-editing
+channel, even for ordinary read-only catalogue browsing. Equipped-item work
+identifies donor-category enumeration and unresolved/menu-state row dropping.
+The tooltip formatter is host foundation only; the in-game editor, hover
+adapter and navigation jump/return still require integration and actual QA.
+All six milestone checkboxes above remain open.
+
+[Detailed current evidence, exclusions and remaining gates in #10](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/issues/10).
+Local traces/screenshots are retained; they have not been published as a release.
+
 <!-- apex-v355-actual -->
-**Current measured build — V355; release remains blocked.** The clean exact
+**Historical measured build — V355; its release gates remain open.** The clean exact
 source passes4,170 cases with no failures/errors and411 explicit skip entries.
 Compiled, source, actual Python3.7 receiver and all three library-cache checks
 pass. Cold load retains40 native appearances and155 named looks; full CAS
