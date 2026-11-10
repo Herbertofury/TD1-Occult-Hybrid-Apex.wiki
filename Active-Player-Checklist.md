@@ -1,5 +1,20 @@
 # Active player checklist
 
+## Owner priority update: hitch-free CAS and instant UI QoL
+
+Recorded 2026-11-10. **Eliminating hitching and freezing completely remains the primary objective.** The UI fixes below should proceed in parallel without adding duplicate work or new stalls. Aim for a polished, modern, intuitive interface that just works.
+
+[Milestone 1: Hitch-free CAS and instant UI QoL](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/milestone/1)
+
+- [ ] **Primary: eliminate hitching/freezing completely** and prove the actual-game result with valid matched measurements and visible interaction evidence. [#10](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/issues/10)
+- [ ] Fix broken search and show results instantly as the user types, edits and clears the query. [#11](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/issues/11)
+- [ ] Restore the broken **Current Outfit** view for the actual current Sim/form/outfit. [#12](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/issues/12)
+- [ ] Restore **All CAS** so it shows every equipped CAS item as before, across applicable EA/CC categories. [#13](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/issues/13)
+- [ ] Add excellent **in-game hover tooltips** using the same search metadata: package name, folder/path and author when known. Let users name items, edit tooltip text/notes, toggle fields and disable tooltips, including per-package controls. Reuse metadata/indexing rather than duplicate expensive work; no hover hitching/freezing. [#14](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/issues/14)
+- [ ] Add **Go to selected** for long category/CC lists: scroll to the original selected card, visibly pulse it, then return to the pre-jump scroll position through another click or a clear return control. [#15](https://github.com/Herbertofury/TD1-Occult-Hybrid-Apex/issues/15)
+
+These are open to-dos, not completed fixes. The linked issues hold the focused acceptance checks; the existing appearance, fidelity, compatibility and release gates below remain intact. Continue from existing work and coordinate testing without interrupting an active session.
+
 <!-- apex-v355-actual -->
 **Current measured build — V355; release remains blocked.** The clean exact
 source passes4,170 cases with no failures/errors and411 explicit skip entries.
